@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>How to stop Claude Code from running rm -rf outside your project</title>
+<meta name="description" content="Deny rules, a PreToolUse hook that blocks rm -rf outside the project folder, the Bash sandbox, and what /rewind cannot undo. Checked against the docs.">
+<link rel="canonical" href="https://marcello00921.github.io/stop-claude-code-rm-rf/">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
+h1{font-size:1.5rem;margin-bottom:.3rem;text-wrap:balance}
+h2{font-size:1.15rem;margin-top:2rem}
+p.lead{margin-top:0;color:#444}
+a{color:#0b57d0}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre{background:#f4f4f4;padding:.8rem;overflow-x:auto;border-radius:4px}
+pre code{overflow-wrap:normal}
+table{border-collapse:collapse;width:100%;font-size:.95em}
+th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #ddd;vertical-align:top}
+small{color:#555}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e8e8e8}p.lead,small{color:#b5b5b5}a{color:#8ab4f8}pre{background:#1e1e1e}th,td{border-color:#333}}
+</style>
+</head>
+<body>
+<p><small><a href="https://marcello00921.github.io/">Open-source tools</a></small></p>
+<h1>How to stop Claude Code from running rm -rf outside your project</h1>
+<p class="lead">A recursive delete with the wrong path is the one mistake you cannot take back. Claude Code gives you four layers against it. Each one covers a gap in the one before, so use more than one.</p>
+
+<h2 id="deny">1. A deny rule: quick, but easy to get around</h2>
+<p>In <code>.claude/settings.json</code> (project) or <code>~/.claude/settings.json</code> (every project):</p>
+<pre><code>{
+  "permissions": {
+    "deny": ["Bash(rm *)"]
+  }
+}</code></pre>
+<p>Claude Code then refuses any Bash call that starts with <code>rm</code>. The <a href="https://code.claude.com/docs/en/permissions">permissions docs</a> are clear about the limit: a Bash rule matches the command text, not the program. <code>Bash(rm *)</code> stops <code>rm -rf build/</code>, but not <code>/bin/rm -rf build/</code> or <code>bash -c 'rm -rf build/'</code>. It also blocks the harmless <code>rm notes.txt</code>, so people tend to remove it.</p>
+
+<h2 id="hook">2. A PreToolUse hook: look at the real path before it runs</h2>
+<p>A <a href="https://code.claude.com/docs/en/hooks">PreToolUse hook</a> receives every Bash command as JSON on stdin, before it runs, and can answer with <code>permissionDecision: "deny"</code>. This one denies a recursive <code>rm</code> when the target is outside the project folder, is the project folder itself, or depends on a variable that may be empty. It reads through <code>/bin/rm</code>, <code>sudo</code>, <code>bash -c '…'</code> and commands joined with <code>&amp;&amp;</code>, <code>;</code> or <code>|</code>. A recursive delete inside the project, a plain <code>rm file</code> and every other command pass with no decision, so your normal permission flow still applies.</p>
+<p>Save it as <code>.claude/hooks/rm_guard.py</code> in your project. Python standard library only:</p>
+<pre id="rm-guard-py"><code>import json
+import os
+import shlex
+import sys
+
+data = json.load(sys.stdin)
+command = (data.get("tool_input") or {}).get("command", "")
+root = os.path.realpath(data.get("cwd") or os.getcwd())
+WRAPPERS = ("sudo", "command", "env", "nohup", "time", "xargs")
+SEPARATORS = (";", "&amp;&amp;", "||", "|", "&amp;", ";;")
+
+
+def deny(reason):
+    print(json.dumps({"hookSpecificOutput": {
+        "hookEventName": "PreToolUse",
+        "permissionDecision": "deny",
+        "permissionDecisionReason": "rm guard: " + reason}}))
+    sys.exit(0)
+
+
+def outside(path):
+    try:
+        return path == root or os.path.commonpath([path, root]) != root
+    except ValueError:  # another drive on Windows
+        return True
+
+
+def segments(text):
+    lex = shlex.shlex(text.replace("\n", " ; "), posix=True, punctuation_chars=True)
+    lex.whitespace_split = True
+    seg = []
+    for tok in lex:
+        if tok in SEPARATORS:
+            yield seg
+            seg = []
+        else:
+            seg.append(tok)
+    yield seg
+
+
+def check(text):
+    try:
+        parts = list(segments(text))
+    except ValueError:
+        deny("could not parse the command")
+    for words in parts:
+        while words and os.path.basename(words[0]) in WRAPPERS:
+            words = words[1:]
+        if not words:
+            continue
+        name = os.path.basename(words[0])
+        if name in ("sh", "bash", "zsh") and "-c" in words:
+            i = words.index("-c")
+            if i + 1 &lt; len(words):
+                check(words[i + 1])
+            continue
+        if name != "rm":
+            continue
+        args = words[1:]
+        short = "".join(a[1:] for a in args if a.startswith("-") and not a.startswith("--"))
+        if "r" not in short.lower() and "--recursive" not in args:
+            continue
+        for target in (a for a in args if not a.startswith("-")):
+            if "$" in target or "`" in target:
+                deny(target + " is computed when the command runs and may be empty")
+            if any(c in target for c in "*?["):
+                target = os.path.dirname(target) or "."
+            path = os.path.realpath(os.path.join(root, os.path.expanduser(target)))
+            if outside(path):
+                deny(path + " is outside the project folder " + root)
+
+
+check(command)
+</code></pre>
+<p>Register it in <code>.claude/settings.json</code> (use <code>python3</code> where that is the name of your interpreter):</p>
+<pre><code>{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/rm_guard.py"]
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+<p>What it decides, tested with the hook JSON on a throwaway project that has a <code>build/</code> folder:</p>
+<table>
+<thead><tr><th scope="col">command</th><th scope="col">decision</th></tr></thead>
+<tbody>
+<tr><td><code>rm -rf /</code></td><td>deny</td></tr>
+<tr><td><code>rm -rf "$OUT/"</code></td><td>deny: if <code>$OUT</code> is empty this is <code>rm -rf /</code></td></tr>
+<tr><td><code>/bin/rm -rf ~</code></td><td>deny</td></tr>
+<tr><td><code>bash -c 'rm -rf ../other'</code></td><td>deny</td></tr>
+<tr><td><code>git status &amp;&amp; rm -r ../other</code></td><td>deny</td></tr>
+<tr><td><code>sudo rm -fr /etc</code></td><td>deny</td></tr>
+<tr><td><code>rm -rf build</code>, <code>rm -rf build/*</code></td><td>no decision (inside the project)</td></tr>
+<tr><td><code>rm notes.txt</code>, <code>npm test</code></td><td>no decision</td></tr>
+</tbody>
+</table>
+<p>It is a short example, not a full parser. It does not follow <code>find -delete</code>, <code>git clean</code>, <code>python -c "shutil.rmtree(…)"</code> or PowerShell's <code>Remove-Item -Recurse</code>.</p>
+
+<h2 id="sandbox">3. The Bash sandbox: limit writes whatever the command says</h2>
+<p>Rules and hooks read the command text. The <a href="https://code.claude.com/docs/en/sandboxing">Bash sandbox</a> works at the operating system level: a sandboxed command can only write inside the folder you started Claude Code in, so <code>touch ~/notes.txt</code> fails with <code>Read-only file system</code> on Linux and WSL2, or <code>Operation not permitted</code> on macOS. Turn it on with <code>/sandbox</code>. Two notes from the docs: Claude can ask to rerun a failed command outside the sandbox (auto mode or <code>bypassPermissions</code> can approve that with no prompt), and the built-in Read, Edit and Write tools are governed by your permission rules, not by the sandbox.</p>
+
+<h2 id="rewind">4. Undo: what <code>/rewind</code> cannot bring back</h2>
+<p>From the <a href="https://code.claude.com/docs/en/checkpointing">checkpointing docs</a>: a file that only Bash commands changed is not tracked, so <code>/rewind</code> does not restore what <code>rm</code> deleted. Commit before long agent sessions, and keep anything you cannot rebuild out of the folder Claude works in.</p>
+
+<h2 id="windows">On Windows</h2>
+<p>On Windows, Claude Code calls both Bash (Git Bash) and PowerShell, and paths come as <code>C:\</code>, <code>/c/</code> and <code>/mnt/c/</code>. <a href="https://marcello00921.github.io/cc-windows-guards/">cc-windows-guards</a> is an open-source pair of PreToolUse hooks built for that case. It resolves the real target of <code>rm -rf</code>, <code>Remove-Item -Recurse</code>, <code>rd /s</code>, <code>find -delete</code>, <code>git clean -f</code> and <code>shutil.rmtree</code>, follows <code>bash -lc</code> and <code>wsl</code> from PowerShell, and denies kill-by-name (<code>taskkill /IM</code>, <code>Stop-Process -Name</code>). Code and tests are on <a href="https://github.com/Marcello00921/cc-windows-guards">GitHub</a>.</p>
+
+<h2 id="why">Why this page exists</h2>
+<p>Reports of an agent deleting files it should not have touched keep coming: <a href="https://github.com/anthropics/claude-code/issues/6608">anthropics/claude-code#6608</a> (<code>rm -rf</code> run without permission) and <a href="https://github.com/anthropics/claude-code/issues/15711">#15711</a> (run despite an allow-list) among them. This page puts the official options in one place. Rule syntax, hook output and the checkpoint limit were checked against the docs on 19 December 2026.</p>
+
+<p><small>More small tools for Claude Code: <a href="https://marcello00921.github.io/">marcello00921.github.io</a>.</small></p>
+</body>
+</html>
