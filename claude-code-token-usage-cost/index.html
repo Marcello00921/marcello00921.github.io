@@ -80,7 +80,9 @@ print(" | ".join(parts) or "cost: shown after the first reply")
 </table></div>
 <p><code>session.id</code> is on metrics and events by default (<code>OTEL_METRICS_INCLUDE_SESSION_ID</code>), so you can add everything up per session. Note that <code>input_tokens</code> leaves out cache reads and writes: add the three for the full input.</p>
 <p>The catch is that telemetry needs a place to go. The <code>console</code> exporter writes into your session's terminal, and the usual collector stacks (Docker, the OpenTelemetry Collector, Grafana) are a lot for one laptop.</p>
-<p><a href="https://marcello00921.github.io/cc-otel-sink/">cc-otel-sink</a> is a one-file, standard-library collector that listens on <code>127.0.0.1</code> and appends what Claude Code sends to one <code>.jsonl</code> file per day. Nothing leaves the machine. Turn it on in <code>~/.claude/settings.json</code>:</p>
+<p><a href="https://marcello00921.github.io/cc-otel-sink/">cc-otel-sink</a> is a one-file, standard-library collector that listens on <code>127.0.0.1</code> and appends what Claude Code sends to one <code>.jsonl</code> file per day. Nothing leaves the machine. Save the one file in <code>~/.claude/</code> (on Windows PowerShell type <code>curl.exe</code>):</p>
+<pre><code>curl -fsSL -o ~/.claude/otel_sink.py https://raw.githubusercontent.com/Marcello00921/cc-otel-sink/main/otel_sink.py</code></pre>
+<p>Then turn it on in <code>~/.claude/settings.json</code>. Keep the absolute path: a user-level hook with a relative path would run whatever <code>otel_sink.py</code> sits in the folder you open.</p>
 <pre><code>{
   "env": {
     "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
@@ -91,13 +93,13 @@ print(" | ".join(parts) or "cost: shown after the first reply")
   },
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command", "command": "python otel_sink.py --ensure" } ] }
+      { "hooks": [ { "type": "command", "command": "python ~/.claude/otel_sink.py --ensure" } ] }
     ]
   }
 }</code></pre>
 <p>The protocol must be <code>http/json</code>, because the collector does not decode protobuf. <code>--ensure</code> starts the collector detached if it is not already up and always exits 0, so it cannot break a session. Then:</p>
-<pre><code>python otel_sink.py --summary                  # cost and tokens per session, today
-python otel_sink.py --summary --day=2026-12-18</code></pre>
+<pre><code>python ~/.claude/otel_sink.py --summary                # cost and tokens per session, today
+python ~/.claude/otel_sink.py --summary --day=2026-12-18</code></pre>
 <p>Prompt text and tool content are not exported unless you turn on <code>OTEL_LOG_USER_PROMPTS</code> or the <code>OTEL_LOG_TOOL_*</code> options yourself. Code and tests are on <a href="https://github.com/Marcello00921/cc-otel-sink">GitHub</a>.</p>
 
 <h2 id="why">Why this page exists</h2>
