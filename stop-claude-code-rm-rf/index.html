@@ -50,6 +50,7 @@ command = (data.get("tool_input") or {}).get("command", "")
 root = os.path.realpath(data.get("cwd") or os.getcwd())
 WRAPPERS = ("sudo", "doas", "command", "env", "nohup", "time", "timeout", "nice", "exec")
 SEPARATORS = (";", "&amp;&amp;", "||", "|", "&amp;", ";;")
+state = {"moved": False}  # a cd anywhere, even inside eval, makes relative paths unsafe
 
 
 def deny(reason):
@@ -85,37 +86,34 @@ def check(text):
         parts = list(segments(text))
     except ValueError:
         deny("could not parse the command")
-    moved = False
     for words in parts:
         while words and words[0] in ("(", ")", "{", "}", "!"):
             words = words[1:]
         if not words:
             continue
-        name = os.path.basename(words[0])
-        if name in ("cd", "pushd", "popd"):
-            moved = True
+        base = [os.path.basename(w) for w in words]
+        if any(b in ("cd", "pushd", "popd") for b in base):
+            state["moved"] = True
+        for i, b in enumerate(base):  # anywhere: sudo bash -c, timeout 5 eval
+            if b in ("sh", "bash", "zsh") and "-c" in words[i + 1:]:
+                j = words.index("-c", i + 1)
+                if j + 1 &lt; len(words):
+                    check(words[j + 1])
+            if b == "eval":
+                check(" ".join(words[i + 1:]))
+        if "rm" not in base:
             continue
-        if name in ("sh", "bash", "zsh") and "-c" in words:
-            i = words.index("-c")
-            if i + 1 &lt; len(words):
-                check(words[i + 1])
-            continue
-        if name == "eval":
-            check(" ".join(words[1:]))
-            continue
-        at = [i for i, w in enumerate(words) if os.path.basename(w) == "rm"]
-        if not at:
-            continue
-        if name == "xargs":
+        if "xargs" in base:
             deny("xargs feeds rm paths this hook cannot see")
+        name = os.path.basename(words[0])
         if name != "rm" and name not in WRAPPERS:
             continue  # "echo rm", "git rm": not a delete by rm
-        for target in (a for a in words[at[0] + 1:] if not a.startswith("-")):
+        for target in (a for a in words[base.index("rm") + 1:] if not a.startswith("-")):
             if any(c in target for c in "$`{}"):
                 deny(target + " is computed when the command runs and may be empty")
             if target.startswith("~") and not (target == "~" or target.startswith("~/")):
                 deny(target + " uses a ~ form this hook does not resolve")
-            if moved and not os.path.isabs(os.path.expanduser(target)):
+            if state["moved"] and not os.path.isabs(os.path.expanduser(target)):
                 deny(target + " is relative to a folder changed by cd")
             if any(c in target for c in "*?["):
                 target = os.path.dirname(target) or "."
