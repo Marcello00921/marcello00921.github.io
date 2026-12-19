@@ -41,7 +41,7 @@ small{color:#555}
 
 <h2 id="safety-check">1. "Unable to verify if domain is safe to fetch"</h2>
 <p>Before the first fetch to each hostname in a session, Claude Code sends the hostname to <code>api.anthropic.com</code> for the <a href="https://code.claude.com/docs/en/data-usage">WebFetch domain safety check</a>. An allow rule does not skip it. When a corporate proxy or firewall blocks that call, or the check fails, every fetch fails with this message, even for a domain that curl reaches. This is <a href="https://github.com/anthropics/claude-code/issues/6388">issue #6388</a>.</p>
-<p>If your network blocks traffic to Anthropic (Bedrock, Google Cloud or Foundry setups with restrictive egress are the cases the docs name), turn the check off in <code>settings.json</code>:</p>
+<p>If your network blocks traffic to Anthropic (Bedrock, Google Cloud or Foundry setups with restrictive egress are the cases the docs name), the check can be turned off in <code>settings.json</code>. On a company machine, ask whoever runs the network first: the block may be there on purpose.</p>
 <pre><code>{
   "skipWebFetchPreflight": true
 }</code></pre>
@@ -71,11 +71,11 @@ small{color:#555}
 <p>The bare <code>WebFetch</code> and <code>WebFetch(domain:*)</code> differ in one place: only the <code>domain:</code> form also opens the host to sandboxed Bash commands. In <code>deny</code>, the bare name removes the tool, and <code>domain:*</code> keeps it and refuses each fetch. Adding a host to the sandbox's <code>allowedDomains</code> does not allow it for WebFetch; WebFetch does not read that list.</p>
 
 <h2 id="403">3. HTTP 403 or 503 from a site that works in your browser</h2>
-<p>The safety check can pass and the site can still refuse the request itself. Anti-bot services judge the request, not you, and a fetch from a tool does not look like a browser (<a href="https://github.com/anthropics/claude-code/issues/22846">issue #22846</a> lists Wikipedia and others). No permission rule changes that. What works:</p>
+<p>The safety check can pass and the site can still refuse the request itself. Anti-bot services judge the request, not you, and a fetch from a tool does not look like a browser (<a href="https://github.com/anthropics/claude-code/issues/22846">issue #22846</a> lists Wikipedia and others). No permission rule changes that, and a site is free to say no to automated access: check its terms and <code>robots.txt</code>, and do not try to get around the block. What usually works instead:</p>
 <ul>
-<li><strong>Ask Claude to use curl through the Bash tool</strong> for that URL. The docs suggest the same for the raw page. Outside the sandbox, Bash reaches any URL that curl reaches.</li>
 <li><strong>Look for the same content in plain text.</strong> Many docs sites publish <code>/llms.txt</code>, raw Markdown in their GitHub repository, or a <code>.md</code> version of each page.</li>
-<li><strong>Download it once and read it from disk</strong> (<a href="#whole-site">section 5</a>). A local file has no 403.</li>
+<li><strong>Use the official API or a downloadable copy</strong> when the site offers one. Wikipedia, for example, has both.</li>
+<li><strong>Open the page yourself and paste the part you need.</strong> For one page it is the quickest way.</li>
 </ul>
 
 <h2 id="long-pages">4. The end of a long page is missing</h2>
