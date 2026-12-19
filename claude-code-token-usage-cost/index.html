@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>How to see Claude Code token usage and cost per session</title>
+<meta name="description" content="Three ways to see what each Claude Code session spends in tokens and dollars: /usage, the status line cost fields, and OpenTelemetry kept on your machine.">
+<link rel="canonical" href="https://marcello00921.github.io/claude-code-token-usage-cost/">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
+h1{font-size:1.5rem;margin-bottom:.3rem;text-wrap:balance}
+h2{font-size:1.15rem;margin-top:2rem}
+p.lead{margin-top:0;color:#444}
+a{color:#0b57d0}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre{background:#f4f4f4;padding:.8rem;overflow-x:auto;border-radius:4px}
+pre code{overflow-wrap:normal}
+.tbl{overflow-x:auto}
+td code{overflow-wrap:normal;white-space:nowrap}
+table{border-collapse:collapse;margin:.8rem 0;font-size:.95em}
+th,td{border:1px solid #ccc;padding:.35rem .55rem;text-align:left;vertical-align:top}
+small{color:#555}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e8e8e8}p.lead,small{color:#b5b5b5}a{color:#8ab4f8}pre{background:#1e1e1e}th,td{border-color:#444}}
+</style>
+</head>
+<body>
+<p><small><a href="https://marcello00921.github.io/">Open-source tools</a></small></p>
+<h1>How to see Claude Code token usage and cost per session</h1>
+<p class="lead">Claude Code already counts the tokens and the estimated cost of every request. The question is where to read them: once, all the time, or as a record you can add up later. Three ways, from the quickest to the most complete.</p>
+
+<h2 id="usage">1. Right now: <code>/usage</code></h2>
+<p>Type <code>/usage</code> at the prompt. It shows the estimated cost of the session, API and wall-clock time, lines changed, and a line per model with input, output, cache read and cache write tokens. The figure is computed on your machine at list price (or your <code>modelPricing</code> table), so it may differ from your bill. See the <a href="https://code.claude.com/docs/en/costs">cost docs</a>.</p>
+<p>Good for one look. It is gone when the session ends, and <code>/clear</code> starts a new session at $0.</p>
+
+<h2 id="status-line">2. All the time: the status line</h2>
+<p>The <a href="https://code.claude.com/docs/en/statusline">status line</a> script receives a JSON object after each reply. The fields that matter here:</p>
+<ul>
+<li><code>cost.total_cost_usd</code>: the same estimated session cost as <code>/usage</code>;</li>
+<li><code>cost.total_api_duration_ms</code>: time spent waiting for the API;</li>
+<li><code>context_window.used_percentage</code>: how full the context window is;</li>
+<li><code>session_id</code>: which session the numbers belong to.</li>
+</ul>
+<p>This script uses only the Python standard library, prints plain ASCII (a Windows console in cp1252 can fail on symbols) and handles a missing field. Save it as <code>~/.claude/cost_line.py</code>:</p>
+<pre id="cost-line-py"><code>import json
+import sys
+
+data = json.load(sys.stdin)
+cost = data.get("cost") or {}
+ctx = data.get("context_window") or {}
+parts = []
+usd = cost.get("total_cost_usd")
+if usd is not None:
+    parts.append(f"${usd:.2f}")
+api_ms = cost.get("total_api_duration_ms")
+if api_ms:
+    parts.append(f"api {api_ms // 60000}m")
+pct = ctx.get("used_percentage")
+if pct is not None:
+    parts.append(f"ctx {pct:.0f}%")
+print(" | ".join(parts) or "cost: shown after the first reply")
+</code></pre>
+<p>Point the status line at it in <code>~/.claude/settings.json</code> (use <code>python3</code> where that is the name of your interpreter):</p>
+<pre><code>{
+  "statusLine": {
+    "type": "command",
+    "command": "python ~/.claude/cost_line.py"
+  }
+}</code></pre>
+<p>A session at $0.55 with 6 minutes of API time and 42% of the context used reads <code>$0.55 | api 6m | ctx 42%</code>. The line shows the current session only. Nothing is kept once you close it.</p>
+
+<h2 id="otel">3. A record of every session: OpenTelemetry on your machine</h2>
+<p>To answer "what did yesterday cost, and which session was it?", you need the numbers written down. Claude Code exports them through <a href="https://code.claude.com/docs/en/monitoring-usage">OpenTelemetry</a>:</p>
+<div class="tbl"><table>
+<tr><th>what</th><th>name</th><th>useful fields</th></tr>
+<tr><td>cost counter (metric)</td><td><code>claude_code.cost.usage</code></td><td>USD, with <code>model</code> and <code>session.id</code></td></tr>
+<tr><td>token counter (metric)</td><td><code>claude_code.token.usage</code></td><td><code>type</code>: input, output, cacheRead, cacheCreation</td></tr>
+<tr><td>one event per API call (logs)</td><td><code>api_request</code></td><td><code>cost_usd</code>, <code>input_tokens</code>, <code>output_tokens</code>, <code>cache_read_tokens</code>, <code>cache_creation_tokens</code>, <code>model</code>, <code>duration_ms</code></td></tr>
+</table></div>
+<p><code>session.id</code> is on metrics and events by default (<code>OTEL_METRICS_INCLUDE_SESSION_ID</code>), so you can add everything up per session. Note that <code>input_tokens</code> leaves out cache reads and writes: add the three for the full input.</p>
+<p>The catch is that telemetry needs a place to go. The <code>console</code> exporter writes into your session's terminal, and the usual collector stacks (Docker, the OpenTelemetry Collector, Grafana) are a lot for one laptop.</p>
+<p><a href="https://marcello00921.github.io/cc-otel-sink/">cc-otel-sink</a> is a one-file, standard-library collector that listens on <code>127.0.0.1</code> and appends what Claude Code sends to one <code>.jsonl</code> file per day. Nothing leaves the machine. Turn it on in <code>~/.claude/settings.json</code>:</p>
+<pre><code>{
+  "env": {
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "OTEL_METRICS_EXPORTER": "otlp",
+    "OTEL_LOGS_EXPORTER": "otlp",
+    "OTEL_EXPORTER_OTLP_PROTOCOL": "http/json",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "http://127.0.0.1:14318"
+  },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "python otel_sink.py --ensure" } ] }
+    ]
+  }
+}</code></pre>
+<p>The protocol must be <code>http/json</code>, because the collector does not decode protobuf. <code>--ensure</code> starts the collector detached if it is not already up and always exits 0, so it cannot break a session. Then:</p>
+<pre><code>python otel_sink.py --summary                  # cost and tokens per session, today
+python otel_sink.py --summary --day=2026-12-18</code></pre>
+<p>Prompt text and tool content are not exported unless you turn on <code>OTEL_LOG_USER_PROMPTS</code> or the <code>OTEL_LOG_TOOL_*</code> options yourself. Code and tests are on <a href="https://github.com/Marcello00921/cc-otel-sink">GitHub</a>.</p>
+
+<h2 id="why">Why this page exists</h2>
+<p>Getting token and cost data inside hook inputs is an open request (<a href="https://github.com/anthropics/claude-code/issues/11008">anthropics/claude-code#11008</a>), and people who see usage climb faster than expected ask where to read it (<a href="https://github.com/anthropics/claude-code/issues/16856">#16856</a>). Meanwhile, <code>/usage</code>, the status line and OpenTelemetry already carry the numbers. Names checked against the official docs on 19 December 2026.</p>
+
+<p><small>More small tools for Claude Code: <a href="https://marcello00921.github.io/">marcello00921.github.io</a>. If your sessions hit the plan limits rather than a dollar budget, see <a href="https://marcello00921.github.io/claude-code-usage-limits/">how to check your Claude Code usage limits</a>.</small></p>
+</body>
+</html>
