@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Claude Code WebFetch errors: "Unable to verify domain is safe", 403, wildcard rules</title>
+<meta name="description" content="Why Claude Code WebFetch fails and how to fix it: the domain safety check, domain rules that never match, 403 from sites, long pages, whole docs sites.">
+<link rel="canonical" href="https://marcello00921.github.io/claude-code-webfetch-errors/">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
+h1{font-size:1.5rem;margin-bottom:.3rem;text-wrap:balance}
+h2{font-size:1.15rem;margin-top:2rem}
+p.lead{margin-top:0;color:#444}
+a{color:#0b57d0}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre{background:#f4f4f4;padding:.8rem;overflow-x:auto;border-radius:4px}
+pre code{overflow-wrap:normal}
+.tbl{overflow-x:auto}
+td code{overflow-wrap:normal;white-space:nowrap}
+table{border-collapse:collapse;margin:.8rem 0;font-size:.95em}
+th,td{border:1px solid #ccc;padding:.35rem .55rem;text-align:left;vertical-align:top}
+small{color:#555}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e8e8e8}p.lead,small{color:#b5b5b5}a{color:#8ab4f8}pre{background:#1e1e1e}th,td{border-color:#444}}
+</style>
+</head>
+<body>
+<p><small><a href="https://marcello00921.github.io/">Open-source tools</a></small></p>
+<h1>Claude Code WebFetch errors: "Unable to verify domain is safe", 403 and wildcard rules</h1>
+<p class="lead">WebFetch fails for different reasons that look alike from the prompt. Find your symptom in the table, then read the section it points to. Everything here follows the current <a href="https://code.claude.com/docs/en/tools-reference">tools reference</a> and <a href="https://code.claude.com/docs/en/permissions">permissions</a> docs.</p>
+
+<div class="tbl"><table>
+<tr><th>what you see</th><th>cause</th><th>go to</th></tr>
+<tr><td>"Unable to verify if domain is safe to fetch"</td><td>the domain safety check could not run or did not pass</td><td><a href="#safety-check">section 1</a></td></tr>
+<tr><td>a prompt for a domain you already allowed</td><td>the rule does not match the hostname, or a version without wildcard support</td><td><a href="#rules">section 2</a></td></tr>
+<tr><td>HTTP 403 or 503 from a site that opens in your browser</td><td>the site refuses the request WebFetch sends</td><td><a href="#403">section 3</a></td></tr>
+<tr><td>the end of a long page is missing</td><td>WebFetch reads the first 100,000 characters</td><td><a href="#long-pages">section 4</a></td></tr>
+<tr><td>Claude reads three pages of the docs and guesses the rest</td><td>one page per call is the wrong tool for a whole site</td><td><a href="#whole-site">section 5</a></td></tr>
+</table></div>
+
+<h2 id="safety-check">1. "Unable to verify if domain is safe to fetch"</h2>
+<p>Before the first fetch to each hostname in a session, Claude Code sends the hostname to <code>api.anthropic.com</code> for the <a href="https://code.claude.com/docs/en/data-usage">WebFetch domain safety check</a>. An allow rule does not skip it. When a corporate proxy or firewall blocks that call, or the check fails, every fetch fails with this message, even for a domain that curl reaches. This is <a href="https://github.com/anthropics/claude-code/issues/6388">issue #6388</a>.</p>
+<p>If your network blocks traffic to Anthropic (Bedrock, Google Cloud or Foundry setups with restrictive egress are the cases the docs name), turn the check off in <code>settings.json</code>:</p>
+<pre><code>{
+  "skipWebFetchPreflight": true
+}</code></pre>
+<p>With the check off, WebFetch tries any URL without consulting the blocklist. Pair it with allow rules for the domains you want, so the prompt still guards the rest:</p>
+<pre><code>{
+  "skipWebFetchPreflight": true,
+  "permissions": {
+    "allow": ["WebFetch(domain:docs.python.org)", "WebFetch(domain:*.readthedocs.io)"]
+  }
+}</code></pre>
+<p>If you are on a normal home or office connection and only one site fails, the check is probably not the problem. Try <a href="#403">section 3</a>.</p>
+
+<h2 id="rules">2. A domain you allowed still asks</h2>
+<p>WebFetch rules use the <code>domain:</code> prefix and match the hostname of the URL, not the URL itself. The forms that work:</p>
+<div class="tbl"><table>
+<tr><th>rule</th><th>matches</th><th>does not match</th></tr>
+<tr><td><code>WebFetch(domain:example.com)</code></td><td><code>example.com</code></td><td><code>api.example.com</code></td></tr>
+<tr><td><code>WebFetch(domain:*.example.com)</code></td><td><code>api.example.com</code>, <code>a.b.example.com</code></td><td><code>example.com</code> itself</td></tr>
+<tr><td><code>WebFetch(domain:*)</code> or a bare <code>WebFetch</code></td><td>every domain</td><td></td></tr>
+</table></div>
+<p>To cover a site and its subdomains, write both rules. Three common mistakes:</p>
+<ul>
+<li><strong>A path or a scheme in the rule.</strong> <code>WebFetch(domain:https://example.com/docs)</code> never matches, because the rule is compared with the hostname only.</li>
+<li><strong>An older Claude Code.</strong> Wildcards in WebFetch rules match only from v2.1.172. Before that, <code>*.example.com</code> never matched a subdomain (<a href="https://github.com/anthropics/claude-code/issues/9329">issue #9329</a>). Check with <code>claude --version</code>.</li>
+<li><strong>A rule that is overruled.</strong> An allow rule in your local file does not beat an <code>ask</code> rule from a project or managed file, and if your organization sets <code>allowManagedPermissionRulesOnly</code>, your own rules are ignored. Run <code>/permissions</code>, select the rule, and see which file it comes from.</li>
+</ul>
+<p>The bare <code>WebFetch</code> and <code>WebFetch(domain:*)</code> differ in one place: only the <code>domain:</code> form also opens the host to sandboxed Bash commands. In <code>deny</code>, the bare name removes the tool, and <code>domain:*</code> keeps it and refuses each fetch. Adding a host to the sandbox's <code>allowedDomains</code> does not allow it for WebFetch; WebFetch does not read that list.</p>
+
+<h2 id="403">3. HTTP 403 or 503 from a site that works in your browser</h2>
+<p>The safety check can pass and the site can still refuse the request itself. Anti-bot services judge the request, not you, and a fetch from a tool does not look like a browser (<a href="https://github.com/anthropics/claude-code/issues/22846">issue #22846</a> lists Wikipedia and others). No permission rule changes that. What works:</p>
+<ul>
+<li><strong>Ask Claude to use curl through the Bash tool</strong> for that URL. The docs suggest the same for the raw page. Outside the sandbox, Bash reaches any URL that curl reaches.</li>
+<li><strong>Look for the same content in plain text.</strong> Many docs sites publish <code>/llms.txt</code>, raw Markdown in their GitHub repository, or a <code>.md</code> version of each page.</li>
+<li><strong>Download it once and read it from disk</strong> (<a href="#whole-site">section 5</a>). A local file has no 403.</li>
+</ul>
+
+<h2 id="long-pages">4. The end of a long page is missing</h2>
+<p>For most pages, Claude does not see the full text: a separate model call reads the page and answers Claude's question about it. WebFetch reads the first 100,000 characters when Claude calls it, and the <code>web-fetch</code> subagent reads pages of up to about 48,000 characters in full. From v2.1.290 you can ask Claude to fetch the next part of the page. Two more limits from the docs: a download stops after five minutes (<code>CLAUDE_CODE_WEBFETCH_DEADLINE_MS</code>), and a page is reused from cache for 15 minutes (<code>CLAUDE_CODE_WEBFETCH_CACHE_TTL_MS</code>), so a page you just changed can look old.</p>
+
+<h2 id="whole-site">5. You need a whole docs site, not one page</h2>
+<p>WebFetch is built for looking something up on a page. When the agent needs the reference of a library (every page of a section, read end to end), one fetch per page is slow, each page is summarized instead of read, and the agent stops after a few. Download the docs once into a Markdown file in the project and let Claude read it with Read and Grep:</p>
+<pre><code>pip install git+https://github.com/Marcello00921/agent-docs-fetch.git
+docs-fetch --url https://docs.astral.sh/uv/getting-started/ --prefix /uv/
+# 56 pages found through llms.txt, one 1.4 MB all.md, about 2 seconds</code></pre>
+<p>Then tell Claude where it is, for example in <code>CLAUDE.md</code>: <code>uv docs: docs_fetch/docs.astral.sh_2026-12-17/all.md (read this instead of fetching)</code>. No WebFetch prompt, no safety check, no 403, and the whole text is there for Grep. <a href="https://github.com/Marcello00921/agent-docs-fetch">agent-docs-fetch</a> is one Python file with the standard library only (Python 3.8+). It also takes a GitHub repository (<code>--repo owner/name</code>) or your own list of URLs, and it lists every page that failed instead of skipping it quietly.</p>
+
+<p><small>Checked against the Claude Code docs on 19 Dec 2026. Version numbers come from the docs and the changelog. The GitHub issues are linked so you can see whether your case is the same.</small></p>
+</body>
+</html>
