@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>How to check your Claude Code usage limits (5-hour and weekly) from the terminal</title>
+<meta name="description" content="Three ways to see how much of your Claude Code 5-hour and weekly limit is left: /usage, the status line rate_limits fields, and a daily pace band.">
+<link rel="canonical" href="https://marcello00921.github.io/claude-code-usage-limits/">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
+h1{font-size:1.5rem;margin-bottom:.3rem;text-wrap:balance}
+h2{font-size:1.15rem;margin-top:2rem}
+p.lead{margin-top:0;color:#444}
+a{color:#0b57d0}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre{background:#f4f4f4;padding:.8rem;overflow-x:auto;border-radius:4px}
+pre code{overflow-wrap:normal}
+small{color:#555}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e8e8e8}p.lead,small{color:#b5b5b5}a{color:#8ab4f8}pre{background:#1e1e1e}}
+</style>
+</head>
+<body>
+<p><small><a href="https://marcello00921.github.io/">Open-source tools</a></small></p>
+<h1>How to check your Claude Code usage limits</h1>
+<p class="lead">On a Pro, Max or Ultra plan, Claude Code counts your use against a 5-hour window and a 7-day window. You can see both without leaving the terminal. Three ways, from one look to always on.</p>
+
+<h2 id="usage">1. One look: <code>/usage</code></h2>
+<p>Type <code>/usage</code> at the Claude Code prompt. On a Pro, Max, Ultra, Team or Enterprise plan it shows bars for your plan limits and a breakdown of what used them (skills, subagents, plugins, MCP servers), with a recommendation for anything behind 10% or more of your recent use.</p>
+<p>Two notes from the <a href="https://code.claude.com/docs/en/costs">cost docs</a>:</p>
+<ul>
+<li>A message such as <code>rate limited until 3:14am</code> inside <code>/usage</code> means Claude Code cannot fetch the numbers again until then. It does not mean your work is limited.</li>
+<li><code>Showing last-known usage</code> means the bars were saved on this machine in the last 60 minutes. Press <code>r</code> to retry.</li>
+</ul>
+
+<h2 id="status-line">2. Always on: the status line</h2>
+<p>The <a href="https://code.claude.com/docs/en/statusline">status line</a> is a script that Claude Code runs after each reply. It receives a JSON object on stdin. On Pro, Max and Ultra, that object has a <code>rate_limits</code> key:</p>
+<ul>
+<li><code>rate_limits.five_hour.used_percentage</code> and <code>rate_limits.seven_day.used_percentage</code>: from 0 to 100;</li>
+<li><code>rate_limits.five_hour.resets_at</code> and <code>rate_limits.seven_day.resets_at</code>: Unix epoch seconds when each window resets.</li>
+</ul>
+<p>The key only appears after the first reply of the session, and each window can be missing on its own, so the script must handle absence. This one uses only the Python standard library and works on Windows, macOS and Linux. It prints plain ASCII, because a Windows console in cp1252 can fail on symbols.</p>
+<p>Save it as <code>~/.claude/limits.py</code>:</p>
+<pre id="limits-py"><code>import json
+import sys
+import time
+
+data = json.load(sys.stdin)
+limits = data.get("rate_limits") or {}
+parts = []
+for key, label in (("five_hour", "5h"), ("seven_day", "week")):
+    w = limits.get(key) or {}
+    pct = w.get("used_percentage")
+    if pct is None:
+        continue
+    left = max(0, int(w.get("resets_at", 0) - time.time()))
+    parts.append(f"{label} {pct:.0f}% (resets in {left // 3600}h{left % 3600 // 60:02d}m)")
+print(" | ".join(parts) or "limits: shown after the first reply")
+</code></pre>
+<p>Then point the status line at it in <code>~/.claude/settings.json</code> (use <code>python3</code> where that is the name of your interpreter):</p>
+<pre><code>{
+  "statusLine": {
+    "type": "command",
+    "command": "python ~/.claude/limits.py"
+  }
+}</code></pre>
+<p>With the example values from the docs (23.5% and 41.2%) the line reads <code>5h 24% (resets in …) | week 41% (resets in …)</code>. Claude Code also refreshes the line when a window reaches its <code>resets_at</code> time, so the number drops back without a new message.</p>
+
+<h2 id="pace">3. Daily pace: is today too fast for the week?</h2>
+<p>The weekly percentage moves slowly. By the time it looks high, the rest of the week is gone. What helps is a daily budget: how much of the week you spent <em>today</em>, against an even pace.</p>
+<p><a href="https://marcello00921.github.io/cc-quota-band/">cc-quota-band</a> is a small open-source Claude Code mod that keeps one line above the prompt with context use, weekly quota, today's spend against the pace, the 5-hour window and session cost. It turns yellow above the daily pace and red near the weekly reserve. It reads the numbers Claude Code already pushes after each turn, so it costs no tokens. Code and tests are on <a href="https://github.com/Marcello00921/cc-quota-band">GitHub</a>.</p>
+
+<h2 id="why">Why this page exists</h2>
+<p>Asking for quota in the CLI is a long-standing request (<a href="https://github.com/anthropics/claude-code/issues/13585">anthropics/claude-code#13585</a>). Since then, <code>/usage</code> and the <code>rate_limits</code> fields cover most of it. This page puts them in one place. Field names checked against the official docs on 19 December 2026.</p>
+
+<p><small>More small tools for Claude Code: <a href="https://marcello00921.github.io/">marcello00921.github.io</a>.</small></p>
+</body>
+</html>
