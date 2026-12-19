@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Claude Code context filling up faster: large Bash results, measure and cap</title>
+<meta name="description" content="Claude Code sessions filling their context faster after an update? Measure Bash result size per version from your transcripts and cap large outputs.">
+<link rel="canonical" href="https://marcello00921.github.io/claude-code-context-filling-up-fast/">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
+h1{font-size:1.5rem;margin-bottom:.3rem;text-wrap:balance}
+h2{font-size:1.15rem;margin-top:2rem}
+p.lead{margin-top:0;color:#444}
+a{color:#0b57d0}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre{background:#f4f4f4;padding:.8rem;overflow-x:auto;border-radius:4px}
+pre code{overflow-wrap:normal}
+.tbl{overflow-x:auto}
+td code{overflow-wrap:normal;white-space:nowrap}
+table{border-collapse:collapse;margin:.8rem 0;font-size:.95em}
+th,td{border:1px solid #ccc;padding:.35rem .55rem;text-align:left;vertical-align:top}
+small{color:#555}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e8e8e8}p.lead,small{color:#b5b5b5}a{color:#8ab4f8}pre{background:#1e1e1e}th,td{border-color:#444}}
+</style>
+</head>
+<body>
+<p><small><a href="https://marcello00921.github.io/">Open-source tools</a></small></p>
+<h1>Claude Code context filling up faster: large Bash results, measure and cap</h1>
+<p class="lead">Same project, same kind of work, and after an update each session needs a handoff or a compaction after a third of the usual calls. Several reports in December 2026 traced it to tool results, Bash in particular, getting several times larger. This page shows how to check whether it happens on your machine, what Claude Code does natively with large output, and how to trim it.</p>
+
+<div class="tbl"><table>
+<tr><th>you need</th><th>do this</th><th>go to</th></tr>
+<tr><td>to know if your case is the reported one</td><td>compare with the open issues</td><td><a href="#reports">section 1</a></td></tr>
+<tr><td>numbers from your own sessions, per version</td><td>run <code>context_growth.py</code> on your transcripts</td><td><a href="#measure">section 2</a></td></tr>
+<tr><td>to know what Claude gets from a long output</td><td>read the native limits</td><td><a href="#limits">section 3</a></td></tr>
+<tr><td>a smaller inline ceiling, no extra code</td><td>set <code>bashOutputMaxChars</code></td><td><a href="#setting">section 4</a></td></tr>
+<tr><td>a smaller ceiling that keeps the end of the log</td><td>a <code>PostToolUse</code> hook that keeps head and tail</td><td><a href="#cap">section 5</a></td></tr>
+</table></div>
+
+<h2 id="reports">1. The reports</h2>
+<ul>
+<li><a href="https://github.com/anthropics/claude-code/issues/116934">Issue #116934</a> (VS Code extension, Windows): from 2.1.339 to 2.1.346 the average Bash result in one long session went from about 1,450 to 5,500 characters, context growth per call from 2,450 to 5,800 tokens, and model calls before a handoff from 225 to 78. Rolling back to 2.1.339 restored the old numbers.</li>
+<li><a href="https://github.com/anthropics/claude-code/issues/118276">Issue #118276</a>: sessions grew about 3x faster per call from 2.1.351 on, mostly from larger Bash results.</li>
+<li><a href="https://github.com/anthropics/claude-code/issues/117998">Issue #117998</a>: a sudden increase in tool output size and context growth with the same CLI version and model.</li>
+</ul>
+<p>The growth shows in the API <code>usage</code> figures, so it is real input on every following turn, not only bigger transcript files. If your sessions match, add your numbers to the closest issue: version-by-version rows are what makes a report actionable.</p>
+
+<h2 id="measure">2. Measure it from your transcripts</h2>
+<p>Claude Code keeps each session as JSONL under <code>~/.claude/projects</code>. Each message records the Claude Code version and the token <code>usage</code> of the call. <a href="https://github.com/Marcello00921/cc-output-cap">cc-output-cap</a> ships <code>context_growth.py</code>, a standard-library script that turns those files into one row per version: calls, context growth per call, average and largest context, and the median and 90th percentile size of Bash and PowerShell results. It prints numbers only, never message content, and sends nothing anywhere.</p>
+<pre><code>curl -fsSL -o context_growth.py https://raw.githubusercontent.com/Marcello00921/cc-output-cap/main/context_growth.py
+python context_growth.py
+python context_growth.py --days 30 --sidechains --json</code></pre>
+<p>The default reads the last 7 days of the main thread. <code>--sidechains</code> adds subagent calls and <code>--big</code> sets the size counted as a large Bash result (10,000 characters by default). Run it before and after an update: if the median Bash result or growth per call jumps between two version rows and your commands did not change, you are seeing the reported effect.</p>
+
+<h2 id="limits">3. What Claude Code does with a long output</h2>
+<p>From the <a href="https://code.claude.com/docs/en/tools-reference#output-limits">tools reference (Output limits)</a>, checked on 19 Dec 2026:</p>
+<div class="tbl"><table>
+<tr><th>result</th><th>what Claude gets</th></tr>
+<tr><td>valid, up to about 30,000 characters</td><td>the whole output, inline</td></tr>
+<tr><td>valid, above that</td><td>the path of a file with the full output, plus a preview of up to 2,000 characters, usually from the start</td></tr>
+<tr><td>failure</td><td>up to about 10,000 characters inline, then a head-and-tail excerpt, with no file path</td></tr>
+</table></div>
+<p>So every result between a few thousand and 30,000 characters lands inline in full and is sent again on every later turn. <code>BASH_MAX_OUTPUT_LENGTH</code> changes how much Claude Code reads back from the output file (30,000 by default, up to 150,000); it does not make results smaller.</p>
+
+<h2 id="setting">4. Lower the inline ceiling with a setting</h2>
+<p>The <a href="https://code.claude.com/docs/en/settings-reference#bashoutputmaxchars"><code>bashOutputMaxChars</code></a> setting (Claude Code v2.1.261 or later) sizes the inline ceiling for valid results. Claude Code clamps it to the range 4,000 to 128,000, so it can also lower the ceiling:</p>
+<pre><code>{
+  "bashOutputMaxChars": 12000
+}</code></pre>
+<p>The trade-off: above the new ceiling Claude gets the file path and a preview of the start of the output. In build and test logs the error is usually at the end, so Claude often needs an extra <code>Read</code> to find it.</p>
+
+<h2 id="cap">5. Trim with a hook that keeps head and tail</h2>
+<p><code>output_cap.py</code> from <a href="https://github.com/Marcello00921/cc-output-cap">cc-output-cap</a> is a <code>PostToolUse</code> hook for Bash, PowerShell and MCP tools. Above its cap (12,000 characters by default, <code>OUTPUT_CAP_CHARS</code>) it keeps the first 4,000 and the last 3,000 characters, saves the full output to a file and puts the path in between. Short stderr is never trimmed, failed commands are left alone, and any internal error makes it pass the result through unchanged.</p>
+<pre><code>curl -fsSL --create-dirs -o .claude/hooks/output_cap.py https://raw.githubusercontent.com/Marcello00921/cc-output-cap/main/output_cap.py</code></pre>
+<p>Then in <code>.claude/settings.json</code> (use <code>python3</code> if that is your interpreter):</p>
+<pre><code>{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/output_cap.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+<p>Above about 30,000 characters the native file-and-preview behaviour takes over and the hook's replacement is ignored, so the hook covers the band from its cap up to the native ceiling. Add <code># no-cap</code> to a command when you need one output in full. Each trim is logged with the size before and after, and <code>context_growth.py</code> run before and after installing it shows whether growth per call went down.</p>
+
+<p><small>Checked against the Claude Code docs on 19 Dec 2026. Limits and setting ranges come from the docs; the numbers in section 1 come from the linked issues, so you can see whether your case is the same.</small></p>
+</body>
+</html>
