@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Claude Code: "Background command was stopped after reaching its background time limit"</title>
+<meta name="description" content="Why Claude Code stops long background commands in -p, SDK and CI runs, how to raise the 30-minute and 2-hour limits, and how to run a job fully detached.">
+<link rel="canonical" href="https://marcello00921.github.io/claude-code-background-command-time-limit/">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
+h1{font-size:1.5rem;margin-bottom:.3rem;text-wrap:balance}
+h2{font-size:1.15rem;margin-top:2rem}
+p.lead{margin-top:0;color:#444}
+a{color:#0b57d0}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre{background:#f4f4f4;padding:.8rem;overflow-x:auto;border-radius:4px}
+pre code{overflow-wrap:normal}
+.tbl{overflow-x:auto}
+td code{overflow-wrap:normal;white-space:nowrap}
+table{border-collapse:collapse;margin:.8rem 0;font-size:.95em}
+th,td{border:1px solid #ccc;padding:.35rem .55rem;text-align:left;vertical-align:top}
+small{color:#555}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e8e8e8}p.lead,small{color:#b5b5b5}a{color:#8ab4f8}pre{background:#1e1e1e}th,td{border-color:#444}}
+</style>
+</head>
+<body>
+<p><small><a href="https://marcello00921.github.io/">Open-source tools</a></small></p>
+<h1>Claude Code: "Background command was stopped after reaching its background time limit"</h1>
+<p class="lead">Claude started a long build, test run or render with <code>run_in_background</code>, and some time later the session shows <code>Background command "&lt;description&gt;" was stopped after reaching its background time limit</code>. The job is gone, half done. Users reported it as an undocumented limit in <a href="https://github.com/anthropics/claude-code/issues/98273">issue #98273</a>; it is now documented. Everything below follows the current <a href="https://code.claude.com/docs/en/tools-reference#time-limit-for-background-commands">tools reference (Time limit for background commands)</a>.</p>
+
+<div class="tbl"><table>
+<tr><th>you need</th><th>do this</th><th>go to</th></tr>
+<tr><td>to know if the limit applies to you</td><td>check how the session runs</td><td><a href="#when">section 1</a></td></tr>
+<tr><td>one job to run longer, up to 2 hours</td><td>ask for a longer <code>timeout</code></td><td><a href="#timeout">section 2</a></td></tr>
+<tr><td>longer jobs in every run</td><td>raise the limits with two environment variables</td><td><a href="#raise">section 3</a></td></tr>
+<tr><td>a foreground command that times out at 2 minutes</td><td>the foreground limit is a different one</td><td><a href="#foreground">section 4</a></td></tr>
+<tr><td>a job that outlives the subagent, the session or a crash</td><td>run it detached, outside Claude Code</td><td><a href="#detach">section 5</a></td></tr>
+</table></div>
+
+<h2 id="when">1. When the limit applies</h2>
+<p>Only in sessions that run unattended: a run with the <code>-p</code> flag, an Agent SDK application, a CI job or a cloud session. A local session you work in from a terminal, the desktop app or the VS Code extension has no time limit on background commands. The limit arrived in v2.1.285 and applied to every session until v2.1.288, so if you saw it in an interactive terminal, update Claude Code.</p>
+<p>The clock starts when the command enters the background:</p>
+<ul>
+<li><strong>Started in the background:</strong> 30 minutes, or the <code>timeout</code> Claude passed with <code>run_in_background</code>, up to 2 hours.</li>
+<li><strong>Started in the foreground and moved to the background at its timeout:</strong> 30 minutes from the move, or the unused part of a longer <code>timeout</code> Claude asked for, up to 2 hours.</li>
+<li><strong>A <code>-p</code> run whose prompt you pass as text</strong> (not with <code>--input-format stream-json</code>): both defaults are 10 minutes instead of 30.</li>
+</ul>
+<p>Separately, a command that a <em>foreground</em> subagent started stops when that subagent's run ends, whatever the time limit. A command started by the main conversation or by a background subagent keeps running after the final response.</p>
+
+<h2 id="timeout">2. Ask for a longer timeout</h2>
+<p>When the limit stops a command, Claude Code tells Claude why, and Claude can start it again with a longer <code>timeout</code>. You save the lost run by saying it up front:</p>
+<pre><code>Run the full test suite in the background with a 90-minute timeout, then report the failures.</code></pre>
+<p>That works up to the 2-hour maximum. In a <code>-p</code> script, put the sentence in the prompt itself, since nobody is there to answer when the first try is cut off.</p>
+
+<h2 id="raise">3. Raise the limits for every run</h2>
+<p>Two <a href="https://code.claude.com/docs/en/env-vars">environment variables</a> raise the limits, for Bash and PowerShell alike. Both take milliseconds and neither can shorten a limit; a lower value keeps the defaults.</p>
+<ul>
+<li><code>BASH_DEFAULT_TIMEOUT_MS</code> above <code>1800000</code> (30 minutes) replaces the 30-minute default. In a <code>-p</code> run with a text prompt, any value above <code>600000</code> replaces its 10-minute default.</li>
+<li><code>BASH_MAX_TIMEOUT_MS</code> above <code>7200000</code> (2 hours) raises the 2-hour maximum.</li>
+</ul>
+<p>Set them in the shell that launches the run, or in the <code>env</code> block of <code>settings.json</code>. This gives every background command 1 hour by default and lets Claude ask for up to 4:</p>
+<pre><code>{
+  "env": {
+    "BASH_DEFAULT_TIMEOUT_MS": "3600000",
+    "BASH_MAX_TIMEOUT_MS": "14400000"
+  }
+}</code></pre>
+<p>The same two variables set the foreground limits (next section), so these values also let a foreground command be given up to 4 hours. In CI, set them in the job's environment rather than in a committed settings file, so only that job gets the longer limit.</p>
+
+<h2 id="foreground">4. The foreground limit is a different one</h2>
+<p>A command Claude runs in the foreground gets 2 minutes when Claude passes no <code>timeout</code> (<code>BASH_DEFAULT_TIMEOUT_MS</code>) and at most 10 minutes when it asks for one (<code>BASH_MAX_TIMEOUT_MS</code>; the ceiling is the larger of the two). When a foreground command reaches its timeout, Claude Code can move it to the background instead of killing it, and from then on the background limit of section 1 counts. So a long job in an unattended run is best started in the background from the beginning, with its own <code>timeout</code>.</p>
+
+<h2 id="detach">5. Run it detached, outside Claude Code</h2>
+<p>Some jobs should not depend on the session at all: a 3-hour render, a nightly build started by a short-lived subagent, a run that has to survive the session ending. <a href="https://github.com/Marcello00921/cc-run-detached">cc-run-detached</a> starts the command as a process Claude Code does not own, writes its state and exit code to a file, and lets Claude check on it with short calls. Python 3.8+, standard library only, Windows, macOS and Linux:</p>
+<pre><code>curl -fsSL --create-dirs -o tools/run_detached.py https://raw.githubusercontent.com/Marcello00921/cc-run-detached/main/run_detached.py
+python tools/run_detached.py --launch nightly -- npm run build
+python tools/run_detached.py --wait nightly --timeout 270
+python tools/run_detached.py --status nightly</code></pre>
+<p><code>--launch</code> returns at once. <code>--wait</code> blocks for at most the seconds you give and exits 0 when the job finished with rc 0, 3 when it failed and 4 while it is still running, so each check is a short foreground call far below any limit. On Windows the job also survives a tree kill of the shell that launched it (<code>taskkill /T</code>), which a plain <code>start</code> or <code>nohup</code> does not. The trade-off: Claude Code no longer stops the job for you, so cancel it yourself if you no longer need it.</p>
+
+<p><small>Checked against the Claude Code docs on 19 Dec 2026. Version numbers and limits come from the docs. The GitHub issue is linked so you can see whether your case is the same.</small></p>
+</body>
+</html>
