@@ -38,7 +38,7 @@ small{color:#555}
 <p>Claude Code then refuses any Bash call that starts with <code>rm</code>. The <a href="https://code.claude.com/docs/en/permissions">permissions docs</a> are clear about the limit: a Bash rule matches the command text, not the program. <code>Bash(rm *)</code> stops <code>rm -rf build/</code>, but not <code>/bin/rm -rf build/</code> or <code>bash -c 'rm -rf build/'</code>. It also blocks the harmless <code>rm notes.txt</code>, so people tend to remove it.</p>
 
 <h2 id="hook">2. A PreToolUse hook: look at the real path before it runs</h2>
-<p>A <a href="https://code.claude.com/docs/en/hooks">PreToolUse hook</a> receives every Bash command as JSON on stdin, before it runs, and can answer with <code>permissionDecision: "deny"</code>. This one denies a recursive <code>rm</code> when the target is outside the project folder, is the project folder itself, or depends on a variable that may be empty. It reads through <code>/bin/rm</code>, <code>sudo</code>, <code>bash -c '…'</code> and commands joined with <code>&amp;&amp;</code>, <code>;</code> or <code>|</code>. A recursive delete inside the project, a plain <code>rm file</code> and every other command pass with no decision, so your normal permission flow still applies.</p>
+<p>A <a href="https://code.claude.com/docs/en/hooks">PreToolUse hook</a> receives every Bash command as JSON on stdin, before it runs, and can answer with <code>permissionDecision: "deny"</code>. This one checks every <code>rm</code>, with or without <code>-r</code>, and denies it when the target is outside the project folder, is the project folder itself, depends on a variable or a brace expansion, or is a relative path after a <code>cd</code>. It reads through <code>/bin/rm</code>, <code>sudo</code>, <code>eval</code>, <code>bash -c '…'</code> and commands joined with <code>&amp;&amp;</code>, <code>;</code> or <code>|</code>, and denies <code>rm</code> fed by <code>xargs</code>, whose paths it cannot see. A delete inside the project and every other command pass with no decision, so your normal permission flow still applies.</p>
 <p>Save it as <code>.claude/hooks/rm_guard.py</code> in your project. Python standard library only:</p>
 <pre id="rm-guard-py"><code>import json
 import os
@@ -48,7 +48,7 @@ import sys
 data = json.load(sys.stdin)
 command = (data.get("tool_input") or {}).get("command", "")
 root = os.path.realpath(data.get("cwd") or os.getcwd())
-WRAPPERS = ("sudo", "command", "env", "nohup", "time", "xargs")
+WRAPPERS = ("sudo", "doas", "command", "env", "nohup", "time", "timeout", "nice", "exec")
 SEPARATORS = (";", "&amp;&amp;", "||", "|", "&amp;", ";;")
 
 
@@ -85,26 +85,38 @@ def check(text):
         parts = list(segments(text))
     except ValueError:
         deny("could not parse the command")
+    moved = False
     for words in parts:
-        while words and os.path.basename(words[0]) in WRAPPERS:
+        while words and words[0] in ("(", ")", "{", "}", "!"):
             words = words[1:]
         if not words:
             continue
         name = os.path.basename(words[0])
+        if name in ("cd", "pushd", "popd"):
+            moved = True
+            continue
         if name in ("sh", "bash", "zsh") and "-c" in words:
             i = words.index("-c")
             if i + 1 &lt; len(words):
                 check(words[i + 1])
             continue
-        if name != "rm":
+        if name == "eval":
+            check(" ".join(words[1:]))
             continue
-        args = words[1:]
-        short = "".join(a[1:] for a in args if a.startswith("-") and not a.startswith("--"))
-        if "r" not in short.lower() and "--recursive" not in args:
+        at = [i for i, w in enumerate(words) if os.path.basename(w) == "rm"]
+        if not at:
             continue
-        for target in (a for a in args if not a.startswith("-")):
-            if "$" in target or "`" in target:
+        if name == "xargs":
+            deny("xargs feeds rm paths this hook cannot see")
+        if name != "rm" and name not in WRAPPERS:
+            continue  # "echo rm", "git rm": not a delete by rm
+        for target in (a for a in words[at[0] + 1:] if not a.startswith("-")):
+            if any(c in target for c in "$`{}"):
                 deny(target + " is computed when the command runs and may be empty")
+            if target.startswith("~") and not (target == "~" or target.startswith("~/")):
+                deny(target + " uses a ~ form this hook does not resolve")
+            if moved and not os.path.isabs(os.path.expanduser(target)):
+                deny(target + " is relative to a folder changed by cd")
             if any(c in target for c in "*?["):
                 target = os.path.dirname(target) or "."
             path = os.path.realpath(os.path.join(root, os.path.expanduser(target)))
@@ -140,12 +152,16 @@ check(command)
 <tr><td><code>/bin/rm -rf ~</code></td><td>deny</td></tr>
 <tr><td><code>bash -c 'rm -rf ../other'</code></td><td>deny</td></tr>
 <tr><td><code>git status &amp;&amp; rm -r ../other</code></td><td>deny</td></tr>
-<tr><td><code>sudo rm -fr /etc</code></td><td>deny</td></tr>
+<tr><td><code>sudo -u root rm -fr /etc</code></td><td>deny</td></tr>
+<tr><td><code>rm -rf {/,x}</code></td><td>deny: the shell expands it to <code>/</code> and <code>x</code></td></tr>
+<tr><td><code>cd .. &amp;&amp; rm -rf project</code></td><td>deny</td></tr>
+<tr><td><code>ls | xargs rm -rf</code></td><td>deny</td></tr>
+<tr><td><code>rm --rec /</code></td><td>deny</td></tr>
 <tr><td><code>rm -rf build</code>, <code>rm -rf build/*</code></td><td>no decision (inside the project)</td></tr>
 <tr><td><code>rm notes.txt</code>, <code>npm test</code></td><td>no decision</td></tr>
 </tbody>
 </table>
-<p>It is a short example, not a full parser. It does not follow <code>find -delete</code>, <code>git clean</code>, <code>python -c "shutil.rmtree(…)"</code> or PowerShell's <code>Remove-Item -Recurse</code>.</p>
+<p>It is a short, best-effort example, not a full shell parser: a determined command can still get past any check that reads text. The real boundary is the sandbox below. It does not follow <code>find -delete</code>, <code>git clean</code>, <code>python -c "shutil.rmtree(…)"</code> or PowerShell's <code>Remove-Item -Recurse</code>.</p>
 
 <h2 id="sandbox">3. The Bash sandbox: limit writes whatever the command says</h2>
 <p>Rules and hooks read the command text. The <a href="https://code.claude.com/docs/en/sandboxing">Bash sandbox</a> works at the operating system level: a sandboxed command can only write inside the folder you started Claude Code in, so <code>touch ~/notes.txt</code> fails with <code>Read-only file system</code> on Linux and WSL2, or <code>Operation not permitted</code> on macOS. Turn it on with <code>/sandbox</code>. Two notes from the docs: Claude can ask to rerun a failed command outside the sandbox (auto mode or <code>bypassPermissions</code> can approve that with no prompt), and the built-in Read, Edit and Write tools are governed by your permission rules, not by the sandbox.</p>
