@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Claude Code: "File content exceeds maximum allowed tokens (25000)" and how to fix it</title>
+<meta name="description" content="Why the Claude Code Read tool stops at 25,000 tokens and five ways around it: offset and limit, Grep, allow_large, a higher cap, or splitting the file.">
+<link rel="canonical" href="https://marcello00921.github.io/claude-code-file-content-exceeds-maximum-tokens/">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
+h1{font-size:1.5rem;margin-bottom:.3rem;text-wrap:balance}
+h2{font-size:1.15rem;margin-top:2rem}
+p.lead{margin-top:0;color:#444}
+a{color:#0b57d0}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+pre{background:#f4f4f4;padding:.8rem;overflow-x:auto;border-radius:4px}
+pre code{overflow-wrap:normal}
+.tbl{overflow-x:auto}
+td code{overflow-wrap:normal;white-space:nowrap}
+table{border-collapse:collapse;margin:.8rem 0;font-size:.95em}
+th,td{border:1px solid #ccc;padding:.35rem .55rem;text-align:left;vertical-align:top}
+small{color:#555}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e8e8e8}p.lead,small{color:#b5b5b5}a{color:#8ab4f8}pre{background:#1e1e1e}th,td{border-color:#444}}
+</style>
+</head>
+<body>
+<p><small><a href="https://marcello00921.github.io/">Open-source tools</a></small></p>
+<h1>Claude Code: "File content exceeds maximum allowed tokens (25000)"</h1>
+<p class="lead">The message comes from the Read tool. One Read call returns at most 25,000 tokens by default, so a long log, a generated file or a docs dump does not fit in one call. It is <a href="https://github.com/anthropics/claude-code/issues/4002">issue #4002</a>, and the same text shows up in hundreds of other issues. Everything below follows the current <a href="https://code.claude.com/docs/en/tools-reference#large-files">tools reference (Large files)</a>.</p>
+
+<div class="tbl"><table>
+<tr><th>you need</th><th>do this</th><th>go to</th></tr>
+<tr><td>one part of the file</td><td>read a line range with <code>offset</code> and <code>limit</code></td><td><a href="#pages">section 2</a></td></tr>
+<tr><td>a line you can describe</td><td>search with Grep instead of reading</td><td><a href="#grep">section 3</a></td></tr>
+<tr><td>the whole file, once</td><td>ask for it in a single read (<code>allow_large</code>)</td><td><a href="#allow-large">section 4</a></td></tr>
+<tr><td>bigger pages on every read</td><td>raise the cap with an environment variable</td><td><a href="#raise">section 5</a></td></tr>
+<tr><td>a file far larger than any context window</td><td>split it into parts that fit</td><td><a href="#split">section 6</a></td></tr>
+</table></div>
+
+<h2 id="what">1. What the limit is</h2>
+<p>The docs give two limits for a text file. One Read call returns up to 25,000 tokens, or the value of <code>CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS</code>. A whole-file read over 256 KB is refused. What Claude gets when a read goes over them:</p>
+<ul>
+<li><strong>Whole file over the token limit:</strong> the first page of the file, with a <code>PARTIAL view</code> notice that says how much it received and how to read more.</li>
+<li><strong>Whole file over 256 KB, or an <code>offset</code>/<code>limit</code> read over the token limit:</strong> the error, telling it to read a portion or to search with Grep.</li>
+</ul>
+<p>Older versions returned the error for any file over the limit, which is the text in issue #4002. Either way Claude can keep going: the fix is to read less per call, read on purpose in one call, or change the file.</p>
+
+<h2 id="pages">2. Read it in pages</h2>
+<p>Read takes <code>offset</code> (the first line) and <code>limit</code> (how many lines). Claude does this on its own after the error, but it pages faster when you name the range:</p>
+<pre><code>Read lines 1600 to 1700 of logs/app.log</code></pre>
+<p>Lines are not all the same size. A minified file or a JSON dump on one line can pass the token limit in a few lines; reformat it first (<code>python -m json.tool big.json &gt; big.pretty.json</code>) so the pages break where you expect.</p>
+
+<h2 id="grep">3. Search instead of reading</h2>
+<p>If you can say what you are looking for, ask for a search: "find the failed charge in logs/app.log" leads Claude to Grep, which returns the matching lines and their numbers. Then it reads only around them with <code>offset</code> and <code>limit</code>. For a log or a large data file this is usually the cheapest way, and it leaves the context free for the work.</p>
+
+<h2 id="allow-large">4. Read the whole file in one call</h2>
+<p>On Claude Code v2.1.296 or later, Read has <code>allow_large: true</code>. It reads the whole file, or a long line range, sized against the room left in the session's <a href="https://code.claude.com/docs/en/context-window">context window</a> instead of the default limits. Claude sets it when it needs to, for example when you ask for the entire file:</p>
+<pre><code>Read src/schema.sql, the whole file in a single Read call, then list every table without a primary key</code></pre>
+<p>If the file is more than the room left, the read still fails, so this does not help with a file larger than the context window. Images, PDFs and notebooks keep their own limits.</p>
+
+<h2 id="raise">5. Raise the cap for every read</h2>
+<p>Set <a href="https://code.claude.com/docs/en/env-vars"><code>CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS</code></a> in your shell or in the <code>env</code> block of <code>settings.json</code>:</p>
+<pre><code>{
+  "env": {
+    "CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS": "50000"
+  }
+}</code></pre>
+<p>This changes every read, including the ones Claude makes on its own, so each page is bigger and the context fills sooner. For one file, section 4 is the better choice; set the variable only if you read large files all day.</p>
+
+<h2 id="split">6. Split a file that no window holds</h2>
+<p>A docs dump is the common case: the 286 pages of the Python library docs are one Markdown file of 7.3 million characters, about 1.8 M tokens. No setting reads that in one call. Split it into parts that each fit one Read, plus a table of contents that says which part has which page. <a href="https://github.com/Marcello00921/agent-docs-fetch">agent-docs-fetch</a> does both in one step when it downloads the docs:</p>
+<pre><code>pip install git+https://github.com/Marcello00921/agent-docs-fetch.git
+docs-fetch --url https://docs.python.org/3/library/asyncio-task.html --split-tokens 20000
+# or split a snapshot you already have, without downloading again
+docs-fetch --split-only docs_fetch/docs.python.org_2026-12-19 --split-tokens 20000</code></pre>
+<p>That writes <code>parts/all-001.md</code>, <code>all-002.md</code> and so on, each under about 20,000 tokens (116 parts for the Python docs), and <code>parts/contents.md</code>. A page that fits in a part is never cut; a page larger than the limit is cut at a line break and marked "(continued)". Tell Claude to open <code>contents.md</code> first and then only the part it needs. The size is estimated at four characters per token, and code-heavy docs use more tokens per character, so if Read still refuses a part, run <code>--split-only</code> again with a lower number.</p>
+<p>For a file that is not docs, any splitter that cuts at line breaks works, for example <code>split -l 2000 big.log part-</code>, and Grep across the parts still finds everything.</p>
+
+<p><small>Checked against the Claude Code docs on 19 Dec 2026. Version numbers come from the docs. The GitHub issue is linked so you can see whether your case is the same.</small></p>
+</body>
+</html>
