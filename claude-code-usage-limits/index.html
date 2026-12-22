@@ -8,21 +8,35 @@
 <meta name="description" content="Three ways to see how much of your Claude Code 5-hour and weekly limit is left: /usage, the status line rate_limits fields, and a daily pace band.">
 <link rel="canonical" href="https://marcello00921.github.io/claude-code-usage-limits/">
 <style>
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
-h1{font-size:1.5rem;margin-bottom:.3rem;text-wrap:balance}
-h2{font-size:1.15rem;margin-top:2rem}
-p.lead{margin-top:0;color:#444}
-a{color:#0b57d0}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url(/_astro/instrument-serif-latin-400-normal.DnYpCC2O.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/_astro/instrument-serif-latin-400-italic.DKMiL14s.woff2) format("woff2")}
+@font-face{font-family:"Geist Variable";font-weight:100 900;font-display:swap;src:url(/_astro/geist-latin-wght-normal.BgDaEnEv.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono Variable";font-weight:100 900;font-display:swap;src:url(/_astro/geist-mono-latin-wght-normal.XN7g48iV.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:oklch(.968 .006 85);--surface:oklch(.942 .008 84);--ink:oklch(.185 .006 75);--muted:oklch(.415 .008 75);--rule:oklch(.865 .009 82);--accent:oklch(.435 .095 62)}
+@media (prefers-color-scheme:dark){:root{--bg:oklch(.165 .004 80);--surface:oklch(.2 .004 80);--ink:oklch(.935 .006 85);--muted:oklch(.725 .008 82);--rule:oklch(.29 .008 80);--accent:oklch(.8 .078 78)}}
+body{font-family:"Geist Variable",Geist,Arial,sans-serif;max-width:46rem;margin:0 auto;padding:1.6rem 1.25rem 4rem;line-height:1.62;color:var(--ink);background:var(--bg)}
+nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem;font-size:.9rem;margin-bottom:2.6rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent)}
+nav .brand{font-family:"Instrument Serif",Georgia,serif;font-size:1.45rem;color:var(--ink);margin-right:auto}
+nav em{color:var(--accent)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.1rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.01em;margin:0 0 .7rem;text-wrap:balance}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.65rem;line-height:1.2;margin:2.6rem 0 .6rem;text-wrap:balance}
+h3{font-size:1.02rem;margin:2rem 0 .5rem}
+p.lead{margin-top:0;color:var(--muted);font-size:1.06rem}
+a{color:var(--accent);text-underline-offset:.2em}
 a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
-pre{background:#f4f4f4;padding:.8rem;overflow-x:auto;border-radius:4px}
-pre code{overflow-wrap:normal}
-small{color:#555}
-@media (prefers-color-scheme:dark){body{background:#121212;color:#e8e8e8}p.lead,small{color:#b5b5b5}a{color:#8ab4f8}pre{background:#1e1e1e}}
+li{margin:.45rem 0}
+code{font-family:"Geist Mono Variable",ui-monospace,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--surface);border:1px solid var(--rule);padding:.85rem 1rem;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .8rem .5rem 0;text-align:left;vertical-align:top}
+small{color:var(--muted)}
 </style>
 </head>
 <body>
-<p><small><a href="https://marcello00921.github.io/">Open-source tools</a></small></p>
+<nav aria-label="Site"><a class="brand" href="/">Marcello <em>Zamproni</em></a> <a href="/#writing">Writing</a> <a href="/tools/">Tools</a> <a href="/about/">About</a></nav>
 <h1>How to check your Claude Code usage limits</h1>
 <p class="lead">On a Pro, Max or Ultra plan, Claude Code counts your use against a 5-hour window and a 7-day window. You can see both without leaving the terminal. Three ways, from one look to always on.</p>
 
@@ -66,6 +80,11 @@ print(" | ".join(parts) or "limits: shown after the first reply")
   }
 }</code></pre>
 <p>With the example values from the docs (23.5% and 41.2%) the line reads <code>5h 24% (resets in …) | week 41% (resets in …)</code>. Claude Code also refreshes the line when a window reaches its <code>resets_at</code> time, so the number drops back without a new message.</p>
+
+<h3 id="hooks">Read the limits from a hook or a script</h3>
+<p>Hooks and shell scripts cannot read the status line from the screen. The fix is to have the status line save <code>rate_limits</code> to a file. <a href="https://github.com/Marcello00921/cc-quota-band/blob/main/statusline/quota_statusline.py">quota_statusline.py</a> does that: it writes <code>rate-limits.json</code> in your Claude Code config folder, and <code>--check</code> turns it into an exit code.</p>
+<pre><code>python quota_statusline.py --check --max-week 85 --block-rc 2</code></pre>
+<p>In a <code>PreToolUse</code> hook on the <code>Agent</code> tool, that line stops new subagents at 85% of the week and tells Claude why. It exits 3, which does not block, when there is no fresh reading. Headless <code>claude -p</code> runs do not run the status line, so they do not refresh the file. Tested with the input from the docs, not yet inside a live session. Setup is in the <a href="https://github.com/Marcello00921/cc-quota-band#let-hooks-and-scripts-read-your-quota">README</a>.</p>
 
 <h2 id="pace">3. Daily pace: is today too fast for the week?</h2>
 <p>The weekly percentage moves slowly. By the time it looks high, the rest of the week is gone. What helps is a daily budget: how much of the week you spent <em>today</em>, against an even pace.</p>
