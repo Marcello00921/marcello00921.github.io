@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Claude Code killed all node processes? Block kill-by-name commands</title>
+<meta name="description" content="taskkill /IM node.exe or pkill node takes down your dev servers, other sessions and Claude Code itself. A PreToolUse hook that denies it.">
+<link rel="canonical" href="https://marcello00921.github.io/claude-code-killed-all-node-processes/">
+<style>
+@font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url(/_astro/instrument-serif-latin-400-normal.DnYpCC2O.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/_astro/instrument-serif-latin-400-italic.DKMiL14s.woff2) format("woff2")}
+@font-face{font-family:"Geist Variable";font-weight:100 900;font-display:swap;src:url(/_astro/geist-latin-wght-normal.BgDaEnEv.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono Variable";font-weight:100 900;font-display:swap;src:url(/_astro/geist-mono-latin-wght-normal.XN7g48iV.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:oklch(.968 .006 85);--surface:oklch(.942 .008 84);--ink:oklch(.185 .006 75);--muted:oklch(.415 .008 75);--rule:oklch(.865 .009 82);--accent:oklch(.435 .095 62)}
+@media (prefers-color-scheme:dark){:root{--bg:oklch(.165 .004 80);--surface:oklch(.2 .004 80);--ink:oklch(.935 .006 85);--muted:oklch(.725 .008 82);--rule:oklch(.29 .008 80);--accent:oklch(.8 .078 78)}}
+body{font-family:"Geist Variable",Geist,Arial,sans-serif;max-width:46rem;margin:0 auto;padding:1.6rem 1.25rem 4rem;line-height:1.62;color:var(--ink);background:var(--bg)}
+nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem;font-size:.9rem;margin-bottom:2.6rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent)}
+nav .brand{font-family:"Instrument Serif",Georgia,serif;font-size:1.45rem;color:var(--ink);margin-right:auto}
+nav em{color:var(--accent)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.1rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.01em;margin:0 0 .7rem;text-wrap:balance}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.65rem;line-height:1.2;margin:2.6rem 0 .6rem;text-wrap:balance}
+h3{font-size:1.02rem;margin:2rem 0 .5rem}
+p.lead{margin-top:0;color:var(--muted);font-size:1.06rem}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+li{margin:.45rem 0}
+code{font-family:"Geist Mono Variable",ui-monospace,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--surface);border:1px solid var(--rule);padding:.85rem 1rem;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .8rem .5rem 0;text-align:left;vertical-align:top}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<nav aria-label="Site"><a class="brand" href="/">Marcello <em>Zamproni</em></a> <a href="/#writing">Writing</a> <a href="/tools/">Tools</a> <a href="/about/">About</a></nav>
+<h1>Claude Code killed all node processes? Block kill-by-name commands</h1>
+<p class="lead">Asked to restart a dev server, an agent may run <code>taskkill //F //IM node.exe</code> or <code>pkill node</code>. That ends every process with that name: your other dev servers, MCP servers, other sessions, and sometimes the session that ran it (<a href="https://github.com/anthropics/claude-code/issues/3068">#3068</a>, <a href="https://github.com/anthropics/claude-code/issues/9970">#9970</a>, <a href="https://github.com/anthropics/claude-code/issues/13941">#13941</a>).</p>
+
+<h2 id="builtin">1. What the built-in guard covers</h2>
+<p>The <a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">changelog</a> entry for 2.1.214 reads: "Fixed Bash tool killing the Claude session when a <code>pkill -f</code> pattern accidentally matched the CLI's own process (Linux)". It protects the CLI. It says nothing about <code>taskkill</code> or <code>Stop-Process</code> on Windows, or about your own servers.</p>
+
+<h2 id="hook">2. Deny it with a PreToolUse hook</h2>
+<p><a href="https://github.com/Marcello00921/cc-windows-guards/blob/main/kill_by_name.py">kill_by_name.py</a> is one standard-library file. It reads the command before it runs and, if the command picks processes by name, denies it and tells Claude to kill the PID it started. From your project's root (on Windows, in Git Bash):</p>
+<pre><code>curl -fsSL --create-dirs -o .claude/hooks/kill_by_name.py https://raw.githubusercontent.com/Marcello00921/cc-windows-guards/main/kill_by_name.py</code></pre>
+<p>Then add this to <code>.claude/settings.json</code> and restart Claude Code. <code>python</code> must be on your PATH (use <code>python3</code> if that is its name).</p>
+<pre><code>{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/kill_by_name.py\"",
+            "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+
+<h2 id="table">3. What it denies and what it lets through</h2>
+<div class="tbl"><table>
+<tr><th>command</th><th>decision</th></tr>
+<tr><td><code>taskkill /IM node.exe</code>, <code>taskkill /FI "IMAGENAME eq node.exe"</code></td><td>deny</td></tr>
+<tr><td><code>pkill node</code>, <code>killall node</code>, <code>pidof node | xargs kill</code></td><td>deny</td></tr>
+<tr><td><code>ps aux | grep node | awk '{print $2}' | xargs kill -9</code></td><td>deny</td></tr>
+<tr><td><code>Stop-Process -Name node</code>, <code>Get-Process node | Stop-Process</code></td><td>deny</td></tr>
+<tr><td><code>taskkill /PID 4312 /T /F</code>, <code>kill 4312</code>, <code>Stop-Process -Id 4312</code></td><td>allow</td></tr>
+<tr><td><code>lsof -ti :3000 | xargs kill</code></td><td>allow</td></tr>
+<tr><td><code>grep -rn "pkill" .</code>, <code>git commit -m "block killall"</code></td><td>allow: they only mention it</td></tr>
+</table></div>
+
+<h2 id="port">4. Stop only the server on one port</h2>
+<p>This is what you want the agent to do instead. PowerShell:</p>
+<pre><code>Get-NetTCPConnection -LocalPort 3000 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess }</code></pre>
+<p>macOS and Linux. <code>-sTCP:LISTEN</code> keeps clients of the port, such as your browser, out of the list (<a href="https://github.com/anthropics/claude-code/issues/94469">#94469</a>):</p>
+<pre><code>lsof -ti tcp:3000 -sTCP:LISTEN | xargs kill</code></pre>
+
+<h2 id="limits">5. Limits</h2>
+<p>The hook reads the command text. It does not see a kill written inside a script file or made through a language runtime, and an unusual spelling can get past it. It is a seat belt, not a sandbox. The same repository has a second guard for <a href="https://marcello00921.github.io/stop-claude-code-rm-rf/">rm -rf outside your project</a>.</p>
+
+<p><small>Checked on 22 Dec 2026 with 52 labelled commands (kill-by-name ones denied, harmless ones allowed) and the repository's unit tests, on Windows.</small></p>
+</body>
+</html>

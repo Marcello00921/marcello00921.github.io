@@ -10,6 +10,10 @@
 
 - [Agent Verdict Bench (PT-BR)](https://huggingface.co/datasets/mASMK2/agent-verdict-bench-ptbr): 14 short engineering tasks where a coding agent tends to say “done” when it is not, each with its own checker. Tasks in Portuguese, on Hugging Face.
 
+- [Claude Code not reading AGENTS.md? Find the file that shadows it](https://marcello00921.github.io/claude-code-not-reading-agents-md/): A one-file checker for the CLAUDE.md or CLAUDE.local.md that takes its place, the setting that loads both, and .agents/skills.
+
+- [Claude Code killed all node processes? Block kill-by-name commands](https://marcello00921.github.io/claude-code-killed-all-node-processes/): A PreToolUse hook that denies taskkill /IM, pkill and killall, and how to stop only the server on one port.
+
 - [How to stop Claude Code from running rm -rf outside your project](https://marcello00921.github.io/stop-claude-code-rm-rf/): Deny rules, a PreToolUse hook that checks the real path, the Bash sandbox, and what /rewind cannot undo.
 
 - [Claude Code context filling up faster: large Bash results, measure and cap](https://marcello00921.github.io/claude-code-context-filling-up-fast/): Measure Bash result size and context growth per version from your transcripts, and trim large outputs.

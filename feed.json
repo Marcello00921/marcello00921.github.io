@@ -135,6 +135,24 @@
       "language": "en"
     },
     {
+      "id": "https://marcello00921.github.io/claude-code-not-reading-agents-md/",
+      "url": "https://marcello00921.github.io/claude-code-not-reading-agents-md/",
+      "title": "Claude Code not reading AGENTS.md? Find the file that shadows it",
+      "summary": "A one-file checker for the CLAUDE.md or CLAUDE.local.md that takes its place, the setting that loads both, and .agents/skills.",
+      "content_text": "A one-file checker for the CLAUDE.md or CLAUDE.local.md that takes its place, the setting that loads both, and .agents/skills.",
+      "date_published": "2026-12-22T00:00:00.000Z",
+      "language": "en"
+    },
+    {
+      "id": "https://marcello00921.github.io/claude-code-killed-all-node-processes/",
+      "url": "https://marcello00921.github.io/claude-code-killed-all-node-processes/",
+      "title": "Claude Code killed all node processes? Block kill-by-name commands",
+      "summary": "A PreToolUse hook that denies taskkill /IM, pkill and killall, and how to stop only the server on one port.",
+      "content_text": "A PreToolUse hook that denies taskkill /IM, pkill and killall, and how to stop only the server on one port.",
+      "date_published": "2026-12-22T00:00:00.000Z",
+      "language": "en"
+    },
+    {
       "id": "https://marcello00921.github.io/stop-claude-code-rm-rf/",
       "url": "https://marcello00921.github.io/stop-claude-code-rm-rf/",
       "title": "How to stop Claude Code from running rm -rf outside your project",

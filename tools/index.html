@@ -7,17 +7,35 @@
 <meta name="description" content="Small, tested, standard-library tools: Claude Code hooks for Windows, a detached runner, a local telemetry sink, CPF check digits and NF-e renaming.">
 <link rel="canonical" href="https://marcello00921.github.io/tools/">
 <style>
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
-h1{font-size:1.5rem;margin-bottom:.3rem}
-p.lead{margin-top:0;color:#444}
-ul{padding-left:1.1rem}
-li{margin:.7rem 0}
-a{color:#0b57d0}
-small{color:#555}
-@media (prefers-color-scheme:dark){body{background:#121212;color:#e8e8e8}p.lead,small{color:#b5b5b5}a{color:#8ab4f8}}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url(/_astro/instrument-serif-latin-400-normal.DnYpCC2O.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/_astro/instrument-serif-latin-400-italic.DKMiL14s.woff2) format("woff2")}
+@font-face{font-family:"Geist Variable";font-weight:100 900;font-display:swap;src:url(/_astro/geist-latin-wght-normal.BgDaEnEv.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono Variable";font-weight:100 900;font-display:swap;src:url(/_astro/geist-mono-latin-wght-normal.XN7g48iV.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:oklch(.968 .006 85);--surface:oklch(.942 .008 84);--ink:oklch(.185 .006 75);--muted:oklch(.415 .008 75);--rule:oklch(.865 .009 82);--accent:oklch(.435 .095 62)}
+@media (prefers-color-scheme:dark){:root{--bg:oklch(.165 .004 80);--surface:oklch(.2 .004 80);--ink:oklch(.935 .006 85);--muted:oklch(.725 .008 82);--rule:oklch(.29 .008 80);--accent:oklch(.8 .078 78)}}
+body{font-family:"Geist Variable",Geist,Arial,sans-serif;max-width:46rem;margin:0 auto;padding:1.6rem 1.25rem 4rem;line-height:1.62;color:var(--ink);background:var(--bg)}
+nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem;font-size:.9rem;margin-bottom:2.6rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent)}
+nav .brand{font-family:"Instrument Serif",Georgia,serif;font-size:1.45rem;color:var(--ink);margin-right:auto}
+nav em{color:var(--accent)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.1rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.01em;margin:0 0 .7rem;text-wrap:balance}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.65rem;line-height:1.2;margin:2.6rem 0 .6rem;text-wrap:balance}
+h3{font-size:1.02rem;margin:2rem 0 .5rem}
+p.lead{margin-top:0;color:var(--muted);font-size:1.06rem}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+li{margin:.45rem 0}
+code{font-family:"Geist Mono Variable",ui-monospace,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--surface);border:1px solid var(--rule);padding:.85rem 1rem;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .8rem .5rem 0;text-align:left;vertical-align:top}
+small{color:var(--muted)}
 </style>
 </head>
 <body>
+<nav aria-label="Site"><a class="brand" href="/">Marcello <em>Zamproni</em></a> <a href="/#writing">Writing</a> <a href="/tools/">Tools</a> <a href="/about/">About</a></nav>
 <h1>Open-source tools</h1>
 <p class="lead">Small, tested tools, standard library only. Each page below is the project README; the code is on <a href="https://github.com/Marcello00921">GitHub</a>.</p>
 
@@ -40,6 +58,8 @@ small{color:#555}
 <li><a href="https://marcello00921.github.io/claude-code-webfetch-errors/">Claude Code WebFetch errors: "Unable to verify domain is safe", 403 and wildcard rules</a><br><small>The domain safety check, domain rules that never match, sites that refuse the fetch, long pages cut short, and whole docs sites read from disk.</small></li>
 <li><a href="https://marcello00921.github.io/claude-code-file-content-exceeds-maximum-tokens/">Claude Code: "File content exceeds maximum allowed tokens (25000)"</a><br><small>Why Read stops at 25,000 tokens: offset and limit, Grep, allow_large, a higher cap, and splitting files no window holds.</small></li>
 <li><a href="https://marcello00921.github.io/claude-code-context-filling-up-fast/">Claude Code context filling up faster: large Bash results, measure and cap</a><br><small>Measure Bash result size and context growth per version from your transcripts, and trim large outputs.</small></li>
+<li><a href="https://marcello00921.github.io/claude-code-not-reading-agents-md/">Claude Code not reading AGENTS.md? Find the file that shadows it</a><br><small>A one-file checker for the CLAUDE.md or CLAUDE.local.md that takes its place, the setting that loads both, and .agents/skills.</small></li>
+<li><a href="https://marcello00921.github.io/claude-code-killed-all-node-processes/">Claude Code killed all node processes? Block kill-by-name commands</a><br><small>A PreToolUse hook that denies taskkill /IM, pkill and killall, and how to stop only the server on one port.</small></li>
 <li><a href="https://marcello00921.github.io/claude-code-background-command-time-limit/">Claude Code: "Background command was stopped after reaching its background time limit"</a><br><small>When the 30-minute and 2-hour limits apply, how to raise them, and how to run a long job fully detached.</small></li>
 </ul>
 

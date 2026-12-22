@@ -64,6 +64,22 @@
     <summary>14 short engineering tasks where a coding agent tends to say “done” when it is not, each with its own checker. Tasks in Portuguese, on Hugging Face.</summary>
   </entry>
   <entry xml:lang="en">
+    <title>Claude Code not reading AGENTS.md? Find the file that shadows it</title>
+    <link href="https://marcello00921.github.io/claude-code-not-reading-agents-md/" />
+    <id>https://marcello00921.github.io/claude-code-not-reading-agents-md/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated>
+    <summary>A one-file checker for the CLAUDE.md or CLAUDE.local.md that takes its place, the setting that loads both, and .agents/skills.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <title>Claude Code killed all node processes? Block kill-by-name commands</title>
+    <link href="https://marcello00921.github.io/claude-code-killed-all-node-processes/" />
+    <id>https://marcello00921.github.io/claude-code-killed-all-node-processes/</id>
+    <published>2026-12-22T00:00:00.000Z</published>
+    <updated>2026-12-22T00:00:00.000Z</updated>
+    <summary>A PreToolUse hook that denies taskkill /IM, pkill and killall, and how to stop only the server on one port.</summary>
+  </entry>
+  <entry xml:lang="en">
     <title>How to stop Claude Code from running rm -rf outside your project</title>
     <link href="https://marcello00921.github.io/stop-claude-code-rm-rf/" />
     <id>https://marcello00921.github.io/stop-claude-code-rm-rf/</id>

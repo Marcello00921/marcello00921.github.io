@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Claude Code not reading AGENTS.md? Find the file that shadows it</title>
+<meta name="description" content="Claude Code ignores your AGENTS.md? A CLAUDE.md or CLAUDE.local.md in the folder or above it takes its place. Check yours and fix it.">
+<link rel="canonical" href="https://marcello00921.github.io/claude-code-not-reading-agents-md/">
+<style>
+@font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url(/_astro/instrument-serif-latin-400-normal.DnYpCC2O.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/_astro/instrument-serif-latin-400-italic.DKMiL14s.woff2) format("woff2")}
+@font-face{font-family:"Geist Variable";font-weight:100 900;font-display:swap;src:url(/_astro/geist-latin-wght-normal.BgDaEnEv.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono Variable";font-weight:100 900;font-display:swap;src:url(/_astro/geist-mono-latin-wght-normal.XN7g48iV.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:oklch(.968 .006 85);--surface:oklch(.942 .008 84);--ink:oklch(.185 .006 75);--muted:oklch(.415 .008 75);--rule:oklch(.865 .009 82);--accent:oklch(.435 .095 62)}
+@media (prefers-color-scheme:dark){:root{--bg:oklch(.165 .004 80);--surface:oklch(.2 .004 80);--ink:oklch(.935 .006 85);--muted:oklch(.725 .008 82);--rule:oklch(.29 .008 80);--accent:oklch(.8 .078 78)}}
+body{font-family:"Geist Variable",Geist,Arial,sans-serif;max-width:46rem;margin:0 auto;padding:1.6rem 1.25rem 4rem;line-height:1.62;color:var(--ink);background:var(--bg)}
+nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem;font-size:.9rem;margin-bottom:2.6rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent)}
+nav .brand{font-family:"Instrument Serif",Georgia,serif;font-size:1.45rem;color:var(--ink);margin-right:auto}
+nav em{color:var(--accent)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.1rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.01em;margin:0 0 .7rem;text-wrap:balance}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.65rem;line-height:1.2;margin:2.6rem 0 .6rem;text-wrap:balance}
+h3{font-size:1.02rem;margin:2rem 0 .5rem}
+p.lead{margin-top:0;color:var(--muted);font-size:1.06rem}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+li{margin:.45rem 0}
+code{font-family:"Geist Mono Variable",ui-monospace,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+pre{background:var(--surface);border:1px solid var(--rule);padding:.85rem 1rem;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .8rem .5rem 0;text-align:left;vertical-align:top}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<nav aria-label="Site"><a class="brand" href="/">Marcello <em>Zamproni</em></a> <a href="/#writing">Writing</a> <a href="/tools/">Tools</a> <a href="/about/">About</a></nav>
+<h1>Claude Code not reading AGENTS.md? Find the file that shadows it</h1>
+<p class="lead">Claude Code v2.1.277 and later can read <code>AGENTS.md</code>, but by default only when no <code>CLAUDE.md</code>, <code>.claude/CLAUDE.md</code> or <code>CLAUDE.local.md</code> sits in your working directory or in any directory above it. One personal note file is enough to switch it off, and you see no error.</p>
+
+<h2 id="check">1. Check the directory you work in</h2>
+<p>A single standard-library script. It looks at file names, the <code>@AGENTS.md</code> import line and your <code>Project instructions</code> setting, prints paths and a verdict, and sends nothing anywhere. Read it first: <a href="agents_md_check.py">agents_md_check.py</a> (<a href="test_agents_md_check.py">tests</a>).</p>
+<pre><code>curl -fsSL -o agents_md_check.py https://marcello00921.github.io/claude-code-not-reading-agents-md/agents_md_check.py
+python agents_md_check.py path/to/your/project</code></pre>
+<pre><code>NOT READ: the files marked 'shadows' below take its place.
+setting: claude-md-or-agents-md
+  shadows  C:\code\app\CLAUDE.local.md
+  agents   C:\code\app\AGENTS.md
+Fix one: set "Project instructions" to claude-md-and-agents-md in /config,
+or add a line with @AGENTS.md to your CLAUDE.md, or remove the shadowing file.</code></pre>
+<p>Exit code 0 means read, 1 means present but not read, 2 means there is no <code>AGENTS.md</code> to read. It does not look at managed settings, <code>--settings</code> files, <code>claudeMdExcludes</code> or a disabled built-in plugin.</p>
+
+<h2 id="rules">2. What counts and what does not</h2>
+<div class="tbl"><table>
+<tr><th>file</th><th>does it replace AGENTS.md by default?</th></tr>
+<tr><td><code>CLAUDE.md</code> or <code>.claude/CLAUDE.md</code> here or above</td><td>yes</td></tr>
+<tr><td><code>CLAUDE.local.md</code> here or above, even if it is your private note</td><td>yes</td></tr>
+<tr><td><code>~/.claude/CLAUDE.md</code> (user level) and managed <code>CLAUDE.md</code></td><td>no, both load alongside</td></tr>
+<tr><td><code>.claude/rules/</code> files</td><td>no, they load alongside</td></tr>
+<tr><td><code>AGENTS.local.md</code>, <code>AGENTS.override.md</code>, anything under <code>.agents/</code></td><td>not read at all</td></tr>
+</table></div>
+<p>To see it yourself: in an empty folder, put a made-up codeword in <code>AGENTS.md</code> and ask Claude for it without letting it read files. Then add a <code>CLAUDE.local.md</code> with any line and ask again in a new session. On Claude Code 2.1.354 the first run returned the codeword and the second did not.</p>
+
+<h2 id="fix">3. Fix it</h2>
+<p><strong>Load both files.</strong> Run <code>/config</code>, set <strong>Project instructions</strong> to <code>claude-md-and-agents-md</code>. Or put this in <code>~/.claude/settings.json</code>; project and local settings files ignore it:</p>
+<pre><code>{
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": { "instructionFiles": "claude-md-and-agents-md" }
+    }
+  }
+}</code></pre>
+<p><strong>Or import it</strong>, which also works for teammates and for sessions that cannot read <code>AGENTS.md</code> directly. Add a line to your <code>CLAUDE.md</code>:</p>
+<pre><code>@AGENTS.md</code></pre>
+<p><strong>Or delete the shadowing file</strong> if it holds nothing you need.</p>
+
+<h2 id="skills">4. Skills in .agents/skills/</h2>
+<p>Reading <code>AGENTS.md</code> does not make Claude Code discover <code>.agents/skills/</code>. The request is open in <a href="https://github.com/anthropics/claude-code/issues/31005">issue #31005</a>. Until then, commenters there report that a symlink per skill into <code>.claude/skills/</code> works (on Windows, creating symlinks needs Developer Mode or an elevated shell):</p>
+<pre><code>mkdir -p .claude/skills
+ln -s ../../.agents/skills/my-skill .claude/skills/my-skill</code></pre>
+
+<p><small>Rules checked against the <a href="https://code.claude.com/docs/en/memory#agents-md">Claude Code memory docs</a> on 22 Dec 2026. Behaviour can change between versions; the codeword test above tells you what yours does.</small></p>
+</body>
+</html>
