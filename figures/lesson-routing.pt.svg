@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="nf" viewBox="0 0 440 208" width="440" height="208" role="img" aria-labelledby="lesson-routing-pt-t lesson-routing-pt-d" style="max-width:100%;height:auto">
+<title id="lesson-routing-pt-t">Entrega da lição certa, antes e depois</title>
+<desc id="lesson-routing-pt-d">Catorze pedidos em colunas. O caminho antigo entregou a lição certa em 4, a busca pelo pedido em 11. Um pedido só foi atendido pelo caminho antigo.</desc>
+<style>.nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}@media (prefers-color-scheme:dark){.nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}}html[data-theme='light'] .nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}html[data-theme='dark'] .nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}.nf text{font-family:var(--font-sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:13px;fill:var(--n-ink)}.nf .m{fill:var(--n-mut)}.nf .t{font-size:15px;font-weight:600}.nf .b{fill:var(--n-mark)}.nf .i{fill:var(--n-ink)}.nf .r{stroke:var(--n-rule);stroke-width:1}.nf .z{stroke:var(--n-mut);stroke-width:1}.nf .og{fill:none;stroke:var(--n-mut);stroke-width:1.6}</style>
+<rect width="440" height="208" fill="var(--n-bg)"/>
+<text x="16" y="26" class="t" text-anchor="start">A lição certa chegou? Os mesmos 14 pedidos</text>
+<text x="16" y="60" class="" text-anchor="start">Caminho antigo: 4 de 14</text>
+<circle cx="26" cy="82" r="8" class="b"/>
+<circle cx="55" cy="82" r="8" class="b"/>
+<circle cx="84" cy="82" r="8" class="b"/>
+<circle cx="113" cy="82" r="8" class="b"/>
+<circle cx="142" cy="82" r="8" class="og"/>
+<circle cx="171" cy="82" r="8" class="og"/>
+<circle cx="200" cy="82" r="8" class="og"/>
+<circle cx="229" cy="82" r="8" class="og"/>
+<circle cx="258" cy="82" r="8" class="og"/>
+<circle cx="287" cy="82" r="8" class="og"/>
+<circle cx="316" cy="82" r="8" class="og"/>
+<circle cx="345" cy="82" r="8" class="og"/>
+<circle cx="374" cy="82" r="8" class="og"/>
+<circle cx="403" cy="82" r="8" class="og"/>
+<text x="16" y="122" class="" text-anchor="start">Busca pelo pedido: 11 de 14</text>
+<circle cx="26" cy="144" r="8" class="b"/>
+<circle cx="55" cy="144" r="8" class="b"/>
+<circle cx="84" cy="144" r="8" class="b"/>
+<circle cx="113" cy="144" r="8" class="og"/>
+<circle cx="142" cy="144" r="8" class="b"/>
+<circle cx="171" cy="144" r="8" class="b"/>
+<circle cx="200" cy="144" r="8" class="b"/>
+<circle cx="229" cy="144" r="8" class="b"/>
+<circle cx="258" cy="144" r="8" class="b"/>
+<circle cx="287" cy="144" r="8" class="b"/>
+<circle cx="316" cy="144" r="8" class="b"/>
+<circle cx="345" cy="144" r="8" class="b"/>
+<circle cx="374" cy="144" r="8" class="og"/>
+<circle cx="403" cy="144" r="8" class="og"/>
+<line class="r" x1="16" x2="424" y1="168" y2="168"/>
+<circle cx="24" cy="188" r="6" class="b"/>
+<text x="38" y="192" class="m" text-anchor="start">chegou</text>
+<circle cx="112" cy="188" r="6" class="og"/>
+<text x="126" y="192" class="m" text-anchor="start">não chegou</text>
+<text x="424" y="192" class="m" text-anchor="end">uma coluna = um pedido</text>
+</svg>

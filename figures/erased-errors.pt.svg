@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="nf" viewBox="0 0 440 370" width="440" height="370" role="img" aria-labelledby="erased-errors-pt-t erased-errors-pt-d" style="max-width:100%;height:auto">
+<title id="erased-errors-pt-t">O que o registro guardou e o que a regra apagou</title>
+<desc id="erased-errors-pt-d">Dois gráficos de barras com o mesmo eixo de 20 horas. As recusas gravadas somam 1.325, com pico de 305 numa hora. As mensagens fechadas pela regra com o erro apagado somam 107, com pico de 22.</desc>
+<style>.nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}@media (prefers-color-scheme:dark){.nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}}html[data-theme='light'] .nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}html[data-theme='dark'] .nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}.nf text{font-family:var(--font-sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:13px;fill:var(--n-ink)}.nf .m{fill:var(--n-mut)}.nf .t{font-size:15px;font-weight:600}.nf .b{fill:var(--n-mark)}.nf .i{fill:var(--n-ink)}.nf .r{stroke:var(--n-rule);stroke-width:1}.nf .z{stroke:var(--n-mut);stroke-width:1}.nf .og{fill:none;stroke:var(--n-mut);stroke-width:1.6}</style>
+<rect width="440" height="370" fill="var(--n-bg)"/>
+<text x="16" y="26" class="t" text-anchor="start">Recusas gravadas: 1.325</text>
+<line class="r" x1="40" x2="420" y1="137.4" y2="137.4"/>
+<text x="34" y="141.4" class="m" text-anchor="end">100</text>
+<line class="r" x1="40" x2="420" y1="96.8" y2="96.8"/>
+<text x="34" y="100.8" class="m" text-anchor="end">200</text>
+<line class="r" x1="40" x2="420" y1="56.1" y2="56.1"/>
+<text x="34" y="60.1" class="m" text-anchor="end">300</text>
+<path class="b" d="M41.0 178.0v-0.0q0 -2.0 2.0 -2.0h12.9q2.0 0 2.0 2.0v0.0z"><title>+0 h: 5</title></path>
+<path class="b" d="M79.0 178.0v-2.7q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v2.7z"><title>+2 h: 14</title></path>
+<path class="b" d="M98.0 178.0v-6.3q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v6.3z"><title>+3 h: 23</title></path>
+<path class="b" d="M117.0 178.0v-29.5q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v29.5z"><title>+4 h: 80</title></path>
+<path class="b" d="M136.0 178.0v-53.5q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v53.5z"><title>+5 h: 139</title></path>
+<path class="b" d="M155.0 178.0v-92.1q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v92.1z"><title>+6 h: 234</title></path>
+<path class="b" d="M174.0 178.0v-0.2q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v0.2z"><title>+7 h: 8</title></path>
+<path class="b" d="M231.0 178.0v-0.0q0 -0.4 0.4 -0.4h16.2q0.4 0 0.4 0.4v0.0z"><title>+10 h: 1</title></path>
+<path class="b" d="M250.0 178.0v-20.6q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v20.6z"><title>+11 h: 58</title></path>
+<path class="b" d="M269.0 178.0v-21.8q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v21.8z"><title>+12 h: 61</title></path>
+<path class="b" d="M307.0 178.0v-44.9q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v44.9z"><title>+14 h: 118</title></path>
+<path class="b" d="M326.0 178.0v-47.8q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v47.8z"><title>+15 h: 125</title></path>
+<path class="b" d="M364.0 178.0v-120.9q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v120.9z"><title>+17 h: 305</title></path>
+<path class="b" d="M383.0 178.0v-59.6q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v59.6z"><title>+18 h: 154</title></path>
+<line class="z" x1="40" x2="420" y1="178.0" y2="178.0"/>
+<text x="16" y="212" class="t" text-anchor="start">Fechadas pela regra, erro apagado: 107</text>
+<line class="r" x1="40" x2="420" y1="283.2" y2="283.2"/>
+<text x="34" y="287.2" class="m" text-anchor="end">10</text>
+<line class="r" x1="40" x2="420" y1="252.5" y2="252.5"/>
+<text x="34" y="256.5" class="m" text-anchor="end">20</text>
+<path class="i" d="M41.0 314.0v-15.5q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v15.5z"><title>+0 h: 6</title></path>
+<path class="i" d="M79.0 314.0v-15.5q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v15.5z"><title>+2 h: 6</title></path>
+<path class="i" d="M98.0 314.0v-15.5q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v15.5z"><title>+3 h: 6</title></path>
+<path class="i" d="M117.0 314.0v-64.7q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v64.7z"><title>+4 h: 22</title></path>
+<path class="i" d="M136.0 314.0v-46.2q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v46.2z"><title>+5 h: 16</title></path>
+<path class="i" d="M155.0 314.0v-40.1q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v40.1z"><title>+6 h: 14</title></path>
+<path class="i" d="M174.0 314.0v-15.5q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v15.5z"><title>+7 h: 6</title></path>
+<path class="i" d="M250.0 314.0v-3.2q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v3.2z"><title>+11 h: 2</title></path>
+<path class="i" d="M269.0 314.0v-15.5q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v15.5z"><title>+12 h: 6</title></path>
+<path class="i" d="M307.0 314.0v-3.2q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v3.2z"><title>+14 h: 2</title></path>
+<path class="i" d="M326.0 314.0v-21.6q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v21.6z"><title>+15 h: 8</title></path>
+<path class="i" d="M364.0 314.0v-21.6q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v21.6z"><title>+17 h: 8</title></path>
+<path class="i" d="M383.0 314.0v-12.4q0 -3.0 3.0 -3.0h11.0q3.0 0 3.0 3.0v12.4z"><title>+18 h: 5</title></path>
+<line class="z" x1="40" x2="420" y1="314.0" y2="314.0"/>
+<text x="49.5" y="332" class="m" text-anchor="middle">0 h</text>
+<text x="144.5" y="332" class="m" text-anchor="middle">5 h</text>
+<text x="239.5" y="332" class="m" text-anchor="middle">10 h</text>
+<text x="334.5" y="332" class="m" text-anchor="middle">15 h</text>
+<text x="16" y="356" class="m" text-anchor="start">Horas desde a primeira chamada sem resposta</text>
+</svg>

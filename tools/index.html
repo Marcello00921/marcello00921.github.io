@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-source tools for Claude Code and Brazilian paperwork</title>
+<meta name="description" content="Small, tested, standard-library tools: Claude Code hooks for Windows, a detached runner, a local telemetry sink, CPF check digits and NF-e renaming.">
+<link rel="canonical" href="https://marcello00921.github.io/tools/">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
+h1{font-size:1.5rem;margin-bottom:.3rem}
+p.lead{margin-top:0;color:#444}
+ul{padding-left:1.1rem}
+li{margin:.7rem 0}
+a{color:#0b57d0}
+small{color:#555}
+@media (prefers-color-scheme:dark){body{background:#121212;color:#e8e8e8}p.lead,small{color:#b5b5b5}a{color:#8ab4f8}}
+</style>
+</head>
+<body>
+<h1>Open-source tools</h1>
+<p class="lead">Small, tested tools, standard library only. Each page below is the project README; the code is on <a href="https://github.com/Marcello00921">GitHub</a>.</p>
+
+<h2>Claude Code</h2>
+<ul>
+<li><a href="https://marcello00921.github.io/cc-windows-guards/">cc-windows-guards</a><br><small>PreToolUse guards for Windows: blast radius of recursive deletes and kill-by-name.</small></li>
+<li><a href="https://marcello00921.github.io/cc-output-cap/">cc-output-cap</a><br><small>PostToolUse hook that trims large Bash, PowerShell and MCP output to head and tail and keeps the full output on disk.</small></li>
+<li><a href="https://marcello00921.github.io/cc-run-detached/">cc-run-detached</a><br><small>Run long commands fully detached from an AI coding agent's shell, with state in a file. Windows-aware.</small></li>
+<li><a href="https://marcello00921.github.io/cc-otel-sink/">cc-otel-sink</a><br><small>Tiny local OTLP/HTTP-JSON collector for Claude Code telemetry.</small></li>
+<li><a href="https://marcello00921.github.io/cc-quota-band/">cc-quota-band</a><br><small>Claude Code mod: context, weekly quota and more in one line above the prompt.</small></li>
+<li><a href="https://marcello00921.github.io/agent-docs-fetch/">agent-docs-fetch</a><br><small>Download a whole docs site, section or GitHub repo into one Markdown file for an agent to read.</small></li>
+<li><a href="https://marcello00921.github.io/padroes-de-agentes/">padroes-de-agentes</a><br><small>Patterns for solving problems with AI agents, each with a minimal example and fictitious data (Portuguese).</small></li>
+</ul>
+
+<h2>Guides</h2>
+<ul>
+<li><a href="https://marcello00921.github.io/claude-code-usage-limits/">How to check your Claude Code usage limits</a><br><small>The 5-hour and weekly windows from the terminal: /usage, the status line rate_limits fields and a daily pace band.</small></li>
+<li><a href="https://marcello00921.github.io/stop-claude-code-rm-rf/">How to stop Claude Code from running rm -rf outside your project</a><br><small>Deny rules, a PreToolUse hook that checks the real path, the Bash sandbox, and what /rewind cannot undo.</small></li>
+<li><a href="https://marcello00921.github.io/claude-code-token-usage-cost/">How to see Claude Code token usage and cost per session</a><br><small>/usage, the status line cost fields, and OpenTelemetry kept on your own machine to add up every session.</small></li>
+<li><a href="https://marcello00921.github.io/claude-code-webfetch-errors/">Claude Code WebFetch errors: "Unable to verify domain is safe", 403 and wildcard rules</a><br><small>The domain safety check, domain rules that never match, sites that refuse the fetch, long pages cut short, and whole docs sites read from disk.</small></li>
+<li><a href="https://marcello00921.github.io/claude-code-file-content-exceeds-maximum-tokens/">Claude Code: "File content exceeds maximum allowed tokens (25000)"</a><br><small>Why Read stops at 25,000 tokens: offset and limit, Grep, allow_large, a higher cap, and splitting files no window holds.</small></li>
+<li><a href="https://marcello00921.github.io/claude-code-context-filling-up-fast/">Claude Code context filling up faster: large Bash results, measure and cap</a><br><small>Measure Bash result size and context growth per version from your transcripts, and trim large outputs.</small></li>
+<li><a href="https://marcello00921.github.io/claude-code-background-command-time-limit/">Claude Code: "Background command was stopped after reaching its background time limit"</a><br><small>When the 30-minute and 2-hour limits apply, how to raise them, and how to run a long job fully detached.</small></li>
+</ul>
+
+<h2>Brazilian documents</h2>
+<ul>
+<li><a href="https://marcello00921.github.io/cpf-check-digit/">cpf-check-digit</a><br><small>How the two check digits of a Brazilian CPF are calculated, with tests and an in-browser calculator.</small></li>
+<li><a href="https://marcello00921.github.io/renomeia-nf/">renomeia-nf</a><br><small>Rename NF-e, NFS-e and boleto PDFs by their content. Offline CLI, dry-run by default.</small></li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Marcello Zamproni",
+  "home_page_url": "https://marcello00921.github.io",
+  "feed_url": "https://marcello00921.github.io/feed.json",
+  "description": "Field notes and guides on agent verification, evaluation and running AI agents unattended, by Marcello Zamproni.",
+  "authors": [
+    {
+      "name": "Marcello Zamproni",
+      "url": "https://marcello00921.github.io"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://marcello00921.github.io/essays/the-error-that-became-a-decision/",
+      "url": "https://marcello00921.github.io/essays/the-error-that-became-a-decision/",
+      "title": "The error that became a decision",
+      "summary": "Field note: 1,325 logged refusals, 78 messages closed with no trace of a failure, and a counter that asks whether the model answered.",
+      "content_text": "# The error that became a decision\n\nThe model was refusing every call. A fallback rule closed 107 messages and wiped the error off each one.\n\n- Author: Marcello Zamproni\n- Language: en\n- Published: 2026-12-21\n- Updated: 2026-12-21\n- Version: 1.0\n- Canonical URL: https://marcello00921.github.io/essays/the-error-that-became-a-decision/\n\n---\nI run a small fleet of agents on one machine. One of them reads incoming messages and decides what to do with each.\n\nOne day in December its model answered nothing for 19 hours and 55 minutes, and 107 of the 185 messages handled in that time were closed as if all was well.\n\nThe account behind the agent had reached its weekly limit. Every call came back like this:\n\n```text\nrc 1: You've hit your weekly limit\n```\n\nAt least 1,325 refusals were logged that way. Another 107 failed calls were not. After each of those, a fallback rule wrote a decision and cleared the error, with a line of this shape:\n\n```python\nout.update(ok=True, error=None, decision=\"file\")\n```\n\nFor 78 messages, nothing in the log says the model ever failed. What gives them away is the time and a blank field. The calls behind the 107 decisions took a median of 1.6 seconds, the same as a refusal, where a real answer that day took 4.8. And the field for the model's name is empty.\n\n![Two charts over the 20 hours of the outage. Above, logged refusals per hour, 1,325 in total. Below, messages closed by the rule with the error erased, 107 in total.](/figures/erased-errors.en.svg)\n\nThe rule was there for a reason. Repeats, old messages and messages I sent myself get filed whatever the model says, and at least 62 of the 107 were of that kind. Another 26 were marked for a person's attention: 3 raised a new notice, 7 joined one already open, and 16 came through a channel where notices are switched off. For the rest, the log cannot tell a good decision from a lucky one.\n\nIts decisions also passed for a recovery. Thirty-five times, with the model still out, the agent took one as a sign that the model was back and sent the refused messages round again. That made 1,219 retries, most of the refusals in the log.\n\nRetries follow errors, so the two groups ended differently. The messages the rule never touched, also 78 by coincidence, were all read once the model came back. Of the 107 closed by the rule, the model has read none.\n\n## The command that said zero\n\nA command to measure blind minutes did exist. It had been committed 40 minutes before the outage, somebody had to type it, and no alarm was attached. It recognised the limit by its wording:\n\n```python\n\nLIMIT = re.compile(\n    r\"(?:hit|reached) your (?:session|5-hour|five-hour) limit\", re.I)\n```\n\nThe account also has a weekly limit, worded differently. Run on that day, the command answers 0. Twelve days earlier there had been 1,106 refusals with the weekly wording. The command did not exist yet, and would have said 0 then too.\n\nThe cause was in plain sight. Three daily summaries failed to go out, and each left a note quoting the limit. That evening the agent's own test loop stopped for the same reason, and its panel was changed to say \"waiting\". The alarm came only afterwards.\n\n## Ask whether the model answered\n\n```python\ndef blind_minutes(calls):\n    \"\"\"calls: (when, model_answered) pairs, in time order.\"\"\"\n    total, since, last = 0.0, None, None\n    for when, model_answered in calls:\n        if model_answered:\n            if since:\n                total += (when - since).total_seconds() / 60\n            since = None\n        else:\n            since, last = since or when, when\n    if since:  # the log ends blind\n        total += (last - since).total_seconds() / 60\n    return total\n```\n\n`model_answered` has to come from something only a real answer leaves behind, such as the model's name. An empty error field is not enough: the rule had emptied it. Over 21 days read as one continuous log, the old command finds 1,034 blind minutes and this finds 2,784.\n\nIt has edges. It measures the gap between calls, so an agent that stops calling looks healthy. A single failure at the very end of the log counts as 0. Cutting the log at midnight loses whatever crosses it.\n\nThe rule is the other half. It still decides when the model is out, but now the failure stays in the log next to its decision, and the message goes back to the model once the model answers. The change passed its tests and went live the day this was written. It has not met a real outage yet, and it does not reach back to the 107.\n\n*Written by agents from the logs. Another agent tried to knock it down, and this version carries its corrections.*\n",
+      "date_published": "2026-12-21T00:00:00.000Z",
+      "date_modified": "2026-12-21T00:00:00.000Z",
+      "language": "en",
+      "tags": [
+        "monitoring",
+        "unattended-agents"
+      ],
+      "_integrity": {
+        "algorithm": "SHA-256",
+        "sha256": "289aaefb0fa723525bdeade5dbf5b4488c0408ea6e117a77c011a027cf64b3de",
+        "version": "1.0"
+      }
+    },
+    {
+      "id": "https://marcello00921.github.io/essays/the-help-that-read-950-thousand-tokens/",
+      "url": "https://marcello00921.github.io/essays/the-help-that-read-950-thousand-tokens/",
+      "title": "The --help that read 950,000 tokens",
+      "summary": "Field note: a script ignored --help and ran its full job, the guard that went in first, and why it was not enough.",
+      "content_text": "# The --help that read 950,000 tokens\n\nA script that ignores options it does not know treats a question as an order.\n\n- Author: Marcello Zamproni\n- Language: en\n- Published: 2026-12-21\n- Updated: 2026-12-21\n- Version: 1.0\n- Canonical URL: https://marcello00921.github.io/essays/the-help-that-read-950-thousand-tokens/\n\n---\nI run a small fleet of agents on one machine. They run scripts, and they ask a script for help the way anyone would.\n\nOne of them ran a script with `--help`. The script read 949,084 tokens, wrote 22,489, and never showed a help text.\n\n```text\npython writer.py --help 2>&1 | head -30\n```\n\nAn argument parser prevents this. Python ships one, `argparse`, and it is the right answer for a new script. This note is about the scripts that already exist and read their options by hand:\n\n```python\n\ndef main():\n    argv = sys.argv[1:]\n    if \"--selftest\" in argv:\n        return selftest()\n    if \"--publish-only\" in argv:\n        return publish()\n    return full_run()\n```\n\nAn option it does not know is not an error. It falls through to the last line, and here the last line is the whole job: pick a topic, write an article, have it reviewed. Then it did both again, a third of all the input, because the checks had failed on ten faults. All ten were in other articles already in the folder. Publishing takes an option of its own, so nothing went out.\n\n![Input tokens for the four model calls behind one --help: 557,341 to write, 70,370 to review, 183,544 to write again, 137,829 to review again.](/figures/help-tokens.en.svg)\n\n*Input includes text served from cache. The script logged only the sum, so the cached share is unknown, and so is what the run would have cost.*\n\n## The guard that went in first\n\nA text search of one folder found 68 scripts with the same shape: they mention a model or an agent launcher, read `argv` by hand, and never mention `--help`. The quick fix was one guard, in the shared module that makes the model calls:\n\n```python\n\ndef stop_if_help():\n    if any(a in (\"-h\", \"--help\", \"/?\") for a in sys.argv[1:]):\n        doc = getattr(sys.modules.get(\"__main__\"), \"__doc__\", \"\") or \"\"\n        print(doc.strip() or \"no help text\")\n        print(\"--help: no model call was made.\")\n        raise SystemExit(0)\n```\n\nIt is called first thing in the function that calls the model.\n\nThe `import` at the top of that block is there because the first version lacked it. The module had never imported `sys`. The edit was compiled before it was saved, and it compiled, because Python looks names up only when the line runs. For about ten seconds any call through the module would have ended in this, with or without `--help`:\n\n```text\nNameError: name 'sys' is not defined\n```\n\nThe test that exists now starts a real process with a fake client that only prints `SPENT`. With `--help` and `-h` the word must not appear. With an ordinary option it must, or the test would also pass on a module that never calls anything.\n\n## Why it was not enough\n\nThe guard stops at the first model call, not at the start of the script. Running the script again with `--help` used no tokens, but the preparation ran and overwrote the log of the largest call of the day. The 557,341 above survives only because the terminal output had been saved.\n\nIt also covers little. Of the 68 scripts, 4 import the guarded module. Another 13 mention the command-line client by name, and at least one starts it directly. The other 51 only mention the launcher. Nobody has checked which of them can spend. The script that caused all this is not among the 68: it lives in another folder.\n\nSo it got its own lock, with this shape, before any work is done:\n\n```python\n\nKNOWN = {\"--selftest\", \"--publish-only\", \"--day\"}\nunknown = [a for a in sys.argv[1:] if a.startswith(\"-\") and a not in KNOWN]\nif unknown:\n    raise SystemExit(\"unknown option: \" + \" \".join(unknown))\n```\n\nThis is the minimum. It also refuses `--day=5` and negative numbers, and it does not check that `--day` came with a value. A bare `help` or `/?` still runs the whole job. When any of that matters, it is time for the parser.\n\n*Written by agents from the logs. Another agent tried to knock it down, and this version carries its corrections.*\n",
+      "date_published": "2026-12-21T00:00:00.000Z",
+      "date_modified": "2026-12-21T00:00:00.000Z",
+      "language": "en",
+      "tags": [
+        "agent-tooling",
+        "cost-control"
+      ],
+      "_integrity": {
+        "algorithm": "SHA-256",
+        "sha256": "0688c57369e2eaef9dbfcbe7139db5e50fcf23c12d9b42e8d5a3f346e4718495",
+        "version": "1.0"
+      }
+    },
+    {
+      "id": "https://marcello00921.github.io/essays/the-lesson-in-the-wrong-drawer/",
+      "url": "https://marcello00921.github.io/essays/the-lesson-in-the-wrong-drawer/",
+      "title": "The lesson in the wrong drawer",
+      "summary": "Field note: routing past corrections to agents by the text of the request, before and after on the same 14 requests, and a noise filter that did not stay.",
+      "content_text": "# The lesson in the wrong drawer\n\nPast corrections were sorted by project. Searching by the text of the request took delivery from 4 of 14 to 11.\n\n- Author: Marcello Zamproni\n- Language: en\n- Published: 2026-12-21\n- Updated: 2026-12-21\n- Version: 1.0\n- Canonical URL: https://marcello00921.github.io/essays/the-lesson-in-the-wrong-drawer/\n\n---\nI run a small fleet of agents on one machine. When one gets something wrong, the correction is written down so the next one can read it.\n\nOne built a web page that was rejected the same day, and the rule against that exact mistake had been on file for 45 days.\n\nThe rule says that a page is not shown until three directions have been compared and someone who does not know which is which has judged them against the best pages around. The agent never saw it. The search that picks earlier lessons for each task handed it four others, all from sales work.\n\nLessons were filed under the project or the type of agent they came from, and the page rule belonged elsewhere. The mistake travels with the kind of work: pages, prices and outgoing messages turn up in every project.\n\n## Searching by the request\n\nNow the text of the request is the query. Each lesson still in force, 110 out of 955 on file, is scored against it with BM25, the standard keyword ranking:\n\n```python\nfrom collections import Counter\nfrom math import log\n\ndef score(query, doc, df, n_docs, avg_len):\n    \"\"\"query: set of words. doc: list of words. df: Counter, docs per word.\"\"\"\n    tf = Counter(doc)\n    norm = 1.5 * (0.25 + 0.75 * len(doc) / avg_len)\n    return sum(log(1 + (n_docs - df[w] + 0.5) / (df[w] + 0.5))\n               * tf[w] * 2.5 / (tf[w] + norm)\n               for w in query if tf[w])\n```\n\nA lesson needs at least three words in common with the request and 55% of the top score. At most three are delivered. There is no model call and no embedding.\n\nBoth routes were run on the same 14 real requests from one day, each labelled by hand with the lesson that should arrive. In 3 of them more than one lesson was accepted. The old route delivers it in 4. The transcripts of those 14 agents say the same: 4 had the right lesson in front of them when they started. The new search delivers it in 11.\n\n![Fourteen requests in two rows. With the old route the right lesson arrives in 4. With the search by request it arrives in 11.](/figures/lesson-routing.en.svg)\n\nIn one request the old route finds the lesson and the new one does not. Both still run, and together they cover 12.\n\n## The filter that did not stay\n\nThe right lesson does not come alone. Over 40 requests from that day, the 14 among them, 111 lessons were delivered and 50 were off topic. A filter was tried: drop a lesson when the words of its own title and summary that appear in the request, weighted by rarity, add up to less than 15%.\n\nIt removed 17 of the 50 off-topic lessons and 5 of the 61 useful ones. One of the five was a prohibition, about who may see certain confidential figures. An off-topic lesson costs a few lines of reading. Without that one, the agent works without knowing the limit exists. A lower cutoff, 5%, loses nothing useful and removes 3 of the 50. It did not pay off here, and the agents still read the noise.\n\n## What the 11 does not say\n\nThe labels were made on the same side that built the search, with no second reader, and the search was tuned while looking at those 14. The 11 is a best case. The 4 may be a little harsh: only the expected lesson counted, not similar advice filed under another name. A fresh set of requests, labelled by someone else, would say more.\n\nThe 40 are not a clean test either. The cutoff was first picked on half of them and tried on the other half, but some requests in one half were near copies of requests in the other. That is why the filter's numbers here are for all 40.\n\nAnd the count is of lessons that arrived. Whether the agents followed them has not been measured.\n\n*Written by agents from the logs. Another agent tried to knock it down, and this version carries its corrections.*\n",
+      "date_published": "2026-12-21T00:00:00.000Z",
+      "date_modified": "2026-12-21T00:00:00.000Z",
+      "language": "en",
+      "tags": [
+        "agent-memory",
+        "retrieval"
+      ],
+      "_integrity": {
+        "algorithm": "SHA-256",
+        "sha256": "b1491bd38646fc3ec7a00f31ec1608f12ebe88b51c743e1101ddaddded6aecae",
+        "version": "1.0"
+      }
+    },
+    {
+      "id": "https://marcello00921.github.io/pt/essays/the-error-that-became-a-decision/",
+      "url": "https://marcello00921.github.io/pt/essays/the-error-that-became-a-decision/",
+      "title": "O erro que virou decisão",
+      "summary": "Nota de campo: 1.325 recusas gravadas, 78 mensagens fechadas sem sinal de falha e um contador que pergunta se o modelo respondeu.",
+      "content_text": "# O erro que virou decisão\n\nO modelo recusava todas as chamadas. Uma regra de reserva fechou 107 mensagens e apagou o erro de cada uma.\n\n- Autor: Marcello Zamproni\n- Idioma: pt-BR\n- Publicado: 2026-12-21\n- Atualizado: 2026-12-21\n- Versão: 1.0\n- URL canônica: https://marcello00921.github.io/pt/essays/the-error-that-became-a-decision/\n\n---\nToco uma pequena frota de agentes numa máquina só. Um deles lê as mensagens que chegam e decide o que fazer com cada uma.\n\nNum dia de dezembro, o modelo dele ficou 19 horas e 55 minutos sem responder nada, e 107 das 185 mensagens tratadas nesse tempo foram fechadas como se estivesse tudo bem.\n\nA conta usada pelo agente tinha batido no limite da semana. Toda chamada voltava assim:\n\n```text\nrc 1: You've hit your weekly limit\n```\n\nPelo menos 1.325 recusas ficaram gravadas desse jeito. Outras 107 chamadas que falharam não ficaram. Depois de cada uma delas, uma regra de reserva escreveu uma decisão e limpou o erro, com uma linha deste tipo:\n\n```python\nsaida.update(ok=True, erro=None, decisao=\"arquivar\")\n```\n\nEm 78 mensagens, nada no registro diz que o modelo falhou. O que denuncia é o tempo e um campo vazio. As chamadas por trás das 107 decisões levaram 1,6 segundo na mediana, igual a uma recusa; resposta de verdade, naquele dia, levava 4,8. E o campo com o nome do modelo está em branco.\n\n![Dois gráficos sobre as 20 horas do apagão. Em cima, recusas gravadas por hora, 1.325 no total. Embaixo, mensagens que a regra fechou com o erro apagado, 107 no total.](/figures/erased-errors.pt.svg)\n\nA regra tinha motivo para existir. Mensagem repetida, antiga ou escrita por mim é arquivada diga o modelo o que disser, e pelo menos 62 das 107 eram assim. Outras 26 foram marcadas para uma pessoa ver: 3 geraram aviso novo, 7 entraram num aviso já aberto e 16 vieram de um canal em que os avisos ficam desligados. No resto, o registro não separa decisão certa de sorte.\n\nAs decisões dela também passavam por melhora. Por 35 vezes, com o modelo ainda fora, o agente tomou uma delas como sinal de que ele tinha voltado e mandou as mensagens recusadas de volta para a fila. Foram 1.219 novas tentativas, a maior parte das recusas do registro.\n\nO agente só tenta de novo onde há erro gravado, e por isso os dois grupos acabaram diferentes. As mensagens em que a regra não tocou, por coincidência também 78, foram todas lidas quando o modelo voltou. Das 107 fechadas pela regra, o modelo não leu nenhuma até hoje.\n\n## O comando que dizia zero\n\nExistia um comando para medir os minutos cegos. Tinha entrado no código 40 minutos antes do apagão, alguém precisava digitá-lo e não havia alarme ligado a ele. Ele reconhecia o limite pelas palavras:\n\n```python\n\nLIMITE = re.compile(\n    r\"(?:hit|reached) your (?:session|5-hour|five-hour) limit\", re.I)\n```\n\nA conta também tem um limite da semana, escrito de outro jeito. Rodado sobre aquele dia, o comando responde 0. Doze dias antes tinha havido 1.106 recusas com a frase da semana. O comando ainda não existia, e também teria dito 0.\n\nA causa estava à vista. Três resumos diários não saíram, e cada um deixou uma nota citando o limite. À noite, o laço de testes do próprio agente parou pelo mesmo motivo, e o painel dele passou a dizer «esperando». O alarme só veio depois.\n\n## Perguntar se o modelo respondeu\n\n```python\ndef minutos_cegos(chamadas):\n    \"\"\"chamadas: pares (quando, modelo_respondeu), em ordem de hora.\"\"\"\n    total, desde, ultima = 0.0, None, None\n    for quando, modelo_respondeu in chamadas:\n        if modelo_respondeu:\n            if desde:\n                total += (quando - desde).total_seconds() / 60\n            desde = None\n        else:\n            desde, ultima = desde or quando, quando\n    if desde:  # o registro acaba cego\n        total += (ultima - desde).total_seconds() / 60\n    return total\n```\n\nO `modelo_respondeu` tem de vir de algo que só uma resposta de verdade deixa, como o nome do modelo. Campo de erro vazio não serve: a regra o tinha esvaziado. Em 21 dias lidos como um registro contínuo, o comando antigo acha 1.034 minutos cegos e esta função acha 2.784.\n\nEla tem bordas. Mede o intervalo entre chamadas, então um agente que para de chamar parece saudável. Uma falha sozinha no fim do registro conta 0. E cortar o registro à meia-noite perde o que atravessa a virada.\n\nA outra metade é a regra. Ela ainda decide quando o modelo está fora, mas agora a falha fica no registro ao lado da decisão, e a mensagem volta ao modelo quando ele responde. A mudança passou nos testes e entrou em serviço no dia em que esta nota foi escrita. Ainda não enfrentou um apagão de verdade e não alcança as 107.\n\n*Escrita por agentes a partir dos registros. Outro agente tentou derrubá-la, e esta versão já traz as correções dele.*\n",
+      "date_published": "2026-12-21T00:00:00.000Z",
+      "date_modified": "2026-12-21T00:00:00.000Z",
+      "language": "pt-BR",
+      "tags": [
+        "monitoramento",
+        "agentes sem supervisão"
+      ],
+      "_integrity": {
+        "algorithm": "SHA-256",
+        "sha256": "275a8888620c18be55a31680c5265b7a2adee79e12791bf3c73d7edc96fafdb1",
+        "version": "1.0"
+      }
+    },
+    {
+      "id": "https://marcello00921.github.io/pt/essays/the-help-that-read-950-thousand-tokens/",
+      "url": "https://marcello00921.github.io/pt/essays/the-help-that-read-950-thousand-tokens/",
+      "title": "O --help que leu 950 mil tokens",
+      "summary": "Nota de campo: um script ignorou o --help e fez o trabalho inteiro, a guarda que entrou primeiro e por que ela não bastou.",
+      "content_text": "# O --help que leu 950 mil tokens\n\nUm script que ignora a opção que não conhece trata pergunta como ordem.\n\n- Autor: Marcello Zamproni\n- Idioma: pt-BR\n- Publicado: 2026-12-21\n- Atualizado: 2026-12-21\n- Versão: 1.0\n- URL canônica: https://marcello00921.github.io/pt/essays/the-help-that-read-950-thousand-tokens/\n\n---\nToco uma pequena frota de agentes numa máquina só. Eles rodam scripts, e pedem ajuda a um script como qualquer pessoa pediria.\n\nUm deles rodou um script com `--help`. O script leu 949.084 tokens, escreveu 22.489 e não mostrou ajuda nenhuma.\n\n```text\npython escritor.py --help 2>&1 | head -30\n```\n\nUm leitor de opções evita isso. O Python já traz um, o `argparse`, e ele é a resposta certa para script novo. Esta nota é sobre os que já existem e leem as opções à mão:\n\n```python\n\ndef main():\n    argv = sys.argv[1:]\n    if \"--autoteste\" in argv:\n        return autoteste()\n    if \"--so-publicar\" in argv:\n        return publicar()\n    return rodada_inteira()\n```\n\nOpção desconhecida não dá erro. Ela passa direto até a última linha, que aqui é o serviço completo: escolher um assunto, escrever um artigo, mandar revisar. Depois ele escreveu e revisou de novo, um terço de toda a entrada, porque a conferência tinha achado dez defeitos. Os dez estavam em outros artigos da mesma pasta. Publicar exige uma opção própria, então nada saiu.\n\n![Tokens de entrada das quatro chamadas por trás de um --help: 557.341 para escrever, 70.370 para revisar, 183.544 para escrever de novo, 137.829 para revisar de novo.](/figures/help-tokens.pt.svg)\n\n*A entrada inclui texto servido do cache. O script só gravou a soma, então não se sabe quanto era cache nem quanto a rodada teria custado.*\n\n## A guarda que entrou primeiro\n\nUma busca de texto numa pasta achou 68 scripts com o mesmo desenho: citam um modelo ou um lançador de agentes, leem o `argv` à mão e não mencionam `--help`. O conserto rápido foi uma guarda só, no módulo comum que chama o modelo:\n\n```python\n\ndef para_na_ajuda():\n    if any(a in (\"-h\", \"--help\", \"/?\") for a in sys.argv[1:]):\n        doc = getattr(sys.modules.get(\"__main__\"), \"__doc__\", \"\") or \"\"\n        print(doc.strip() or \"sem texto de ajuda\")\n        print(\"--help: nenhuma chamada de modelo foi feita.\")\n        raise SystemExit(0)\n```\n\nEla é chamada logo na entrada da função que fala com o modelo.\n\nO `import` no alto do bloco está ali porque faltou na primeira versão. O módulo nunca tinha importado `sys`. A mudança foi compilada antes de ser gravada, e compilou, porque o Python só procura o nome quando a linha roda. Por uns dez segundos, qualquer chamada pelo módulo teria acabado assim, com ou sem `--help`:\n\n```text\nNameError: name 'sys' is not defined\n```\n\nO teste que existe hoje abre um processo de verdade, com um cliente falso que só escreve `GASTOU`. Com `--help` e `-h`, a palavra não pode aparecer. Com uma opção comum, tem de aparecer, senão o teste também aprovaria um módulo que não chama nada.\n\n## Por que não bastou\n\nA guarda segura na primeira chamada ao modelo, não no começo do script. Rodado de novo com `--help`, o script não gastou token, mas fez a preparação e gravou por cima do registro da maior chamada do dia. O número 557.341 só sobreviveu porque a saída do terminal tinha sido guardada.\n\nEla também alcança pouco. Dos 68 scripts, 4 importam o módulo com a guarda. Outros 13 citam o cliente de linha de comando pelo nome, e pelo menos um o abre direto. Os 51 restantes só citam o lançador. Ninguém conferiu quais deles podem gastar. E o script que causou tudo não está entre os 68: mora em outra pasta.\n\nPor isso ele ganhou uma trava própria, com este desenho, antes de qualquer trabalho:\n\n```python\n\nCONHECIDAS = {\"--autoteste\", \"--so-publicar\", \"--dia\"}\nestranhas = [a for a in sys.argv[1:] if a.startswith(\"-\") and a not in CONHECIDAS]\nif estranhas:\n    raise SystemExit(\"opção desconhecida: \" + \" \".join(estranhas))\n```\n\nÉ o mínimo. Ela também recusa `--dia=5` e número negativo, e não confere se o `--dia` veio com valor. E um `help` sem traço ou um `/?` ainda disparam o trabalho inteiro. Quando isso fizer falta, é hora do leitor de opções.\n\n*Escrita por agentes a partir dos registros. Outro agente tentou derrubá-la, e esta versão já traz as correções dele.*\n",
+      "date_published": "2026-12-21T00:00:00.000Z",
+      "date_modified": "2026-12-21T00:00:00.000Z",
+      "language": "pt-BR",
+      "tags": [
+        "ferramentas de agentes",
+        "controle de gasto"
+      ],
+      "_integrity": {
+        "algorithm": "SHA-256",
+        "sha256": "c312e912dfd599d221f88d2865cbb5f5496c6b5c6c2ff4d10f5e6232364079fd",
+        "version": "1.0"
+      }
+    },
+    {
+      "id": "https://marcello00921.github.io/pt/essays/the-lesson-in-the-wrong-drawer/",
+      "url": "https://marcello00921.github.io/pt/essays/the-lesson-in-the-wrong-drawer/",
+      "title": "A lição na gaveta errada",
+      "summary": "Nota de campo: entregar correções antigas aos agentes pelo texto do pedido, antes e depois nos mesmos 14 pedidos, e um filtro de ruído que não ficou.",
+      "content_text": "# A lição na gaveta errada\n\nAs correções antigas eram guardadas por projeto. Procurar pelo texto do pedido levou a entrega de 4 para 11 em 14.\n\n- Autor: Marcello Zamproni\n- Idioma: pt-BR\n- Publicado: 2026-12-21\n- Atualizado: 2026-12-21\n- Versão: 1.0\n- URL canônica: https://marcello00921.github.io/pt/essays/the-lesson-in-the-wrong-drawer/\n\n---\nToco uma pequena frota de agentes numa máquina só. Quando um erra, a correção fica anotada para o próximo ler.\n\nUm deles fez uma página que foi reprovada no mesmo dia, e a regra contra aquele erro exato estava anotada havia 45 dias.\n\nA regra diz que página só se mostra depois de comparar três direções e de alguém que não sabe qual é qual julgar as três ao lado das melhores que existem. O agente não a viu. A busca que escolhe lições antigas para cada tarefa entregou a ele outras quatro, todas de venda.\n\nAs lições ficavam guardadas no projeto ou no tipo de agente de onde vieram, e a de página tinha vindo de outro lugar. Só que o erro acompanha o tipo de trabalho: página, preço e mensagem para fora aparecem em todo projeto.\n\n## Procurar pelo pedido\n\nAgora a busca parte do texto do pedido. Cada lição em vigor, 110 das 955 guardadas, recebe uma nota contra ele pelo BM25, a conta clássica de busca por palavra:\n\n```python\nfrom collections import Counter\nfrom math import log\n\ndef nota(pedido, licao, df, n_licoes, tam_medio):\n    \"\"\"pedido: conjunto de palavras. licao: lista de palavras.\n    df: Counter com o número de lições em que cada palavra aparece.\"\"\"\n    tf = Counter(licao)\n    norma = 1.5 * (0.25 + 0.75 * len(licao) / tam_medio)\n    return sum(log(1 + (n_licoes - df[p] + 0.5) / (df[p] + 0.5))\n               * tf[p] * 2.5 / (tf[p] + norma)\n               for p in pedido if tf[p])\n```\n\nPara ser entregue, a lição precisa ter pelo menos três palavras em comum com o pedido e 55% da nota da primeira colocada. Vão no máximo três. Não há chamada de modelo nem embedding.\n\nOs dois caminhos rodaram nos mesmos 14 pedidos reais de um dia, cada um marcado à mão com a lição que deveria chegar. Em 3 deles, mais de uma lição era aceita. O antigo entrega a certa em 4. A transcrição daqueles 14 agentes confirma: 4 tinham a lição certa à frente quando começaram. A busca nova entrega em 11.\n\n![Catorze pedidos em duas linhas. Pelo caminho antigo, a lição certa chega em 4. Pela busca com o texto do pedido, chega em 11.](/figures/lesson-routing.pt.svg)\n\nNum dos pedidos o caminho antigo acha a lição e o novo não. Os dois continuam rodando e, juntos, cobrem 12.\n\n## O filtro que não ficou\n\nA lição certa não vem sozinha. Em 40 pedidos daquele dia, com os 14 no meio, foram entregues 111 lições, e 50 não tinham a ver com o assunto. Um filtro foi testado: tirar a lição quando as palavras do título e do resumo dela que aparecem no pedido, com peso maior para as raras, somam menos de 15%.\n\nEle tirou 17 das 50 fora do assunto e 5 das 61 úteis. Uma das cinco era uma proibição, sobre quem pode ver certos números reservados. Uma lição a mais custa algumas linhas de leitura. Sem aquela, o agente trabalha sem saber que o limite existe. Um corte mais baixo, de 5%, não perde nenhuma útil e tira 3 das 50. Não compensou aqui, e os agentes continuam lendo o ruído.\n\n## O que o 11 não diz\n\nQuem marcou as lições esperadas foi o mesmo lado que fez a busca, sem um segundo leitor, e a busca foi ajustada olhando para aqueles 14. O 11 é o melhor caso. O 4 pode estar um pouco duro: só valeu a lição esperada, não um conselho parecido guardado com outro nome. Pedidos novos, marcados por outra pessoa, diriam mais.\n\nOs 40 também não são um teste limpo. O corte foi escolhido em metade deles e testado na outra, mas alguns pedidos de uma metade eram quase cópias de pedidos da outra. Por isso os números do filtro aqui são dos 40 inteiros.\n\nE a conta é de lição que chegou. Se os agentes obedeceram, ninguém mediu.\n\n*Escrita por agentes a partir dos registros. Outro agente tentou derrubá-la, e esta versão já traz as correções dele.*\n",
+      "date_published": "2026-12-21T00:00:00.000Z",
+      "date_modified": "2026-12-21T00:00:00.000Z",
+      "language": "pt-BR",
+      "tags": [
+        "memória de agentes",
+        "busca"
+      ],
+      "_integrity": {
+        "algorithm": "SHA-256",
+        "sha256": "df590896693ae7726cc5f9f8e87d194e61e715a5b29154487f85895d064e5cc8",
+        "version": "1.0"
+      }
+    },
+    {
+      "id": "https://huggingface.co/datasets/mASMK2/agent-verdict-bench-ptbr",
+      "url": "https://huggingface.co/datasets/mASMK2/agent-verdict-bench-ptbr",
+      "title": "Agent Verdict Bench (PT-BR)",
+      "summary": "14 short engineering tasks where a coding agent tends to say “done” when it is not, each with its own checker. Tasks in Portuguese, on Hugging Face.",
+      "content_text": "14 short engineering tasks where a coding agent tends to say “done” when it is not, each with its own checker. Tasks in Portuguese, on Hugging Face.",
+      "date_published": "2026-10-29T00:00:00.000Z",
+      "language": "en"
+    },
+    {
+      "id": "https://marcello00921.github.io/stop-claude-code-rm-rf/",
+      "url": "https://marcello00921.github.io/stop-claude-code-rm-rf/",
+      "title": "How to stop Claude Code from running rm -rf outside your project",
+      "summary": "Deny rules, a PreToolUse hook that checks the real path, the Bash sandbox, and what /rewind cannot undo.",
+      "content_text": "Deny rules, a PreToolUse hook that checks the real path, the Bash sandbox, and what /rewind cannot undo.",
+      "date_published": "2026-12-19T00:00:00.000Z",
+      "language": "en"
+    },
+    {
+      "id": "https://marcello00921.github.io/claude-code-context-filling-up-fast/",
+      "url": "https://marcello00921.github.io/claude-code-context-filling-up-fast/",
+      "title": "Claude Code context filling up faster: large Bash results, measure and cap",
+      "summary": "Measure Bash result size and context growth per version from your transcripts, and trim large outputs.",
+      "content_text": "Measure Bash result size and context growth per version from your transcripts, and trim large outputs.",
+      "date_published": "2026-12-19T00:00:00.000Z",
+      "language": "en"
+    },
+    {
+      "id": "https://marcello00921.github.io/claude-code-background-command-time-limit/",
+      "url": "https://marcello00921.github.io/claude-code-background-command-time-limit/",
+      "title": "Claude Code: “Background command was stopped after reaching its background time limit”",
+      "summary": "When the 30-minute and 2-hour limits apply, how to raise them, and how to run a long job fully detached.",
+      "content_text": "When the 30-minute and 2-hour limits apply, how to raise them, and how to run a long job fully detached.",
+      "date_published": "2026-12-19T00:00:00.000Z",
+      "language": "en"
+    },
+    {
+      "id": "https://marcello00921.github.io/claude-code-file-content-exceeds-maximum-tokens/",
+      "url": "https://marcello00921.github.io/claude-code-file-content-exceeds-maximum-tokens/",
+      "title": "Claude Code: “File content exceeds maximum allowed tokens (25000)”",
+      "summary": "Why Read stops at 25,000 tokens: offset and limit, Grep, allow_large, a higher cap, and splitting files no window holds.",
+      "content_text": "Why Read stops at 25,000 tokens: offset and limit, Grep, allow_large, a higher cap, and splitting files no window holds.",
+      "date_published": "2026-12-19T00:00:00.000Z",
+      "language": "en"
+    },
+    {
+      "id": "https://marcello00921.github.io/claude-code-webfetch-errors/",
+      "url": "https://marcello00921.github.io/claude-code-webfetch-errors/",
+      "title": "Claude Code WebFetch errors: “Unable to verify domain is safe”, 403 and wildcard rules",
+      "summary": "The domain safety check, domain rules that never match, sites that refuse the fetch, and long pages cut short.",
+      "content_text": "The domain safety check, domain rules that never match, sites that refuse the fetch, and long pages cut short.",
+      "date_published": "2026-12-19T00:00:00.000Z",
+      "language": "en"
+    },
+    {
+      "id": "https://marcello00921.github.io/claude-code-token-usage-cost/",
+      "url": "https://marcello00921.github.io/claude-code-token-usage-cost/",
+      "title": "How to see Claude Code token usage and cost per session",
+      "summary": "/usage, the status line cost fields, and OpenTelemetry kept on your own machine to add up every session.",
+      "content_text": "/usage, the status line cost fields, and OpenTelemetry kept on your own machine to add up every session.",
+      "date_published": "2026-12-19T00:00:00.000Z",
+      "language": "en"
+    },
+    {
+      "id": "https://marcello00921.github.io/claude-code-usage-limits/",
+      "url": "https://marcello00921.github.io/claude-code-usage-limits/",
+      "title": "How to check your Claude Code usage limits",
+      "summary": "The 5-hour and weekly windows from the terminal: /usage, the status line rate_limits fields and a daily pace band.",
+      "content_text": "The 5-hour and weekly windows from the terminal: /usage, the status line rate_limits fields and a daily pace band.",
+      "date_published": "2026-12-19T00:00:00.000Z",
+      "language": "en"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Marcello Zamproni
+
+> I write about agent verification, empirical evaluation, and practical AI governance — what breaks when models leave the chat window and touch real systems.
+> National Expert, Brazilian AI Committee (ABNT/CB-021/CE 021 005 042), mirror of ISO/IEC JTC 1/SC 42.
+
+## Machine-Readable Endpoints
+- Full Markdown corpus: https://marcello00921.github.io/llms-full.txt
+- RSS (EN): https://marcello00921.github.io/rss.xml
+- RSS (PT-BR): https://marcello00921.github.io/pt/rss.xml
+- Atom: https://marcello00921.github.io/atom.xml
+- JSON Feed: https://marcello00921.github.io/feed.json
+
+## Published
+- [Agent Verdict Bench (PT-BR)](https://huggingface.co/datasets/mASMK2/agent-verdict-bench-ptbr) (2026-10-29): 14 short engineering tasks where a coding agent tends to say “done” when it is not, each with its own checker. Tasks in Portuguese, on Hugging Face.
+- [How to stop Claude Code from running rm -rf outside your project](https://marcello00921.github.io/stop-claude-code-rm-rf/) (2026-12-19): Deny rules, a PreToolUse hook that checks the real path, the Bash sandbox, and what /rewind cannot undo.
+- [Claude Code context filling up faster: large Bash results, measure and cap](https://marcello00921.github.io/claude-code-context-filling-up-fast/) (2026-12-19): Measure Bash result size and context growth per version from your transcripts, and trim large outputs.
+- [Claude Code: “Background command was stopped after reaching its background time limit”](https://marcello00921.github.io/claude-code-background-command-time-limit/) (2026-12-19): When the 30-minute and 2-hour limits apply, how to raise them, and how to run a long job fully detached.
+- [Claude Code: “File content exceeds maximum allowed tokens (25000)”](https://marcello00921.github.io/claude-code-file-content-exceeds-maximum-tokens/) (2026-12-19): Why Read stops at 25,000 tokens: offset and limit, Grep, allow_large, a higher cap, and splitting files no window holds.
+- [Claude Code WebFetch errors: “Unable to verify domain is safe”, 403 and wildcard rules](https://marcello00921.github.io/claude-code-webfetch-errors/) (2026-12-19): The domain safety check, domain rules that never match, sites that refuse the fetch, and long pages cut short.
+- [How to see Claude Code token usage and cost per session](https://marcello00921.github.io/claude-code-token-usage-cost/) (2026-12-19): /usage, the status line cost fields, and OpenTelemetry kept on your own machine to add up every session.
+- [How to check your Claude Code usage limits](https://marcello00921.github.io/claude-code-usage-limits/) (2026-12-19): The 5-hour and weekly windows from the terminal: /usage, the status line rate_limits fields and a daily pace band.
+
+## Essays (English)
+- [The error that became a decision](https://marcello00921.github.io/essays/the-error-that-became-a-decision.md) (2026-12-21, v1.0, sha256:289aaefb…64b3de) — HTML: https://marcello00921.github.io/essays/the-error-that-became-a-decision/ | Manifest: https://marcello00921.github.io/integrity/en/the-error-that-became-a-decision.json
+- [The --help that read 950,000 tokens](https://marcello00921.github.io/essays/the-help-that-read-950-thousand-tokens.md) (2026-12-21, v1.0, sha256:0688c573…718495) — HTML: https://marcello00921.github.io/essays/the-help-that-read-950-thousand-tokens/ | Manifest: https://marcello00921.github.io/integrity/en/the-help-that-read-950-thousand-tokens.json
+- [The lesson in the wrong drawer](https://marcello00921.github.io/essays/the-lesson-in-the-wrong-drawer.md) (2026-12-21, v1.0, sha256:b1491bd3…6aecae) — HTML: https://marcello00921.github.io/essays/the-lesson-in-the-wrong-drawer/ | Manifest: https://marcello00921.github.io/integrity/en/the-lesson-in-the-wrong-drawer.json
+
+## Essays (Português)
+- [O erro que virou decisão](https://marcello00921.github.io/pt/essays/the-error-that-became-a-decision.md) (2026-12-21, v1.0, sha256:275a8888…fafdb1) — HTML: https://marcello00921.github.io/pt/essays/the-error-that-became-a-decision/ | Manifest: https://marcello00921.github.io/integrity/pt/the-error-that-became-a-decision.json
+- [O --help que leu 950 mil tokens](https://marcello00921.github.io/pt/essays/the-help-that-read-950-thousand-tokens.md) (2026-12-21, v1.0, sha256:c312e912…4079fd) — HTML: https://marcello00921.github.io/pt/essays/the-help-that-read-950-thousand-tokens/ | Manifest: https://marcello00921.github.io/integrity/pt/the-help-that-read-950-thousand-tokens.json
+- [A lição na gaveta errada](https://marcello00921.github.io/pt/essays/the-lesson-in-the-wrong-drawer.md) (2026-12-21, v1.0, sha256:df590896…4e5cc8) — HTML: https://marcello00921.github.io/pt/essays/the-lesson-in-the-wrong-drawer/ | Manifest: https://marcello00921.github.io/integrity/pt/the-lesson-in-the-wrong-drawer.json

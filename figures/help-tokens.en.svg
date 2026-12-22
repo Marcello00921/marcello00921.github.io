@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="nf" viewBox="0 0 440 294" width="440" height="294" role="img" aria-labelledby="help-tokens-en-t help-tokens-en-d" style="max-width:100%;height:auto">
+<title id="help-tokens-en-t">Four model calls behind one --help</title>
+<desc id="help-tokens-en-d">Input tokens per call: write 557,341; review 70,370; write again 183,544; review again 137,829.</desc>
+<style>.nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}@media (prefers-color-scheme:dark){.nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}}html[data-theme='light'] .nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}html[data-theme='dark'] .nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}.nf text{font-family:var(--font-sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:13px;fill:var(--n-ink)}.nf .m{fill:var(--n-mut)}.nf .t{font-size:15px;font-weight:600}.nf .b{fill:var(--n-mark)}.nf .i{fill:var(--n-ink)}.nf .r{stroke:var(--n-rule);stroke-width:1}.nf .z{stroke:var(--n-mut);stroke-width:1}.nf .og{fill:none;stroke:var(--n-mut);stroke-width:1.6}</style>
+<rect width="440" height="294" fill="var(--n-bg)"/>
+<text x="16" y="26" class="t" text-anchor="start">Input tokens read by one --help</text>
+<text x="16" y="58" class="" text-anchor="start">Write</text>
+<path class="b" d="M16 64h326.0q4 0 4 4v8q0 4 -4 4h-326.0z"><title>557,341</title></path>
+<text x="354.0" y="76" class="" text-anchor="start">557,341</text>
+<text x="16" y="108" class="" text-anchor="start">Review</text>
+<path class="b" d="M16 114h37.7q4 0 4 4v8q0 4 -4 4h-37.7z"><title>70,370</title></path>
+<text x="65.7" y="126" class="" text-anchor="start">70,370</text>
+<text x="16" y="158" class="" text-anchor="start">Write again</text>
+<path class="b" d="M16 164h104.7q4 0 4 4v8q0 4 -4 4h-104.7z"><title>183,544</title></path>
+<text x="132.7" y="176" class="" text-anchor="start">183,544</text>
+<text x="16" y="208" class="" text-anchor="start">Review again</text>
+<path class="b" d="M16 214h77.6q4 0 4 4v8q0 4 -4 4h-77.6z"><title>137,829</title></path>
+<text x="105.6" y="226" class="" text-anchor="start">137,829</text>
+<line class="r" x1="16" x2="424" y1="256" y2="256"/>
+<text x="16" y="278" class="" text-anchor="start">Total: 949,084 in, 22,489 out</text>
+</svg>

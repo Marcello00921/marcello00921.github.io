@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Marcello Zamproni</title>
+  <subtitle>Field notes and guides on agent verification, evaluation and running AI agents unattended, by Marcello Zamproni.</subtitle>
+  <link href="https://marcello00921.github.io/atom.xml" rel="self" />
+  <link href="https://marcello00921.github.io" />
+  <updated>2026-12-21T00:00:00.000Z</updated>
+  <id>https://marcello00921.github.io/</id>
+  <author><name>Marcello Zamproni</name></author>
+  <entry xml:lang="en">
+    <title>The error that became a decision</title>
+    <link href="https://marcello00921.github.io/essays/the-error-that-became-a-decision/" />
+    <id>https://marcello00921.github.io/essays/the-error-that-became-a-decision/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated>
+    <summary>Field note: 1,325 logged refusals, 78 messages closed with no trace of a failure, and a counter that asks whether the model answered.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <title>The --help that read 950,000 tokens</title>
+    <link href="https://marcello00921.github.io/essays/the-help-that-read-950-thousand-tokens/" />
+    <id>https://marcello00921.github.io/essays/the-help-that-read-950-thousand-tokens/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated>
+    <summary>Field note: a script ignored --help and ran its full job, the guard that went in first, and why it was not enough.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <title>The lesson in the wrong drawer</title>
+    <link href="https://marcello00921.github.io/essays/the-lesson-in-the-wrong-drawer/" />
+    <id>https://marcello00921.github.io/essays/the-lesson-in-the-wrong-drawer/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated>
+    <summary>Field note: routing past corrections to agents by the text of the request, before and after on the same 14 requests, and a noise filter that did not stay.</summary>
+  </entry>
+  <entry xml:lang="pt-BR">
+    <title>O erro que virou decisão</title>
+    <link href="https://marcello00921.github.io/pt/essays/the-error-that-became-a-decision/" />
+    <id>https://marcello00921.github.io/pt/essays/the-error-that-became-a-decision/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated>
+    <summary>Nota de campo: 1.325 recusas gravadas, 78 mensagens fechadas sem sinal de falha e um contador que pergunta se o modelo respondeu.</summary>
+  </entry>
+  <entry xml:lang="pt-BR">
+    <title>O --help que leu 950 mil tokens</title>
+    <link href="https://marcello00921.github.io/pt/essays/the-help-that-read-950-thousand-tokens/" />
+    <id>https://marcello00921.github.io/pt/essays/the-help-that-read-950-thousand-tokens/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated>
+    <summary>Nota de campo: um script ignorou o --help e fez o trabalho inteiro, a guarda que entrou primeiro e por que ela não bastou.</summary>
+  </entry>
+  <entry xml:lang="pt-BR">
+    <title>A lição na gaveta errada</title>
+    <link href="https://marcello00921.github.io/pt/essays/the-lesson-in-the-wrong-drawer/" />
+    <id>https://marcello00921.github.io/pt/essays/the-lesson-in-the-wrong-drawer/</id>
+    <published>2026-12-21T00:00:00.000Z</published>
+    <updated>2026-12-21T00:00:00.000Z</updated>
+    <summary>Nota de campo: entregar correções antigas aos agentes pelo texto do pedido, antes e depois nos mesmos 14 pedidos, e um filtro de ruído que não ficou.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <title>Agent Verdict Bench (PT-BR)</title>
+    <link href="https://huggingface.co/datasets/mASMK2/agent-verdict-bench-ptbr" />
+    <id>https://huggingface.co/datasets/mASMK2/agent-verdict-bench-ptbr</id>
+    <published>2026-10-29T00:00:00.000Z</published>
+    <updated>2026-10-29T00:00:00.000Z</updated>
+    <summary>14 short engineering tasks where a coding agent tends to say “done” when it is not, each with its own checker. Tasks in Portuguese, on Hugging Face.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <title>How to stop Claude Code from running rm -rf outside your project</title>
+    <link href="https://marcello00921.github.io/stop-claude-code-rm-rf/" />
+    <id>https://marcello00921.github.io/stop-claude-code-rm-rf/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated>
+    <summary>Deny rules, a PreToolUse hook that checks the real path, the Bash sandbox, and what /rewind cannot undo.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <title>Claude Code context filling up faster: large Bash results, measure and cap</title>
+    <link href="https://marcello00921.github.io/claude-code-context-filling-up-fast/" />
+    <id>https://marcello00921.github.io/claude-code-context-filling-up-fast/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated>
+    <summary>Measure Bash result size and context growth per version from your transcripts, and trim large outputs.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <title>Claude Code: “Background command was stopped after reaching its background time limit”</title>
+    <link href="https://marcello00921.github.io/claude-code-background-command-time-limit/" />
+    <id>https://marcello00921.github.io/claude-code-background-command-time-limit/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated>
+    <summary>When the 30-minute and 2-hour limits apply, how to raise them, and how to run a long job fully detached.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <title>Claude Code: “File content exceeds maximum allowed tokens (25000)”</title>
+    <link href="https://marcello00921.github.io/claude-code-file-content-exceeds-maximum-tokens/" />
+    <id>https://marcello00921.github.io/claude-code-file-content-exceeds-maximum-tokens/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated>
+    <summary>Why Read stops at 25,000 tokens: offset and limit, Grep, allow_large, a higher cap, and splitting files no window holds.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <title>Claude Code WebFetch errors: “Unable to verify domain is safe”, 403 and wildcard rules</title>
+    <link href="https://marcello00921.github.io/claude-code-webfetch-errors/" />
+    <id>https://marcello00921.github.io/claude-code-webfetch-errors/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated>
+    <summary>The domain safety check, domain rules that never match, sites that refuse the fetch, and long pages cut short.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <title>How to see Claude Code token usage and cost per session</title>
+    <link href="https://marcello00921.github.io/claude-code-token-usage-cost/" />
+    <id>https://marcello00921.github.io/claude-code-token-usage-cost/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated>
+    <summary>/usage, the status line cost fields, and OpenTelemetry kept on your own machine to add up every session.</summary>
+  </entry>
+  <entry xml:lang="en">
+    <title>How to check your Claude Code usage limits</title>
+    <link href="https://marcello00921.github.io/claude-code-usage-limits/" />
+    <id>https://marcello00921.github.io/claude-code-usage-limits/</id>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <updated>2026-12-19T00:00:00.000Z</updated>
+    <summary>The 5-hour and weekly windows from the terminal: /usage, the status line rate_limits fields and a daily pace band.</summary>
+  </entry>
+</feed>
