@@ -51,8 +51,10 @@ small{color:#555}
 <p>Claude Code keeps each session as JSONL under <code>~/.claude/projects</code>. Each message records the Claude Code version and the token <code>usage</code> of the call. <a href="https://github.com/Marcello00921/cc-output-cap">cc-output-cap</a> ships <code>context_growth.py</code>, a standard-library script that turns those files into one row per version: calls, context growth per call, average and largest context, and the median and 90th percentile size of Bash and PowerShell results. It prints numbers only, never message content, and sends nothing anywhere.</p>
 <pre><code>curl -fsSL -o context_growth.py https://raw.githubusercontent.com/Marcello00921/cc-output-cap/main/context_growth.py
 python context_growth.py
+python context_growth.py --by-model
 python context_growth.py --days 30 --sidechains --json</code></pre>
 <p>The default reads the last 7 days of the main thread. <code>--sidechains</code> adds subagent calls and <code>--big</code> sets the size counted as a large Bash result (10,000 characters by default). Run it before and after an update: if the median Bash result or growth per call jumps between two version rows and your commands did not change, you are seeing the reported effect.</p>
+<p>A new model released inside the period changes the rows too. <code>--by-model</code> prints one row per version and model, and two columns show what the model asked for: <code>tools/resp</code> (tool calls per response that uses tools) and <code>cmd med</code> (median characters of the Bash command; only the length is read). If you ran the script before 22 Dec 2026, run it again: rows with all-zero usage used to inflate growth per call.</p>
 
 <h2 id="limits">3. What Claude Code does with a long output</h2>
 <p>From the <a href="https://code.claude.com/docs/en/tools-reference#output-limits">tools reference (Output limits)</a>, checked on 19 Dec 2026:</p>
