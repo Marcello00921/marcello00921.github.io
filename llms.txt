@@ -1,7 +1,7 @@
 # Marcello Zamproni
 
-> I write about agent verification, empirical evaluation, and practical AI governance — what breaks when models leave the chat window and touch real systems.
-> National Expert, Brazilian AI Committee (ABNT/CB-021/CE 021 005 042), mirror of ISO/IEC JTC 1/SC 42.
+> I build AI agents that work unattended, and the checks that decide whether their work counts.
+> National Expert, ABNT/CB-021/CE 021 005 042, mirror committee of ISO/IEC JTC 1/SC 42.
 
 ## Machine-Readable Endpoints
 - Full Markdown corpus: https://marcello00921.github.io/llms-full.txt
@@ -25,7 +25,7 @@
 ## Essays (English)
 - [The error that became a decision](https://marcello00921.github.io/essays/the-error-that-became-a-decision.md) (2026-12-21, v1.0, sha256:289aaefb…64b3de) — HTML: https://marcello00921.github.io/essays/the-error-that-became-a-decision/ | Manifest: https://marcello00921.github.io/integrity/en/the-error-that-became-a-decision.json
 - [The --help that read 950,000 tokens](https://marcello00921.github.io/essays/the-help-that-read-950-thousand-tokens.md) (2026-12-21, v1.0, sha256:0688c573…718495) — HTML: https://marcello00921.github.io/essays/the-help-that-read-950-thousand-tokens/ | Manifest: https://marcello00921.github.io/integrity/en/the-help-that-read-950-thousand-tokens.json
-- [The lesson in the wrong drawer](https://marcello00921.github.io/essays/the-lesson-in-the-wrong-drawer.md) (2026-12-21, v1.0, sha256:b1491bd3…6aecae) — HTML: https://marcello00921.github.io/essays/the-lesson-in-the-wrong-drawer/ | Manifest: https://marcello00921.github.io/integrity/en/the-lesson-in-the-wrong-drawer.json
+- [The lesson in the wrong drawer](https://marcello00921.github.io/essays/the-lesson-in-the-wrong-drawer.md) (2026-12-21, v1.0, sha256:472a4a4f…bb2754) — HTML: https://marcello00921.github.io/essays/the-lesson-in-the-wrong-drawer/ | Manifest: https://marcello00921.github.io/integrity/en/the-lesson-in-the-wrong-drawer.json
 
 ## Essays (Português)
 - [O erro que virou decisão](https://marcello00921.github.io/pt/essays/the-error-that-became-a-decision.md) (2026-12-21, v1.0, sha256:275a8888…fafdb1) — HTML: https://marcello00921.github.io/pt/essays/the-error-that-became-a-decision/ | Manifest: https://marcello00921.github.io/integrity/pt/the-error-that-became-a-decision.json

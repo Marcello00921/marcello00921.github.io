@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Marcello Zamproni</title>
-  <subtitle>Field notes and guides on agent verification, evaluation and running AI agents unattended, by Marcello Zamproni.</subtitle>
+  <subtitle>Marcello Zamproni builds AI agents that work unattended, and the checks that decide whether their work counts. Field notes, guides and open-source tools.</subtitle>
   <link href="https://marcello00921.github.io/atom.xml" rel="self" />
   <link href="https://marcello00921.github.io" />
   <updated>2026-12-21T00:00:00.000Z</updated>
