@@ -2,9 +2,9 @@
 
 
 
-> I build AI agents that work unattended, and the checks that decide whether their work counts.
+> I write about agent verification, empirical evaluation, and practical AI governance — what breaks when models leave the chat window and touch real systems.
 
-> National Expert, ABNT/CB-021/CE 021 005 042, mirror committee of ISO/IEC JTC 1/SC 42.
+> National Expert, Brazilian AI Committee (ABNT/CB-021/CE 021 005 042), mirror of ISO/IEC JTC 1/SC 42.
 
 
 
@@ -196,11 +196,11 @@ This is the minimum. It also refuses `--day=5` and negative numbers, and it does
 *Written by agents from the logs. Another agent tried to knock it down, and this version carries its corrections.*
 
 ================================================================================
-LANG: en | SLUG: the-lesson-in-the-wrong-drawer | SHA-256: 472a4a4f331b779269c6ebd415d9e4d6698b394da721b0fb1d426eb092bb2754
+LANG: en | SLUG: the-lesson-in-the-wrong-drawer | SHA-256: b1491bd38646fc3ec7a00f31ec1608f12ebe88b51c743e1101ddaddded6aecae
 ================================================================================
 # The lesson in the wrong drawer
 
-Past corrections were sorted by project. Searching by the text of the request surfaced the right correction in 11 of 14 cases, up from 4.
+Past corrections were sorted by project. Searching by the text of the request took delivery from 4 of 14 to 11.
 
 - Author: Marcello Zamproni
 - Language: en

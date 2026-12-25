@@ -1,6 +1,6 @@
 # The lesson in the wrong drawer
 
-Past corrections were sorted by project. Searching by the text of the request surfaced the right correction in 11 of 14 cases, up from 4.
+Past corrections were sorted by project. Searching by the text of the request took delivery from 4 of 14 to 11.
 
 - Author: Marcello Zamproni
 - Language: en
