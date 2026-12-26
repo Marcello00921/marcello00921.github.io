@@ -1,8 +1,8 @@
 .nojekyll
 404.html
 _astro/ClientRouter.astro_astro_type_script_index_0_lang.BNzrhtr9.js
-_astro/HomePage.astro_astro_type_script_index_0_lang.BGaPHuTd.js
-_astro/boot.DSj_liWK.js
+_astro/HomePage.astro_astro_type_script_index_0_lang.D5Yy5K_i.js
+_astro/boot.D1nSvz72.js
 _astro/geist-cyrillic-ext-wght-normal.DjL33-gN.woff2
 _astro/geist-cyrillic-wght-normal.BEAKL7Jp.woff2
 _astro/geist-latin-ext-wght-normal.DC-KSUi6.woff2
