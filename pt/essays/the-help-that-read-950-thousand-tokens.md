@@ -7,7 +7,7 @@ Um script que ignora a opção que não conhece trata pergunta como ordem.
 - Publicado: 2026-12-21
 - Atualizado: 2026-12-21
 - Versão: 1.0
-- URL canônica: https://marcello00921.github.io/pt/essays/the-help-that-read-950-thousand-tokens/
+- URL canônica: https://marcellozamproni.com/pt/essays/the-help-that-read-950-thousand-tokens/
 
 ---
 Toco uma pequena frota de agentes numa máquina só. Eles rodam scripts, e pedem ajuda a um script como qualquer pessoa pediria.

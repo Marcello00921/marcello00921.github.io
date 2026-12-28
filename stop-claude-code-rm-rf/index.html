@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>How to stop Claude Code from running rm -rf outside your project</title>
 <meta name="description" content="Deny rules, a PreToolUse hook that blocks rm -rf outside the project folder, the Bash sandbox, and what /rewind cannot undo. Checked against the docs.">
-<link rel="canonical" href="https://marcello00921.github.io/stop-claude-code-rm-rf/">
+<link rel="canonical" href="https://marcellozamproni.com/stop-claude-code-rm-rf/">
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
 h1{font-size:1.5rem;margin-bottom:.3rem;text-wrap:balance}
@@ -24,7 +24,7 @@ small{color:#555}
 </style>
 </head>
 <body>
-<p><small><a href="https://marcello00921.github.io/">Open-source tools</a></small></p>
+<p><small><a href="https://marcellozamproni.com/">Open-source tools</a></small></p>
 <h1>How to stop Claude Code from running rm -rf outside your project</h1>
 <p class="lead">A recursive delete with the wrong path is the one mistake you cannot take back. Claude Code gives you four layers against it. Each one covers a gap in the one before, so use more than one.</p>
 
@@ -168,11 +168,11 @@ check(command)
 <p>From the <a href="https://code.claude.com/docs/en/checkpointing">checkpointing docs</a>: a file that only Bash commands changed is not tracked, so <code>/rewind</code> does not restore what <code>rm</code> deleted. Commit before long agent sessions, and keep anything you cannot rebuild out of the folder Claude works in.</p>
 
 <h2 id="windows">On Windows</h2>
-<p>On Windows, Claude Code calls both Bash (Git Bash) and PowerShell, and paths come as <code>C:\</code>, <code>/c/</code> and <code>/mnt/c/</code>. <a href="https://marcello00921.github.io/cc-windows-guards/">cc-windows-guards</a> is an open-source pair of PreToolUse hooks built for that case. It resolves the real target of <code>rm -rf</code>, <code>Remove-Item -Recurse</code>, <code>rd /s</code>, <code>find -delete</code>, <code>git clean -f</code> and <code>shutil.rmtree</code>, follows <code>bash -lc</code> and <code>wsl</code> from PowerShell, and denies kill-by-name (<code>taskkill /IM</code>, <code>Stop-Process -Name</code>). Code and tests are on <a href="https://github.com/Marcello00921/cc-windows-guards">GitHub</a>.</p>
+<p>On Windows, Claude Code calls both Bash (Git Bash) and PowerShell, and paths come as <code>C:\</code>, <code>/c/</code> and <code>/mnt/c/</code>. <a href="https://marcellozamproni.com/cc-windows-guards/">cc-windows-guards</a> is an open-source pair of PreToolUse hooks built for that case. It resolves the real target of <code>rm -rf</code>, <code>Remove-Item -Recurse</code>, <code>rd /s</code>, <code>find -delete</code>, <code>git clean -f</code> and <code>shutil.rmtree</code>, follows <code>bash -lc</code> and <code>wsl</code> from PowerShell, and denies kill-by-name (<code>taskkill /IM</code>, <code>Stop-Process -Name</code>). Code and tests are on <a href="https://github.com/Marcello00921/cc-windows-guards">GitHub</a>.</p>
 
 <h2 id="why">Why this page exists</h2>
 <p>Reports of an agent deleting files it should not have touched keep coming: <a href="https://github.com/anthropics/claude-code/issues/6608">anthropics/claude-code#6608</a> (<code>rm -rf</code> run without permission) and <a href="https://github.com/anthropics/claude-code/issues/15711">#15711</a> (run despite an allow-list) among them. This page puts the official options in one place. Rule syntax, hook output and the checkpoint limit were checked against the docs on 19 December 2026.</p>
 
-<p><small>More small tools for Claude Code: <a href="https://marcello00921.github.io/">marcello00921.github.io</a>.</small></p>
+<p><small>More small tools for Claude Code: <a href="https://marcellozamproni.com/">marcellozamproni.com</a>.</small></p>
 </body>
 </html>

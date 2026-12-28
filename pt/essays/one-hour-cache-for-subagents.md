@@ -7,7 +7,7 @@ O mesmo ajuste do Claude Code teria cortado 23% do gasto com cache num grupo dos
 - Publicado: 2026-12-28
 - Atualizado: 2026-12-28
 - Versão: 1.0
-- URL canônica: https://marcello00921.github.io/pt/essays/one-hour-cache-for-subagents/
+- URL canônica: https://marcellozamproni.com/pt/essays/one-hour-cache-for-subagents/
 
 ---
 Por padrão, o Claude Code guarda o contexto dos subagentes por cinco minutos. Se um deles espera mais que isso, por um teste ou uma compilação, o pedido seguinte grava tudo de novo. O ajuste `subagentPromptCacheTtl: "1h"` evita a regravação, mas tem preço: toda gravação passa a custar 2 vezes o preço de entrada, em vez de 1,25, inclusive as que nunca vieram depois de uma pausa.

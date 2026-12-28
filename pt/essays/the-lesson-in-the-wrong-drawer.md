@@ -7,7 +7,7 @@ As correções antigas eram guardadas por projeto. Procurar pelo texto do pedido
 - Publicado: 2026-12-21
 - Atualizado: 2026-12-21
 - Versão: 1.0
-- URL canônica: https://marcello00921.github.io/pt/essays/the-lesson-in-the-wrong-drawer/
+- URL canônica: https://marcellozamproni.com/pt/essays/the-lesson-in-the-wrong-drawer/
 
 ---
 Toco uma pequena frota de agentes numa máquina só. Quando um erra, a correção fica anotada para o próximo ler.

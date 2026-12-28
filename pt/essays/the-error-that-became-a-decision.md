@@ -7,7 +7,7 @@ O modelo recusava todas as chamadas. Uma regra de reserva fechou 107 mensagens e
 - Publicado: 2026-12-21
 - Atualizado: 2026-12-21
 - Versão: 1.0
-- URL canônica: https://marcello00921.github.io/pt/essays/the-error-that-became-a-decision/
+- URL canônica: https://marcellozamproni.com/pt/essays/the-error-that-became-a-decision/
 
 ---
 Toco uma pequena frota de agentes numa máquina só. Um deles lê as mensagens que chegam e decide o que fazer com cada uma.

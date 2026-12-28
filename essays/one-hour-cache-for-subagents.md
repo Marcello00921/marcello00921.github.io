@@ -7,7 +7,7 @@ The same Claude Code setting would have cut cache costs by 23% for one group of 
 - Published: 2026-12-28
 - Updated: 2026-12-28
 - Version: 1.0
-- Canonical URL: https://marcello00921.github.io/essays/one-hour-cache-for-subagents/
+- Canonical URL: https://marcellozamproni.com/essays/one-hour-cache-for-subagents/
 
 ---
 Claude Code gives its subagents a five-minute prompt cache by default. If a subagent waits longer than that, for a test run or a build, its next request writes the whole context again. One setting, `subagentPromptCacheTtl: "1h"`, avoids it. The catch is the price: every cache write then costs 2x the input price instead of 1.25x, including the writes that never followed a pause.

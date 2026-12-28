@@ -7,7 +7,7 @@ A script that ignores options it does not know treats a question as an order.
 - Published: 2026-12-21
 - Updated: 2026-12-21
 - Version: 1.0
-- Canonical URL: https://marcello00921.github.io/essays/the-help-that-read-950-thousand-tokens/
+- Canonical URL: https://marcellozamproni.com/essays/the-help-that-read-950-thousand-tokens/
 
 ---
 I run a small fleet of agents on one machine. They run scripts, and they ask a script for help the way anyone would.

@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>How to check your Claude Code usage limits (5-hour and weekly) from the terminal</title>
 <meta name="description" content="Three ways to see how much of your Claude Code 5-hour and weekly limit is left: /usage, the status line rate_limits fields, and a daily pace band.">
-<link rel="canonical" href="https://marcello00921.github.io/claude-code-usage-limits/">
+<link rel="canonical" href="https://marcellozamproni.com/claude-code-usage-limits/">
 <style>
 @font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url(/_astro/instrument-serif-latin-400-normal.DnYpCC2O.woff2) format("woff2")}
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/_astro/instrument-serif-latin-400-italic.DKMiL14s.woff2) format("woff2")}
@@ -88,11 +88,11 @@ print(" | ".join(parts) or "limits: shown after the first reply")
 
 <h2 id="pace">3. Daily pace: is today too fast for the week?</h2>
 <p>The weekly percentage moves slowly. By the time it looks high, the rest of the week is gone. What helps is a daily budget: how much of the week you spent <em>today</em>, against an even pace.</p>
-<p><a href="https://marcello00921.github.io/cc-quota-band/">cc-quota-band</a> is a small open-source Claude Code mod that keeps one line above the prompt with context use, weekly quota, today's spend against the pace, the 5-hour window and session cost. It turns yellow above the daily pace and red near the weekly reserve. It reads the numbers Claude Code already pushes after each turn, so it costs no tokens. Code and tests are on <a href="https://github.com/Marcello00921/cc-quota-band">GitHub</a>.</p>
+<p><a href="https://marcellozamproni.com/cc-quota-band/">cc-quota-band</a> is a small open-source Claude Code mod that keeps one line above the prompt with context use, weekly quota, today's spend against the pace, the 5-hour window and session cost. It turns yellow above the daily pace and red near the weekly reserve. It reads the numbers Claude Code already pushes after each turn, so it costs no tokens. Code and tests are on <a href="https://github.com/Marcello00921/cc-quota-band">GitHub</a>.</p>
 
 <h2 id="why">Why this page exists</h2>
 <p>Asking for quota in the CLI is a long-standing request (<a href="https://github.com/anthropics/claude-code/issues/13585">anthropics/claude-code#13585</a>). Since then, <code>/usage</code> and the <code>rate_limits</code> fields cover most of it. This page puts them in one place. Field names checked against the official docs on 19 December 2026.</p>
 
-<p><small>More small tools for Claude Code: <a href="https://marcello00921.github.io/">marcello00921.github.io</a>.</small></p>
+<p><small>More small tools for Claude Code: <a href="https://marcellozamproni.com/">marcellozamproni.com</a>.</small></p>
 </body>
 </html>

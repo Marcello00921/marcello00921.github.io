@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>How to see Claude Code token usage and cost per session</title>
 <meta name="description" content="Three ways to see what each Claude Code session spends in tokens and dollars: /usage, the status line cost fields, and OpenTelemetry kept on your machine.">
-<link rel="canonical" href="https://marcello00921.github.io/claude-code-token-usage-cost/">
+<link rel="canonical" href="https://marcellozamproni.com/claude-code-token-usage-cost/">
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
 h1{font-size:1.5rem;margin-bottom:.3rem;text-wrap:balance}
@@ -26,7 +26,7 @@ small{color:#555}
 </style>
 </head>
 <body>
-<p><small><a href="https://marcello00921.github.io/">Open-source tools</a></small></p>
+<p><small><a href="https://marcellozamproni.com/">Open-source tools</a></small></p>
 <h1>How to see Claude Code token usage and cost per session</h1>
 <p class="lead">Claude Code already counts the tokens and the estimated cost of every request. The question is where to read them: once, all the time, or as a record you can add up later. Three ways, from the quickest to the most complete.</p>
 
@@ -80,7 +80,7 @@ print(" | ".join(parts) or "cost: shown after the first reply")
 </table></div>
 <p><code>session.id</code> is on metrics and events by default (<code>OTEL_METRICS_INCLUDE_SESSION_ID</code>), so you can add everything up per session. Note that <code>input_tokens</code> leaves out cache reads and writes: add the three for the full input.</p>
 <p>The catch is that telemetry needs a place to go. The <code>console</code> exporter writes into your session's terminal, and the usual collector stacks (Docker, the OpenTelemetry Collector, Grafana) are a lot for one laptop.</p>
-<p><a href="https://marcello00921.github.io/cc-otel-sink/">cc-otel-sink</a> is a one-file, standard-library collector that listens on <code>127.0.0.1</code> and appends what Claude Code sends to one <code>.jsonl</code> file per day. Nothing leaves the machine. Save the one file in <code>~/.claude/</code> (on Windows PowerShell type <code>curl.exe</code>):</p>
+<p><a href="https://marcellozamproni.com/cc-otel-sink/">cc-otel-sink</a> is a one-file, standard-library collector that listens on <code>127.0.0.1</code> and appends what Claude Code sends to one <code>.jsonl</code> file per day. Nothing leaves the machine. Save the one file in <code>~/.claude/</code> (on Windows PowerShell type <code>curl.exe</code>):</p>
 <pre><code>curl -fsSL -o ~/.claude/otel_sink.py https://raw.githubusercontent.com/Marcello00921/cc-otel-sink/main/otel_sink.py</code></pre>
 <p>Then turn it on in <code>~/.claude/settings.json</code>. Keep the absolute path: a user-level hook with a relative path would run whatever <code>otel_sink.py</code> sits in the folder you open.</p>
 <pre><code>{
@@ -105,6 +105,6 @@ python ~/.claude/otel_sink.py --summary --day=2026-12-18</code></pre>
 <h2 id="why">Why this page exists</h2>
 <p>Getting token and cost data inside hook inputs is an open request (<a href="https://github.com/anthropics/claude-code/issues/11008">anthropics/claude-code#11008</a>), and people who see usage climb faster than expected ask where to read it (<a href="https://github.com/anthropics/claude-code/issues/16856">#16856</a>). Meanwhile, <code>/usage</code>, the status line and OpenTelemetry already carry the numbers. Names checked against the official docs on 19 December 2026.</p>
 
-<p><small>More small tools for Claude Code: <a href="https://marcello00921.github.io/">marcello00921.github.io</a>. If your sessions hit the plan limits rather than a dollar budget, see <a href="https://marcello00921.github.io/claude-code-usage-limits/">how to check your Claude Code usage limits</a>.</small></p>
+<p><small>More small tools for Claude Code: <a href="https://marcellozamproni.com/">marcellozamproni.com</a>. If your sessions hit the plan limits rather than a dollar budget, see <a href="https://marcellozamproni.com/claude-code-usage-limits/">how to check your Claude Code usage limits</a>.</small></p>
 </body>
 </html>

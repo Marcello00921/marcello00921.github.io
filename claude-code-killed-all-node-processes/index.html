@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>Claude Code killed all node processes? Block kill-by-name commands</title>
 <meta name="description" content="taskkill /IM node.exe or pkill node takes down your dev servers, other sessions and Claude Code itself. A PreToolUse hook that denies it.">
-<link rel="canonical" href="https://marcello00921.github.io/claude-code-killed-all-node-processes/">
+<link rel="canonical" href="https://marcellozamproni.com/claude-code-killed-all-node-processes/">
 <style>
 @font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url(/_astro/instrument-serif-latin-400-normal.DnYpCC2O.woff2) format("woff2")}
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/_astro/instrument-serif-latin-400-italic.DKMiL14s.woff2) format("woff2")}
@@ -81,7 +81,7 @@ small{color:var(--muted)}
 <pre><code>lsof -ti tcp:3000 -sTCP:LISTEN | xargs kill</code></pre>
 
 <h2 id="limits">5. Limits</h2>
-<p>The hook reads the command text. It does not see a kill written inside a script file or made through a language runtime, and an unusual spelling can get past it. It is a seat belt, not a sandbox. The same repository has a second guard for <a href="https://marcello00921.github.io/stop-claude-code-rm-rf/">rm -rf outside your project</a>.</p>
+<p>The hook reads the command text. It does not see a kill written inside a script file or made through a language runtime, and an unusual spelling can get past it. It is a seat belt, not a sandbox. The same repository has a second guard for <a href="https://marcellozamproni.com/stop-claude-code-rm-rf/">rm -rf outside your project</a>.</p>
 
 <p><small>Checked on 22 Dec 2026 with 52 labelled commands (kill-by-name ones denied, harmless ones allowed) and the repository's unit tests, on Windows.</small></p>
 </body>

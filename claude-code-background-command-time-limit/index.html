@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>Claude Code: "Background command was stopped after reaching its background time limit"</title>
 <meta name="description" content="Why Claude Code stops long background commands in -p, SDK and CI runs, how to raise the 30-minute and 2-hour limits, and how to run a job fully detached.">
-<link rel="canonical" href="https://marcello00921.github.io/claude-code-background-command-time-limit/">
+<link rel="canonical" href="https://marcellozamproni.com/claude-code-background-command-time-limit/">
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
 h1{font-size:1.5rem;margin-bottom:.3rem;text-wrap:balance}
@@ -26,7 +26,7 @@ small{color:#555}
 </style>
 </head>
 <body>
-<p><small><a href="https://marcello00921.github.io/">Open-source tools</a></small></p>
+<p><small><a href="https://marcellozamproni.com/">Open-source tools</a></small></p>
 <h1>Claude Code: "Background command was stopped after reaching its background time limit"</h1>
 <p class="lead">Claude started a long build, test run or render with <code>run_in_background</code>, and some time later the session shows <code>Background command "&lt;description&gt;" was stopped after reaching its background time limit</code>. The job is gone, half done. Users reported it as an undocumented limit in <a href="https://github.com/anthropics/claude-code/issues/98273">issue #98273</a>; it is now documented. Everything below follows the current <a href="https://code.claude.com/docs/en/tools-reference#time-limit-for-background-commands">tools reference (Time limit for background commands)</a>.</p>
 

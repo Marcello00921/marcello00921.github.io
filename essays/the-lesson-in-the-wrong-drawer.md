@@ -7,7 +7,7 @@ Past corrections were sorted by project. Searching by the text of the request to
 - Published: 2026-12-21
 - Updated: 2026-12-21
 - Version: 1.0
-- Canonical URL: https://marcello00921.github.io/essays/the-lesson-in-the-wrong-drawer/
+- Canonical URL: https://marcellozamproni.com/essays/the-lesson-in-the-wrong-drawer/
 
 ---
 I run a small fleet of agents on one machine. When one gets something wrong, the correction is written down so the next one can read it.

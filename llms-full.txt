@@ -10,26 +10,26 @@
 
 - [Agent Verdict Bench (PT-BR)](https://huggingface.co/datasets/mASMK2/agent-verdict-bench-ptbr): 14 short engineering tasks where a coding agent tends to say “done” when it is not, each with its own checker. Tasks in Portuguese, on Hugging Face.
 
-- [Claude Code not reading AGENTS.md? Find the file that shadows it](https://marcello00921.github.io/claude-code-not-reading-agents-md/): A one-file checker for the CLAUDE.md or CLAUDE.local.md that takes its place, the setting that loads both, and .agents/skills.
+- [Claude Code not reading AGENTS.md? Find the file that shadows it](https://marcellozamproni.com/claude-code-not-reading-agents-md/): A one-file checker for the CLAUDE.md or CLAUDE.local.md that takes its place, the setting that loads both, and .agents/skills.
 
-- [Claude Code killed all node processes? Block kill-by-name commands](https://marcello00921.github.io/claude-code-killed-all-node-processes/): A PreToolUse hook that denies taskkill /IM, pkill and killall, and how to stop only the server on one port.
+- [Claude Code killed all node processes? Block kill-by-name commands](https://marcellozamproni.com/claude-code-killed-all-node-processes/): A PreToolUse hook that denies taskkill /IM, pkill and killall, and how to stop only the server on one port.
 
-- [How to stop Claude Code from running rm -rf outside your project](https://marcello00921.github.io/stop-claude-code-rm-rf/): Deny rules, a PreToolUse hook that checks the real path, the Bash sandbox, and what /rewind cannot undo.
+- [How to stop Claude Code from running rm -rf outside your project](https://marcellozamproni.com/stop-claude-code-rm-rf/): Deny rules, a PreToolUse hook that checks the real path, the Bash sandbox, and what /rewind cannot undo.
 
-- [Claude Code context filling up faster: large Bash results, measure and cap](https://marcello00921.github.io/claude-code-context-filling-up-fast/): Measure Bash result size and context growth per version from your transcripts, and trim large outputs.
+- [Claude Code context filling up faster: large Bash results, measure and cap](https://marcellozamproni.com/claude-code-context-filling-up-fast/): Measure Bash result size and context growth per version from your transcripts, and trim large outputs.
 
-- [Claude Code: “Background command was stopped after reaching its background time limit”](https://marcello00921.github.io/claude-code-background-command-time-limit/): When the 30-minute and 2-hour limits apply, how to raise them, and how to run a long job fully detached.
+- [Claude Code: “Background command was stopped after reaching its background time limit”](https://marcellozamproni.com/claude-code-background-command-time-limit/): When the 30-minute and 2-hour limits apply, how to raise them, and how to run a long job fully detached.
 
-- [Claude Code: “File content exceeds maximum allowed tokens (25000)”](https://marcello00921.github.io/claude-code-file-content-exceeds-maximum-tokens/): Why Read stops at 25,000 tokens: offset and limit, Grep, allow_large, a higher cap, and splitting files no window holds.
+- [Claude Code: “File content exceeds maximum allowed tokens (25000)”](https://marcellozamproni.com/claude-code-file-content-exceeds-maximum-tokens/): Why Read stops at 25,000 tokens: offset and limit, Grep, allow_large, a higher cap, and splitting files no window holds.
 
-- [Claude Code WebFetch errors: “Unable to verify domain is safe”, 403 and wildcard rules](https://marcello00921.github.io/claude-code-webfetch-errors/): The domain safety check, domain rules that never match, sites that refuse the fetch, and long pages cut short.
+- [Claude Code WebFetch errors: “Unable to verify domain is safe”, 403 and wildcard rules](https://marcellozamproni.com/claude-code-webfetch-errors/): The domain safety check, domain rules that never match, sites that refuse the fetch, and long pages cut short.
 
-- [How to see Claude Code token usage and cost per session](https://marcello00921.github.io/claude-code-token-usage-cost/): /usage, the status line cost fields, and OpenTelemetry kept on your own machine to add up every session.
+- [How to see Claude Code token usage and cost per session](https://marcellozamproni.com/claude-code-token-usage-cost/): /usage, the status line cost fields, and OpenTelemetry kept on your own machine to add up every session.
 
-- [How to check your Claude Code usage limits](https://marcello00921.github.io/claude-code-usage-limits/): The 5-hour and weekly windows from the terminal: /usage, the status line rate_limits fields and a daily pace band.
+- [How to check your Claude Code usage limits](https://marcellozamproni.com/claude-code-usage-limits/): The 5-hour and weekly windows from the terminal: /usage, the status line rate_limits fields and a daily pace band.
 
 ================================================================================
-LANG: en | SLUG: one-hour-cache-for-subagents | SHA-256: c9dc70ebc5d5cad7f4e6872850ea6fad3bf5a8eff7fc9afd3b291ec100842ada
+LANG: en | SLUG: one-hour-cache-for-subagents | SHA-256: eb9a230972c5c98f46d681c8f37578977908f1f782919833673cea48f40dc7b9
 ================================================================================
 # One hour of cache, two opposite answers
 
@@ -40,7 +40,7 @@ The same Claude Code setting would have cut cache costs by 23% for one group of 
 - Published: 2026-12-28
 - Updated: 2026-12-28
 - Version: 1.0
-- Canonical URL: https://marcello00921.github.io/essays/one-hour-cache-for-subagents/
+- Canonical URL: https://marcellozamproni.com/essays/one-hour-cache-for-subagents/
 
 ---
 Claude Code gives its subagents a five-minute prompt cache by default. If a subagent waits longer than that, for a test run or a build, its next request writes the whole context again. One setting, `subagentPromptCacheTtl: "1h"`, avoids it. The catch is the price: every cache write then costs 2x the input price instead of 1.25x, including the writes that never followed a pause.
@@ -95,7 +95,7 @@ Claude Code 2.1.318 also began moving long shell commands of background subagent
 *Agents did the counting and wrote this from the logs.*
 
 ================================================================================
-LANG: pt | SLUG: one-hour-cache-for-subagents | SHA-256: fce44dd6c1659a75b9b4487096deec050ad3b0896db6e94e8f3918221ddd0281
+LANG: pt | SLUG: one-hour-cache-for-subagents | SHA-256: b31f61a80d187e224c6f252d18a0f77eee9541f07affc2f6d78a5e5d5fce570d
 ================================================================================
 # Uma hora de cache, duas respostas opostas
 
@@ -106,7 +106,7 @@ O mesmo ajuste do Claude Code teria cortado 23% do gasto com cache num grupo dos
 - Publicado: 2026-12-28
 - Atualizado: 2026-12-28
 - Versão: 1.0
-- URL canônica: https://marcello00921.github.io/pt/essays/one-hour-cache-for-subagents/
+- URL canônica: https://marcellozamproni.com/pt/essays/one-hour-cache-for-subagents/
 
 ---
 Por padrão, o Claude Code guarda o contexto dos subagentes por cinco minutos. Se um deles espera mais que isso, por um teste ou uma compilação, o pedido seguinte grava tudo de novo. O ajuste `subagentPromptCacheTtl: "1h"` evita a regravação, mas tem preço: toda gravação passa a custar 2 vezes o preço de entrada, em vez de 1,25, inclusive as que nunca vieram depois de uma pausa.
@@ -161,7 +161,7 @@ Além disso, desde a versão 2.1.318 o Claude Code passa para segundo plano, dep
 *Agentes fizeram a contagem e escreveram este texto a partir dos registros.*
 
 ================================================================================
-LANG: en | SLUG: the-error-that-became-a-decision | SHA-256: 289aaefb0fa723525bdeade5dbf5b4488c0408ea6e117a77c011a027cf64b3de
+LANG: en | SLUG: the-error-that-became-a-decision | SHA-256: 3e267c8d3e13bb486d89b43745e317b3ae7b121ec61d0666eb813941021fc2c8
 ================================================================================
 # The error that became a decision
 
@@ -172,7 +172,7 @@ The model was refusing every call. A fallback rule closed 107 messages and wiped
 - Published: 2026-12-21
 - Updated: 2026-12-21
 - Version: 1.0
-- Canonical URL: https://marcello00921.github.io/essays/the-error-that-became-a-decision/
+- Canonical URL: https://marcellozamproni.com/essays/the-error-that-became-a-decision/
 
 ---
 I run a small fleet of agents on one machine. One of them reads incoming messages and decides what to do with each.
@@ -242,7 +242,7 @@ The rule is the other half. It still decides when the model is out, but now the 
 *Written by agents from the logs. Another agent tried to knock it down, and this version carries its corrections.*
 
 ================================================================================
-LANG: en | SLUG: the-help-that-read-950-thousand-tokens | SHA-256: 0688c57369e2eaef9dbfcbe7139db5e50fcf23c12d9b42e8d5a3f346e4718495
+LANG: en | SLUG: the-help-that-read-950-thousand-tokens | SHA-256: e940fe82d42c2a5a912b6f133eccfe1ba47257d0e80c427d1502bd43134dfe32
 ================================================================================
 # The --help that read 950,000 tokens
 
@@ -253,7 +253,7 @@ A script that ignores options it does not know treats a question as an order.
 - Published: 2026-12-21
 - Updated: 2026-12-21
 - Version: 1.0
-- Canonical URL: https://marcello00921.github.io/essays/the-help-that-read-950-thousand-tokens/
+- Canonical URL: https://marcellozamproni.com/essays/the-help-that-read-950-thousand-tokens/
 
 ---
 I run a small fleet of agents on one machine. They run scripts, and they ask a script for help the way anyone would.
@@ -328,7 +328,7 @@ This is the minimum. It also refuses `--day=5` and negative numbers, and it does
 *Written by agents from the logs. Another agent tried to knock it down, and this version carries its corrections.*
 
 ================================================================================
-LANG: en | SLUG: the-lesson-in-the-wrong-drawer | SHA-256: b1491bd38646fc3ec7a00f31ec1608f12ebe88b51c743e1101ddaddded6aecae
+LANG: en | SLUG: the-lesson-in-the-wrong-drawer | SHA-256: 4d46a18a716543959c0463c2f1eb995d2e03ac2ad44ba8bbadb5dcf33734d9d8
 ================================================================================
 # The lesson in the wrong drawer
 
@@ -339,7 +339,7 @@ Past corrections were sorted by project. Searching by the text of the request to
 - Published: 2026-12-21
 - Updated: 2026-12-21
 - Version: 1.0
-- Canonical URL: https://marcello00921.github.io/essays/the-lesson-in-the-wrong-drawer/
+- Canonical URL: https://marcellozamproni.com/essays/the-lesson-in-the-wrong-drawer/
 
 ---
 I run a small fleet of agents on one machine. When one gets something wrong, the correction is written down so the next one can read it.
@@ -392,7 +392,7 @@ And the count is of lessons that arrived. Whether the agents followed them has n
 *Written by agents from the logs. Another agent tried to knock it down, and this version carries its corrections.*
 
 ================================================================================
-LANG: pt | SLUG: the-error-that-became-a-decision | SHA-256: 275a8888620c18be55a31680c5265b7a2adee79e12791bf3c73d7edc96fafdb1
+LANG: pt | SLUG: the-error-that-became-a-decision | SHA-256: 914f9ffcaeb35fc6a989197bd50b5a365605c2aaeffb25ca37a4b6b6f4ef90e8
 ================================================================================
 # O erro que virou decisão
 
@@ -403,7 +403,7 @@ O modelo recusava todas as chamadas. Uma regra de reserva fechou 107 mensagens e
 - Publicado: 2026-12-21
 - Atualizado: 2026-12-21
 - Versão: 1.0
-- URL canônica: https://marcello00921.github.io/pt/essays/the-error-that-became-a-decision/
+- URL canônica: https://marcellozamproni.com/pt/essays/the-error-that-became-a-decision/
 
 ---
 Toco uma pequena frota de agentes numa máquina só. Um deles lê as mensagens que chegam e decide o que fazer com cada uma.
@@ -473,7 +473,7 @@ A outra metade é a regra. Ela ainda decide quando o modelo está fora, mas agor
 *Escrita por agentes a partir dos registros. Outro agente tentou derrubá-la, e esta versão já traz as correções dele.*
 
 ================================================================================
-LANG: pt | SLUG: the-help-that-read-950-thousand-tokens | SHA-256: c312e912dfd599d221f88d2865cbb5f5496c6b5c6c2ff4d10f5e6232364079fd
+LANG: pt | SLUG: the-help-that-read-950-thousand-tokens | SHA-256: b3991f567b83b2138136a76cabc3425f2ee6655a3ea608210f907cb1414c371f
 ================================================================================
 # O --help que leu 950 mil tokens
 
@@ -484,7 +484,7 @@ Um script que ignora a opção que não conhece trata pergunta como ordem.
 - Publicado: 2026-12-21
 - Atualizado: 2026-12-21
 - Versão: 1.0
-- URL canônica: https://marcello00921.github.io/pt/essays/the-help-that-read-950-thousand-tokens/
+- URL canônica: https://marcellozamproni.com/pt/essays/the-help-that-read-950-thousand-tokens/
 
 ---
 Toco uma pequena frota de agentes numa máquina só. Eles rodam scripts, e pedem ajuda a um script como qualquer pessoa pediria.
@@ -559,7 +559,7 @@ if estranhas:
 *Escrita por agentes a partir dos registros. Outro agente tentou derrubá-la, e esta versão já traz as correções dele.*
 
 ================================================================================
-LANG: pt | SLUG: the-lesson-in-the-wrong-drawer | SHA-256: df590896693ae7726cc5f9f8e87d194e61e715a5b29154487f85895d064e5cc8
+LANG: pt | SLUG: the-lesson-in-the-wrong-drawer | SHA-256: d2ef95a551dd21c787925fc27e8c8e41273513526e00a402ba8cb1df0bf45ca9
 ================================================================================
 # A lição na gaveta errada
 
@@ -570,7 +570,7 @@ As correções antigas eram guardadas por projeto. Procurar pelo texto do pedido
 - Publicado: 2026-12-21
 - Atualizado: 2026-12-21
 - Versão: 1.0
-- URL canônica: https://marcello00921.github.io/pt/essays/the-lesson-in-the-wrong-drawer/
+- URL canônica: https://marcellozamproni.com/pt/essays/the-lesson-in-the-wrong-drawer/
 
 ---
 Toco uma pequena frota de agentes numa máquina só. Quando um erra, a correção fica anotada para o próximo ler.

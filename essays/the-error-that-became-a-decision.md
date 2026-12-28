@@ -7,7 +7,7 @@ The model was refusing every call. A fallback rule closed 107 messages and wiped
 - Published: 2026-12-21
 - Updated: 2026-12-21
 - Version: 1.0
-- Canonical URL: https://marcello00921.github.io/essays/the-error-that-became-a-decision/
+- Canonical URL: https://marcellozamproni.com/essays/the-error-that-became-a-decision/
 
 ---
 I run a small fleet of agents on one machine. One of them reads incoming messages and decides what to do with each.

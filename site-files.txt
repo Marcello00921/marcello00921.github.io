@@ -1,5 +1,6 @@
 .nojekyll
 404.html
+CNAME
 _astro/ClientRouter.astro_astro_type_script_index_0_lang.BNzrhtr9.js
 _astro/HomePage.astro_astro_type_script_index_0_lang.D5Yy5K_i.js
 _astro/boot.D1nSvz72.js

@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>Claude Code: "File content exceeds maximum allowed tokens (25000)" and how to fix it</title>
 <meta name="description" content="Why the Claude Code Read tool stops at 25,000 tokens and five ways around it: offset and limit, Grep, allow_large, a higher cap, or splitting the file.">
-<link rel="canonical" href="https://marcello00921.github.io/claude-code-file-content-exceeds-maximum-tokens/">
+<link rel="canonical" href="https://marcellozamproni.com/claude-code-file-content-exceeds-maximum-tokens/">
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:46rem;margin:2.5rem auto;padding:0 1.1rem;line-height:1.55;color:#1b1b1b;background:#fff}
 h1{font-size:1.5rem;margin-bottom:.3rem;text-wrap:balance}
@@ -26,7 +26,7 @@ small{color:#555}
 </style>
 </head>
 <body>
-<p><small><a href="https://marcello00921.github.io/">Open-source tools</a></small></p>
+<p><small><a href="https://marcellozamproni.com/">Open-source tools</a></small></p>
 <h1>Claude Code: "File content exceeds maximum allowed tokens (25000)"</h1>
 <p class="lead">The message comes from the Read tool. One Read call returns at most 25,000 tokens by default, so a long log, a generated file or a docs dump does not fit in one call. It is <a href="https://github.com/anthropics/claude-code/issues/4002">issue #4002</a>, and the same text shows up in hundreds of other issues. Everything below follows the current <a href="https://code.claude.com/docs/en/tools-reference#large-files">tools reference (Large files)</a>.</p>
 
