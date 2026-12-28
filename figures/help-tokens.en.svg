@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="nf" viewBox="0 0 440 294" width="440" height="294" role="img" aria-labelledby="help-tokens-en-t help-tokens-en-d" style="max-width:100%;height:auto">
-<title id="help-tokens-en-t">Four model calls behind one --help</title>
-<desc id="help-tokens-en-d">Input tokens per call: write 557,341; review 70,370; write again 183,544; review again 137,829.</desc>
+<title id="help-tokens-en-t">Four agent runs behind one --help</title>
+<desc id="help-tokens-en-d">Input tokens per run: write 557,341; review 70,370; write again 183,544; review again 137,829.</desc>
 <style>.nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}@media (prefers-color-scheme:dark){.nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}}html[data-theme='light'] .nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}html[data-theme='dark'] .nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}.nf text{font-family:var(--font-sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:13px;fill:var(--n-ink)}.nf .m{fill:var(--n-mut)}.nf .t{font-size:15px;font-weight:600}.nf .b{fill:var(--n-mark)}.nf .i{fill:var(--n-ink)}.nf .r{stroke:var(--n-rule);stroke-width:1}.nf .z{stroke:var(--n-mut);stroke-width:1}.nf .og{fill:none;stroke:var(--n-mut);stroke-width:1.6}</style>
 <rect width="440" height="294" fill="var(--n-bg)"/>
 <text x="16" y="26" class="t" text-anchor="start">Input tokens read by one --help</text>

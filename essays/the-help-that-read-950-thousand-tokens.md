@@ -5,8 +5,8 @@ A script that ignores options it does not know treats a question as an order.
 - Author: Marcello Zamproni
 - Language: en
 - Published: 2026-12-21
-- Updated: 2026-12-21
-- Version: 1.0
+- Updated: 2026-12-28
+- Version: 1.1
 - Canonical URL: https://marcellozamproni.com/essays/the-help-that-read-950-thousand-tokens/
 
 ---
@@ -18,9 +18,10 @@ One of them ran a script with `--help`. The script read 949,084 tokens, wrote 22
 python writer.py --help 2>&1 | head -30
 ```
 
-An argument parser prevents this. Python ships one, `argparse`, and it is the right answer for a new script. This note is about the scripts that already exist and read their options by hand:
+An argument parser prevents this, as long as it runs before any work. Python ships one, `argparse`, and it is the right answer for a new script. This note is about the scripts that already exist and read their options by hand:
 
 ```python
+import sys
 
 def main():
     argv = sys.argv[1:]
@@ -31,17 +32,18 @@ def main():
     return full_run()
 ```
 
-An option it does not know is not an error. It falls through to the last line, and here the last line is the whole job: pick a topic, write an article, have it reviewed. Then it did both again, a third of all the input, because the checks had failed on ten faults. All ten were in other articles already in the folder. Publishing takes an option of its own, so nothing went out.
+An option it does not know is not an error. It falls through to the last line, and here the last line is the whole job: pick a topic, write an article, have it reviewed. Then it did both again, a third of all the input, because the checks had failed on ten faults. All ten were in other articles already in the folder. The second round ended on the same ten. Nothing went out: no article passed the checks, and publishing also needs its own option.
 
-![Input tokens for the four model calls behind one --help: 557,341 to write, 70,370 to review, 183,544 to write again, 137,829 to review again.](/figures/help-tokens.en.svg)
+![Input tokens for the four agent runs behind one --help: 557,341 to write, 70,370 to review, 183,544 to write again, 137,829 to review again.](/figures/help-tokens.en.svg)
 
-*Input includes text served from cache. The script logged only the sum, so the cached share is unknown, and so is what the run would have cost.*
+*Input includes text served from cache. Each run can make several API requests, so the same context may be counted more than once. The script logged only the sum, so the cached share is unknown, and so is what the run would have cost.*
 
 ## The guard that went in first
 
-A text search of one folder found 68 scripts with the same shape: they mention a model or an agent launcher, read `argv` by hand, and never mention `--help`. The quick fix was one guard, in the shared module that makes the model calls:
+A text search of one folder found 68 scripts with the same shape: they mention a model or an agent launcher, read `argv` by hand, and never mention `--help`. The quick fix was one guard, in the shared module that starts the agent runs:
 
 ```python
+import sys
 
 def stop_if_help():
     if any(a in ("-h", "--help", "/?") for a in sys.argv[1:]):
@@ -63,20 +65,24 @@ The test that exists now starts a real process with a fake client that only prin
 
 ## Why it was not enough
 
-The guard stops at the first model call, not at the start of the script. Running the script again with `--help` used no tokens, but the preparation ran and overwrote the log of the largest call of the day. The 557,341 above survives only because the terminal output had been saved.
+The guard stops at the first agent run, not at the start of the script. Running the script again with `--help` used no tokens, but the preparation ran and overwrote the log of the largest run. The 557,341 above survives only because the terminal output had been saved.
 
 It also covers little. Of the 68 scripts, 4 import the guarded module. Another 13 mention the command-line client by name, and at least one starts it directly. The other 51 only mention the launcher. Nobody has checked which of them can spend. The script that caused all this is not among the 68: it lives in another folder.
 
 So it got its own lock, with this shape, before any work is done:
 
 ```python
+import sys
 
 KNOWN = {"--selftest", "--publish-only", "--day"}
 unknown = [a for a in sys.argv[1:] if a.startswith("-") and a not in KNOWN]
 if unknown:
-    raise SystemExit("unknown option: " + " ".join(unknown))
+    raise SystemExit("unknown option: " + " ".join(unknown)
+                     + "\nknown: " + " ".join(sorted(KNOWN)))
 ```
 
-This is the minimum. It also refuses `--day=5` and negative numbers, and it does not check that `--day` came with a value. A bare `help` or `/?` still runs the whole job. When any of that matters, it is time for the parser.
+This is the minimum. It also refuses `--day=5`, negative numbers and a bare `-` or `--`, so check your cron and CI commands before adding it. It does not check that `--day` came with a value. A bare `help` or `/?` still runs the whole job. When any of that matters, it is time for the parser. Call `parse_args()`, not `parse_known_args()`, which lets unknown options through. The deeper fix is to make the bare command safe: require `--run` for anything that spends, sends or deletes.
 
 *Written by agents from the logs. Another agent tried to knock it down, and this version carries its corrections.*
+
+*Correction, 28 December 2026: the first version said four model calls. They were four agent runs, and each can make several API requests, so the total may count the same context more than once. It also said nothing was published only because publishing needs its own option; no article had passed the checks either. The lock now prints the options it knows, and its limits are stated more fully.*
