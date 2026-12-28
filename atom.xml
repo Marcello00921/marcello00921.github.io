@@ -4,9 +4,25 @@
   <subtitle>Field notes and guides on agent verification, evaluation and running AI agents unattended, by Marcello Zamproni.</subtitle>
   <link href="https://marcello00921.github.io/atom.xml" rel="self" />
   <link href="https://marcello00921.github.io" />
-  <updated>2026-12-21T00:00:00.000Z</updated>
+  <updated>2026-12-28T00:00:00.000Z</updated>
   <id>https://marcello00921.github.io/</id>
   <author><name>Marcello Zamproni</name></author>
+  <entry xml:lang="en">
+    <title>One hour of cache, two opposite answers</title>
+    <link href="https://marcello00921.github.io/essays/one-hour-cache-for-subagents/" />
+    <id>https://marcello00921.github.io/essays/one-hour-cache-for-subagents/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated>
+    <summary>Field note: the same Claude Code cache setting saves 23% on one group of subagents and costs 32% more on another. One number decides, and a script reads yours.</summary>
+  </entry>
+  <entry xml:lang="pt-BR">
+    <title>Uma hora de cache, duas respostas opostas</title>
+    <link href="https://marcello00921.github.io/pt/essays/one-hour-cache-for-subagents/" />
+    <id>https://marcello00921.github.io/pt/essays/one-hour-cache-for-subagents/</id>
+    <published>2026-12-28T00:00:00.000Z</published>
+    <updated>2026-12-28T00:00:00.000Z</updated>
+    <summary>Nota de campo: o mesmo ajuste de cache do Claude Code poupa 23% num grupo de subagentes e custa 32% a mais em outro. Um número decide, e um script lê o seu.</summary>
+  </entry>
   <entry xml:lang="en">
     <title>The error that became a decision</title>
     <link href="https://marcello00921.github.io/essays/the-error-that-became-a-decision/" />
