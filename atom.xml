@@ -4,9 +4,25 @@
   <subtitle>Field notes and guides on agent verification, evaluation and running AI agents unattended, by Marcello Zamproni.</subtitle>
   <link href="https://marcellozamproni.com/atom.xml" rel="self" />
   <link href="https://marcellozamproni.com" />
-  <updated>2026-12-28T00:00:00.000Z</updated>
+  <updated>2026-12-29T00:00:00.000Z</updated>
   <id>https://marcellozamproni.com/</id>
   <author><name>Marcello Zamproni</name></author>
+  <entry xml:lang="en">
+    <title>What the Gemini 4 code theft says to a company of ten</title>
+    <link href="https://marcellozamproni.com/essays/gemini-4-theft-company-of-ten/" />
+    <id>https://marcellozamproni.com/essays/gemini-4-theft-company-of-ten/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-29T00:00:00.000Z</updated>
+    <summary>What Google has confirmed about the Gemini 4 code theft, what is still unknown, and three checks a small company can do today in 15 minutes.</summary>
+  </entry>
+  <entry xml:lang="pt-BR">
+    <title>O que o caso do Gemini 4 diz a uma empresa de dez pessoas</title>
+    <link href="https://marcellozamproni.com/pt/essays/gemini-4-theft-company-of-ten/" />
+    <id>https://marcellozamproni.com/pt/essays/gemini-4-theft-company-of-ten/</id>
+    <published>2026-12-29T00:00:00.000Z</published>
+    <updated>2026-12-29T00:00:00.000Z</updated>
+    <summary>O que o Google confirmou sobre a cópia de código do Gemini 4, o que ainda não se sabe e três conferências que uma empresa pequena faz hoje, em 15 minutos.</summary>
+  </entry>
   <entry xml:lang="en">
     <title>One hour of cache, two opposite answers</title>
     <link href="https://marcellozamproni.com/essays/one-hour-cache-for-subagents/" />
