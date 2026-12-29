@@ -29,6 +29,7 @@ _astro/newsreader-latin-wght-normal.CCVVNp6i.woff2
 _astro/newsreader-vietnamese-wght-normal.Czsa-EzN.woff2
 about/index.html
 atom.xml
+count.js
 data/runs.bin
 essays/one-hour-cache-for-subagents.md
 essays/one-hour-cache-for-subagents/index.html

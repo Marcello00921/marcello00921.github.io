@@ -24,7 +24,7 @@ th,td{border:1px solid #ccc;padding:.35rem .55rem;text-align:left;vertical-align
 small{color:#555}
 @media (prefers-color-scheme:dark){body{background:#121212;color:#e8e8e8}p.lead,small{color:#b5b5b5}a{color:#8ab4f8}pre{background:#1e1e1e}th,td{border-color:#444}}
 </style>
-</head>
+<script defer src="/count.js"></script></head>
 <body>
 <p><small><a href="https://marcellozamproni.com/">Open-source tools</a></small></p>
 <h1>Claude Code context filling up faster: large Bash results, measure and cap</h1>
@@ -97,5 +97,6 @@ python context_growth.py --days 30 --sidechains --json</code></pre>
 <p>Above about 30,000 characters the native file-and-preview behaviour takes over and the hook's replacement is ignored, so the hook covers the band from its cap up to the native ceiling. Add <code># no-cap</code> to a command when you need one output in full. Each trim is logged with the size before and after, and <code>context_growth.py</code> run before and after installing it shows whether growth per call went down.</p>
 
 <p><small>Checked against the Claude Code docs on 19 Dec 2026. Limits and setting ranges come from the docs; the numbers in section 1 come from the linked issues, so you can see whether your case is the same.</small></p>
+<p><small><a href="/about/#counting">What this site counts</a>.</small></p>
 </body>
 </html>
