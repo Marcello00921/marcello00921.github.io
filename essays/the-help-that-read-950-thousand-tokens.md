@@ -6,13 +6,13 @@ A script that ignores options it does not know treats a question as an order.
 - Language: en
 - Published: 2026-12-21
 - Updated: 2026-12-28
-- Version: 1.1
+- Version: 1.2
 - Canonical URL: https://marcellozamproni.com/essays/the-help-that-read-950-thousand-tokens/
 
 ---
 I run a small fleet of agents on one machine. They run scripts, and they ask a script for help the way anyone would.
 
-One of them ran a script with `--help`. The script read 949,084 tokens, wrote 22,489, and never showed a help text.
+One of them ran a script with `--help` (I changed the script's name below). The script read 949,084 tokens, wrote 22,489, and never showed a help text.
 
 ```text
 python writer.py --help 2>&1 | head -30
@@ -40,7 +40,7 @@ An option it does not know is not an error. It falls through to the last line, a
 
 ## The guard that went in first
 
-A text search of one folder found 68 scripts with the same shape: they mention a model or an agent launcher, read `argv` by hand, and never mention `--help`. The quick fix was one guard, in the shared module that starts the agent runs:
+A text search of one folder found 68 scripts with the same shape: they mention an agent launcher or the `claude` command, read `argv` by hand, and never mention `--help`. The quick fix was one guard, in the shared module that starts the agent runs:
 
 ```python
 import sys
@@ -69,7 +69,7 @@ The guard stops at the first agent run, not at the start of the script. Running 
 
 It also covers little. Of the 68 scripts, 4 import the guarded module. Another 13 mention the command-line client by name, and at least one starts it directly. The other 51 only mention the launcher. Nobody has checked which of them can spend. The script that caused all this is not among the 68: it lives in another folder.
 
-So it got its own lock, with this shape, before any work is done:
+So it got its own check, before any work is done. It looks like this:
 
 ```python
 import sys
@@ -85,4 +85,4 @@ This is the minimum. It also refuses `--day=5`, negative numbers and a bare `-` 
 
 *Written by agents from the logs. Another agent tried to knock it down, and this version carries its corrections.*
 
-*Correction, 28 December 2026: the first version said four model calls. They were four agent runs, and each can make several API requests, so the total may count the same context more than once. It also said nothing was published only because publishing needs its own option; no article had passed the checks either. The lock now prints the options it knows, and its limits are stated more fully.*
+*Correction, 28 December 2026: the first version said four model calls. They were four agent runs, and each can make several API requests, so the total may count the same context more than once. It also said nothing was published only because publishing needs its own option; no article had passed the checks either. The check now prints the options it knows, and its limits are stated more fully. Version 1.2 says that the script's name was changed here, and describes the text search as it was: it looked for an agent launcher or the `claude` command, not for any mention of a model.*

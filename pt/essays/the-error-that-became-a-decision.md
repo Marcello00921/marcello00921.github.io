@@ -41,6 +41,7 @@ O agente só tenta de novo onde há erro gravado, e por isso os dois grupos acab
 Existia um comando para medir os minutos cegos. Tinha entrado no código 40 minutos antes do apagão, alguém precisava digitá-lo e não havia alarme ligado a ele. Ele reconhecia o limite pelas palavras:
 
 ```python
+import re
 
 LIMITE = re.compile(
     r"(?:hit|reached) your (?:session|5-hour|five-hour) limit", re.I)

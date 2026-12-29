@@ -161,7 +161,7 @@ Além disso, desde a versão 2.1.318 o Claude Code passa para segundo plano, dep
 *Agentes fizeram a contagem e escreveram este texto a partir dos registros.*
 
 ================================================================================
-LANG: en | SLUG: the-error-that-became-a-decision | SHA-256: 3e267c8d3e13bb486d89b43745e317b3ae7b121ec61d0666eb813941021fc2c8
+LANG: en | SLUG: the-error-that-became-a-decision | SHA-256: 2408139f3f1504796f3ca6f4326d39248d0fe3930e88c5da14ad778205be5f37
 ================================================================================
 # The error that became a decision
 
@@ -206,6 +206,7 @@ Retries follow errors, so the two groups ended differently. The messages the rul
 A command to measure blind minutes did exist. It had been committed 40 minutes before the outage, somebody had to type it, and no alarm was attached. It recognised the limit by its wording:
 
 ```python
+import re
 
 LIMIT = re.compile(
     r"(?:hit|reached) your (?:session|5-hour|five-hour) limit", re.I)
@@ -242,7 +243,7 @@ The rule is the other half. It still decides when the model is out, but now the 
 *Written by agents from the logs. Another agent tried to knock it down, and this version carries its corrections.*
 
 ================================================================================
-LANG: en | SLUG: the-help-that-read-950-thousand-tokens | SHA-256: 7555eea2d91c81d03052bee1c1ca3adb0c31b028560eaa229fcba546344b65e7
+LANG: en | SLUG: the-help-that-read-950-thousand-tokens | SHA-256: bffa8a19a62b1057763ec8065454ecdd40fc9a3758b8b3d84e638c5485c4b50b
 ================================================================================
 # The --help that read 950,000 tokens
 
@@ -252,13 +253,13 @@ A script that ignores options it does not know treats a question as an order.
 - Language: en
 - Published: 2026-12-21
 - Updated: 2026-12-28
-- Version: 1.1
+- Version: 1.2
 - Canonical URL: https://marcellozamproni.com/essays/the-help-that-read-950-thousand-tokens/
 
 ---
 I run a small fleet of agents on one machine. They run scripts, and they ask a script for help the way anyone would.
 
-One of them ran a script with `--help`. The script read 949,084 tokens, wrote 22,489, and never showed a help text.
+One of them ran a script with `--help` (I changed the script's name below). The script read 949,084 tokens, wrote 22,489, and never showed a help text.
 
 ```text
 python writer.py --help 2>&1 | head -30
@@ -286,7 +287,7 @@ An option it does not know is not an error. It falls through to the last line, a
 
 ## The guard that went in first
 
-A text search of one folder found 68 scripts with the same shape: they mention a model or an agent launcher, read `argv` by hand, and never mention `--help`. The quick fix was one guard, in the shared module that starts the agent runs:
+A text search of one folder found 68 scripts with the same shape: they mention an agent launcher or the `claude` command, read `argv` by hand, and never mention `--help`. The quick fix was one guard, in the shared module that starts the agent runs:
 
 ```python
 import sys
@@ -315,7 +316,7 @@ The guard stops at the first agent run, not at the start of the script. Running 
 
 It also covers little. Of the 68 scripts, 4 import the guarded module. Another 13 mention the command-line client by name, and at least one starts it directly. The other 51 only mention the launcher. Nobody has checked which of them can spend. The script that caused all this is not among the 68: it lives in another folder.
 
-So it got its own lock, with this shape, before any work is done:
+So it got its own check, before any work is done. It looks like this:
 
 ```python
 import sys
@@ -331,7 +332,7 @@ This is the minimum. It also refuses `--day=5`, negative numbers and a bare `-` 
 
 *Written by agents from the logs. Another agent tried to knock it down, and this version carries its corrections.*
 
-*Correction, 28 December 2026: the first version said four model calls. They were four agent runs, and each can make several API requests, so the total may count the same context more than once. It also said nothing was published only because publishing needs its own option; no article had passed the checks either. The lock now prints the options it knows, and its limits are stated more fully.*
+*Correction, 28 December 2026: the first version said four model calls. They were four agent runs, and each can make several API requests, so the total may count the same context more than once. It also said nothing was published only because publishing needs its own option; no article had passed the checks either. The check now prints the options it knows, and its limits are stated more fully. Version 1.2 says that the script's name was changed here, and describes the text search as it was: it looked for an agent launcher or the `claude` command, not for any mention of a model.*
 
 ================================================================================
 LANG: en | SLUG: the-lesson-in-the-wrong-drawer | SHA-256: 4d46a18a716543959c0463c2f1eb995d2e03ac2ad44ba8bbadb5dcf33734d9d8
@@ -398,7 +399,7 @@ And the count is of lessons that arrived. Whether the agents followed them has n
 *Written by agents from the logs. Another agent tried to knock it down, and this version carries its corrections.*
 
 ================================================================================
-LANG: pt | SLUG: the-error-that-became-a-decision | SHA-256: 914f9ffcaeb35fc6a989197bd50b5a365605c2aaeffb25ca37a4b6b6f4ef90e8
+LANG: pt | SLUG: the-error-that-became-a-decision | SHA-256: 7da9c112a633562cce437511a1c8c2e8b1b790ad77d4142d8ed500657646439a
 ================================================================================
 # O erro que virou decisão
 
@@ -443,6 +444,7 @@ O agente só tenta de novo onde há erro gravado, e por isso os dois grupos acab
 Existia um comando para medir os minutos cegos. Tinha entrado no código 40 minutos antes do apagão, alguém precisava digitá-lo e não havia alarme ligado a ele. Ele reconhecia o limite pelas palavras:
 
 ```python
+import re
 
 LIMITE = re.compile(
     r"(?:hit|reached) your (?:session|5-hour|five-hour) limit", re.I)
@@ -479,7 +481,7 @@ A outra metade é a regra. Ela ainda decide quando o modelo está fora, mas agor
 *Escrita por agentes a partir dos registros. Outro agente tentou derrubá-la, e esta versão já traz as correções dele.*
 
 ================================================================================
-LANG: pt | SLUG: the-help-that-read-950-thousand-tokens | SHA-256: 32b4d5bebe480386e6d7d109cc521fc972962a5c2693c720fc16614ba0b26c28
+LANG: pt | SLUG: the-help-that-read-950-thousand-tokens | SHA-256: f8077cfa400670af060b7b950f749dfb75164228e4121a94958820f4bcc19398
 ================================================================================
 # O --help que leu 950 mil tokens
 
@@ -489,13 +491,13 @@ Um script que ignora a opção que não conhece trata pergunta como ordem.
 - Idioma: pt-BR
 - Publicado: 2026-12-21
 - Atualizado: 2026-12-28
-- Versão: 1.1
+- Versão: 1.2
 - URL canônica: https://marcellozamproni.com/pt/essays/the-help-that-read-950-thousand-tokens/
 
 ---
 Toco uma pequena frota de agentes numa máquina só. Eles rodam scripts, e pedem ajuda a um script como qualquer pessoa pediria.
 
-Um deles rodou um script com `--help`. O script leu 949.084 tokens, escreveu 22.489 e não mostrou ajuda nenhuma.
+Um deles rodou um script com `--help` (abaixo, troquei o nome do script). O script leu 949.084 tokens, escreveu 22.489 e não mostrou ajuda nenhuma.
 
 ```text
 python escritor.py --help 2>&1 | head -30
@@ -523,7 +525,7 @@ Opção desconhecida não dá erro. Ela passa direto até a última linha, que a
 
 ## A guarda que entrou primeiro
 
-Uma busca de texto numa pasta achou 68 scripts com o mesmo desenho: citam um modelo ou um lançador de agentes, leem o `argv` à mão e não mencionam `--help`. O conserto rápido foi uma guarda só, no módulo comum que abre os agentes:
+Uma busca de texto numa pasta achou 68 scripts com o mesmo desenho: citam um lançador de agentes ou o comando `claude`, leem o `argv` à mão e não mencionam `--help`. O conserto rápido foi uma guarda só, no módulo comum que abre os agentes:
 
 ```python
 import sys
@@ -552,7 +554,7 @@ A guarda segura na primeira execução de agente, não no começo do script. Rod
 
 Ela também alcança pouco. Dos 68 scripts, 4 importam o módulo com a guarda. Outros 13 citam o cliente de linha de comando pelo nome, e pelo menos um o abre direto. Os 51 restantes só citam o lançador. Ninguém conferiu quais deles podem gastar. E o script que causou tudo não está entre os 68: mora em outra pasta.
 
-Por isso ele ganhou uma trava própria, com este desenho, antes de qualquer trabalho:
+Por isso ele ganhou uma verificação própria, antes de qualquer trabalho. Ela é assim:
 
 ```python
 import sys
@@ -564,11 +566,11 @@ if estranhas:
                      + "\nconhecidas: " + " ".join(sorted(CONHECIDAS)))
 ```
 
-É o mínimo. Ela também recusa `--dia=5`, número negativo e um `-` ou `--` sozinho, então confira os comandos do cron e do CI antes de pôr a trava. Ela não confere se o `--dia` veio com valor. E um `help` sem traço ou um `/?` ainda disparam o trabalho inteiro. Quando isso fizer falta, é hora do leitor de opções. Use `parse_args()`, não `parse_known_args()`, que deixa passar opção desconhecida. O conserto mais fundo é tornar inofensivo o comando sem opções: exigir `--rodar` para tudo que gasta, envia ou apaga.
+É o mínimo. Ela também recusa `--dia=5`, número negativo e um `-` ou `--` sozinho, então confira os comandos do cron e do CI antes de usá-la. Ela não confere se o `--dia` veio com valor. E um `help` sem traço ou um `/?` ainda disparam o trabalho inteiro. Quando isso fizer falta, é hora do leitor de opções. Use `parse_args()`, não `parse_known_args()`, que deixa passar opção desconhecida. O conserto mais fundo é tornar inofensivo o comando sem opções: exigir `--rodar` para tudo que gasta, envia ou apaga.
 
 *Escrita por agentes a partir dos registros. Outro agente tentou derrubá-la, e esta versão já traz as correções dele.*
 
-*Correção, 28 de dezembro de 2026: a primeira versão falava em quatro chamadas ao modelo. Eram quatro execuções de agente, e cada uma pode fazer vários pedidos à API, então o total pode contar o mesmo contexto mais de uma vez. Ela também dizia que nada saiu só porque publicar exige uma opção própria; nenhum artigo tinha passado na conferência. A trava agora mostra as opções que conhece, e os limites dela estão mais completos.*
+*Correção, 28 de dezembro de 2026: a primeira versão falava em quatro chamadas ao modelo. Eram quatro execuções de agente, e cada uma pode fazer vários pedidos à API, então o total pode contar o mesmo contexto mais de uma vez. Ela também dizia que nada saiu só porque publicar exige uma opção própria; nenhum artigo tinha passado na conferência. A verificação agora mostra as opções que conhece, e os limites dela estão mais completos. A versão 1.2 avisa que o nome do script foi trocado aqui e descreve a busca como ela foi: procurava um lançador de agentes ou o comando `claude`, não qualquer menção a um modelo.*
 
 ================================================================================
 LANG: pt | SLUG: the-lesson-in-the-wrong-drawer | SHA-256: d2ef95a551dd21c787925fc27e8c8e41273513526e00a402ba8cb1df0bf45ca9

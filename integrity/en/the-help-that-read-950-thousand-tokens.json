@@ -2,15 +2,15 @@
   "title": "The --help that read 950,000 tokens",
   "slug": "the-help-that-read-950-thousand-tokens",
   "lang": "en",
-  "version": "1.1",
+  "version": "1.2",
   "published": "2026-12-21",
   "updated": "2026-12-28",
   "canonicalMarkdownUrl": "/essays/the-help-that-read-950-thousand-tokens.md",
   "canonicalPageUrl": "/essays/the-help-that-read-950-thousand-tokens/",
   "algorithm": "SHA-256",
-  "sha256": "7555eea2d91c81d03052bee1c1ca3adb0c31b028560eaa229fcba546344b65e7",
-  "shortHash": "7555eea2…4b65e7",
-  "byteLength": 5140,
+  "sha256": "bffa8a19a62b1057763ec8065454ecdd40fc9a3758b8b3d84e638c5485c4b50b",
+  "shortHash": "bffa8a19…c4b50b",
+  "byteLength": 5382,
   "revisions": [
     {
       "version": "1.0",
@@ -20,7 +20,12 @@
     {
       "version": "1.1",
       "date": "2026-12-28",
-      "note": "Correction: four agent runs, not four model calls; why nothing was published; limits of the lock."
+      "note": "Correction: four agent runs, not four model calls; why nothing was published; limits of the check."
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-28",
+      "note": "Correction: the script's name was changed for this text; what the text search looked for."
     }
   ]
 }

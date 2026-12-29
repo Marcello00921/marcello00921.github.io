@@ -41,6 +41,7 @@ Retries follow errors, so the two groups ended differently. The messages the rul
 A command to measure blind minutes did exist. It had been committed 40 minutes before the outage, somebody had to type it, and no alarm was attached. It recognised the limit by its wording:
 
 ```python
+import re
 
 LIMIT = re.compile(
     r"(?:hit|reached) your (?:session|5-hour|five-hour) limit", re.I)
