@@ -22,7 +22,7 @@
         };
         const applyTheme = (doc = document) => {
           const saved = readStoredTheme();
-          const theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+          const theme = saved === 'dark' || saved === 'light' ? saved : doc.documentElement.dataset.baseTheme || 'light';
           doc.documentElement.setAttribute('data-theme', theme);
           doc.documentElement.style.colorScheme = theme;
           syncToggleAria(doc);
