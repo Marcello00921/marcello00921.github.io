@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="nf" viewBox="0 0 360 350" width="440" height="428" role="img" aria-labelledby="three-leftovers-en-t three-leftovers-en-d" style="max-width:min(100%,440px);height:auto">
+<title id="three-leftovers-en-t">Three leftovers to look for in your company</title>
+<desc id="three-leftovers-en-d">1. The account of someone who left: The email user list against the people there today. 2. The app someone tried once: Apps connected to the company’s main account. 3. The system set up as a trial: Does the old password still work? Is there real customer data in it? About five minutes to look at each.</desc>
+<style>.nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}@media (prefers-color-scheme:dark){.nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}}html[data-theme='light'] .nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}html[data-theme='dark'] .nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}.nf text{font-family:var(--font-sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:14px;fill:var(--n-ink)}.nf .m{fill:var(--n-mut);font-size:13px}.nf .t{font-size:15px;font-weight:600}.nf .w{font-weight:600}.nf .a{fill:var(--n-mark);font-weight:600}.nf .b{fill:var(--n-mark)}.nf .i{fill:var(--n-ink)}.nf .r{stroke:var(--n-rule);stroke-width:1;fill:none}.nf .z{stroke:var(--n-mut);stroke-width:1.4;fill:none}.nf .k{stroke:var(--n-mark);stroke-width:1.8;fill:none}.nf .d{stroke:var(--n-mut);stroke-width:1.2;stroke-dasharray:4 4;fill:none}</style>
+<rect width="360" height="350" fill="var(--n-bg)"/>
+<text x="16" y="28" class="t">Three leftovers to look for in your company</text>
+<circle class="k" cx="32" cy="64" r="13"/>
+<text x="32" y="69" text-anchor="middle" class="a">1</text>
+<text x="58" y="69" class="w">The account of someone who left</text>
+<path class="z" d="M32 82V101H46m-5-5l6 5-6 5"/>
+<text x="58" y="97">The email user list against</text>
+<text x="58" y="116">the people there today</text>
+<line class="r" x1="16" y1="127" x2="344" y2="127"/>
+<circle class="k" cx="32" cy="156" r="13"/>
+<text x="32" y="161" text-anchor="middle" class="a">2</text>
+<text x="58" y="161" class="w">The app someone tried once</text>
+<path class="z" d="M32 174V193H46m-5-5l6 5-6 5"/>
+<text x="58" y="189">Apps connected to the</text>
+<text x="58" y="208">company’s main account</text>
+<line class="r" x1="16" y1="219" x2="344" y2="219"/>
+<circle class="k" cx="32" cy="248" r="13"/>
+<text x="32" y="253" text-anchor="middle" class="a">3</text>
+<text x="58" y="253" class="w">The system set up as a trial</text>
+<path class="z" d="M32 266V285H46m-5-5l6 5-6 5"/>
+<text x="58" y="281">Does the old password still work?</text>
+<text x="58" y="300">Is there real customer data in it?</text>
+<line class="r" x1="16" y1="316" x2="344" y2="316"/>
+<text x="16" y="336" class="m">About five minutes to look at each.</text>
+</svg>

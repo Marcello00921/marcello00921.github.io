@@ -6,7 +6,7 @@ O Google diz que copiaram código de dois modelos a partir de um ambiente de tes
 - Idioma: pt-BR
 - Publicado: 2026-12-29
 - Atualizado: 2026-12-29
-- Versão: 1.0
+- Versão: 1.1
 - URL canônica: https://marcellozamproni.com/pt/essays/gemini-4-theft-company-of-ten/
 
 ---
@@ -17,6 +17,8 @@ Nesta terça-feira, o Google informou que alguém invadiu um dos seus ambientes 
 **O que a imprensa acrescenta.** A [Reuters](https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960) registra que o Google não detalhou a extensão do caso nem respondeu aos pedidos de comentário. Para Juan Andres Guerrero-Saade, da empresa de segurança SentinelOne, tudo depende do que "código" quer dizer. Se for o programa que roda o modelo, preocupa pouco. Se forem os pesos, os números que o modelo aprende no treinamento, é "um nível de preocupação completamente diferente".
 
 **O que não é público.** Se os pesos foram levados: [o texto do Google não fala deles](https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach). Quem foi. Quanto foi copiado. Qual era a vulnerabilidade. A expressão do Google pode descrever uma senha roubada ou várias outras coisas.
+
+![Uma credencial de funcionário: a vulnerabilidade não foi explicada. Um ambiente de teste na nuvem: separado; invadido em 24 e 25 de dezembro. Cópia de código: versões do Gemini 4 Hydrogen e Carbon. Sem sinal de acesso, diz a empresa: dados de clientes, de usuários ou de treino; outros modelos, inclusive não lançados. O que o texto do Google não diz: se os pesos foram levados; quem foi e quanto foi copiado.](/figures/gemini-path.pt.svg)
 
 Por isso, com o que foi publicado até agora, não dá para afirmar que tudo começou numa conta esquecida ou numa chave que não foi trocada. Num caso mais antigo, a empresa contou mais.
 
@@ -41,6 +43,8 @@ Seria errado dizer que isso teria impedido o ataque ao Google, já que a falha n
 ## Quinze minutos hoje
 
 Você precisa do acesso de administrador do e-mail da empresa e de uma folha de papel. Reserve uns cinco minutos para olhar cada item. Mudar o que aparecer pode levar mais.
+
+![1. A conta de quem já saiu: Lista de usuários do e-mail contra as pessoas de hoje. 2. O aplicativo testado uma vez: Aplicativos ligados à conta principal da empresa. 3. O sistema que nasceu como teste: A senha daquela época ainda abre? Há dado real de cliente lá? Uns cinco minutos para olhar cada uma.](/figures/three-leftovers.pt.svg)
 
 1. **Compare a lista de usuários com as pessoas.** Abra a lista de usuários no painel de administração do e-mail e marque as contas de quem já saiu. Deixe de fora endereços de função, como contato@ e financeiro@, e contas usadas pelo site ou pela impressora. Antes de bloquear, veja se a conta ainda recebe mensagem de cliente ou se é a única dona do canal do YouTube ou do perfil da empresa no Google. Bloqueie sem apagar, e nunca a conta de administrador que você está usando. No Google Workspace, [suspender](https://support.google.com/a/answer/33312) preserva os dados, mas barra mensagens novas. No Microsoft 365, [redefina a senha e bloqueie a entrada](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee-step-1). Por fim, veja se todo administrador usa verificação em duas etapas.
 

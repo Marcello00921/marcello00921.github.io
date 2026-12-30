@@ -6,7 +6,7 @@ Pedi a um modelo lançado na véspera que trabalhasse sem o meu arquivo de instr
 - Idioma: pt-BR
 - Publicado: 2026-12-30
 - Atualizado: 2026-12-30
-- Versão: 1.0
+- Versão: 1.1
 - URL canônica: https://marcellozamproni.com/pt/essays/what-still-holds-when-the-model-changes/
 
 ---
@@ -24,6 +24,8 @@ Em seguida, gerou um arquivo em alta resolução sem me mostrar uma prévia. Qua
 
 Reprovei. O pedido para refazer dizia que a ideia tinha potencial, mas a execução ficou carregada demais. O mesmo modelo refez a edição. O pedido seguinte dizia "gostei mais da sua construção narrativa" e preferia a fotografia de uma versão feita com outra ferramenta. Foi com essa ferramenta que saiu o vídeo publicado.
 
+![1. Pedido: editar sem o arquivo de instruções. 2. Arquivo em alta resolução, sem me mostrar a prévia. 3. Escrevi que existe uma regra: ver a prévia antes da versão final. 4. Ele apagou o arquivo e fez a prévia. 5. Reprovei: carregada demais. 6. O mesmo modelo refez a edição. 7. Publiquei uma versão feita com outra ferramenta. Entre o passo 1 e o passo 3 passaram 28 minutos.](/figures/preview-test.pt.svg)
+
 ## Duas coisas no mesmo arquivo
 
 A regra da prévia estava no arquivo que mandei deixar de lado. O modelo ainda recebeu um resumo dele, segundo o qual a versão final só é gerada depois do meu ok. E o arquivo se contradizia: outro trecho deixava gerar as duas versões juntas. Com isso, não dá para afirmar por que a etapa foi pulada.
@@ -33,6 +35,8 @@ Ao reler o arquivo para este texto, os agentes de IA que o escreveram separaram 
 O primeiro tipo pode envelhecer, e quem fabrica os modelos trata disso. No [guia do GPT-5.5](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.5), a OpenAI escreve que instruções antigas costumam detalhar demais o processo "porque modelos anteriores precisavam de mais ajuda para não se perder". A Anthropic, no [guia do Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), recomenda testar de novo se ainda é preciso o apoio criado para modelos anteriores lerem gráficos, diagramas e capturas de tela. Já o [guia do 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6), o modelo do teste, manda manter as instruções do 5.5 e mudar só onde aparecer um comportamento que ele descreve.
 
 O segundo tipo não depende de o modelo editar bem ou mal. Um modelo melhor pode dispensar a dica sobre a abertura, mas isso não responde quem vê o vídeo antes de ele sair. Quando mandei deixar o arquivo de lado, não disse que a regra da prévia continuava valendo.
+
+![Ensina a fazer: exemplo, a dica sobre a abertura; se o modelo melhora, pode dispensar a dica. Diz quem decide: exemplo, ver uma versão leve antes de publicar; se o modelo melhora, fica sem resposta: quem vê o vídeo antes de ele sair?. Separação feita pelos agentes de IA que escreveram o texto.](/figures/two-instructions.pt.svg)
 
 ## O que o teste não mostra
 

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="nf" viewBox="0 0 360 426" width="440" height="521" role="img" aria-labelledby="preview-test-en-t preview-test-en-d" style="max-width:min(100%,440px);height:auto">
+<title id="preview-test-en-t">The test, step by step</title>
+<desc id="preview-test-en-d">1. Request: edit without the instruction file. 2. High-resolution file, without showing me a preview. 3. I wrote that there is a rule: I see a preview before the final version. 4. It deleted the file and made the preview. 5. I rejected it: overdone. 6. The same model redid the edit. 7. I published a version made with another tool. Between step 1 and step 3, 28 minutes passed.</desc>
+<style>.nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}@media (prefers-color-scheme:dark){.nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}}html[data-theme='light'] .nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}html[data-theme='dark'] .nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}.nf text{font-family:var(--font-sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:14px;fill:var(--n-ink)}.nf .m{fill:var(--n-mut);font-size:13px}.nf .t{font-size:15px;font-weight:600}.nf .w{font-weight:600}.nf .a{fill:var(--n-mark);font-weight:600}.nf .b{fill:var(--n-mark)}.nf .i{fill:var(--n-ink)}.nf .r{stroke:var(--n-rule);stroke-width:1;fill:none}.nf .z{stroke:var(--n-mut);stroke-width:1.4;fill:none}.nf .k{stroke:var(--n-mark);stroke-width:1.8;fill:none}.nf .d{stroke:var(--n-mut);stroke-width:1.2;stroke-dasharray:4 4;fill:none}</style>
+<rect width="360" height="426" fill="var(--n-bg)"/>
+<text x="16" y="28" class="t">The test, step by step</text>
+<line class="z" x1="52" y1="66" x2="52" y2="354"/>
+<path class="k" d="M44 66H34V174H44"/>
+<text class="a" text-anchor="middle" transform="translate(24 120.0) rotate(-90)">28 minutes</text>
+<circle cx="52" cy="66" r="6" class="i"/>
+<text x="70" y="71">Request: edit without the</text>
+<text x="70" y="89">instruction file</text>
+<circle cx="52" cy="120" r="6" class="b"/>
+<text x="70" y="125" class="w">High-resolution file, without</text>
+<text x="70" y="143" class="w">showing me a preview</text>
+<circle cx="52" cy="174" r="6" class="i"/>
+<text x="70" y="179">I wrote that there is a rule: I see</text>
+<text x="70" y="197">a preview before the final version</text>
+<circle cx="52" cy="228" r="6" class="i"/>
+<text x="70" y="233">It deleted the file and made the preview</text>
+<circle cx="52" cy="270" r="6" class="b"/>
+<text x="70" y="275" class="w">I rejected it: overdone</text>
+<circle cx="52" cy="312" r="6" class="i"/>
+<text x="70" y="317">The same model redid the edit</text>
+<circle cx="52" cy="354" r="6" class="i"/>
+<text x="70" y="359">I published a version made</text>
+<text x="70" y="377">with another tool</text>
+<line class="r" x1="16" y1="392" x2="344" y2="392"/>
+<text x="16" y="412" class="m">The order is the test’s. Distance is not time.</text>
+</svg>

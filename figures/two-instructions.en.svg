@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="nf" viewBox="0 0 360 320" width="440" height="391" role="img" aria-labelledby="two-instructions-en-t two-instructions-en-d" style="max-width:min(100%,440px);height:auto">
+<title id="two-instructions-en-t">Two kinds of instruction in the same file</title>
+<desc id="two-instructions-en-d">Teaches how to do it: example, the tip about the opening; if the model gets better, it may not need the tip. Says who decides: example, see a light version before publishing; if the model gets better, still not settled: who sees the video before it goes out?. A split made by the AI agents that wrote the text.</desc>
+<style>.nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}@media (prefers-color-scheme:dark){.nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}}html[data-theme='light'] .nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}html[data-theme='dark'] .nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}.nf text{font-family:var(--font-sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:14px;fill:var(--n-ink)}.nf .m{fill:var(--n-mut);font-size:13px}.nf .t{font-size:15px;font-weight:600}.nf .w{font-weight:600}.nf .a{fill:var(--n-mark);font-weight:600}.nf .b{fill:var(--n-mark)}.nf .i{fill:var(--n-ink)}.nf .r{stroke:var(--n-rule);stroke-width:1;fill:none}.nf .z{stroke:var(--n-mut);stroke-width:1.4;fill:none}.nf .k{stroke:var(--n-mark);stroke-width:1.8;fill:none}.nf .d{stroke:var(--n-mut);stroke-width:1.2;stroke-dasharray:4 4;fill:none}</style>
+<rect width="360" height="320" fill="var(--n-bg)"/>
+<text x="16" y="28" class="t">Two kinds of instruction in the same file</text>
+<line class="r" x1="186" y1="48" x2="186" y2="262"/>
+<text x="16" y="66" class="w">Teaches how to do it</text>
+<text x="200" y="66" class="a">Says who decides</text>
+<line class="z" x1="16" y1="80" x2="344" y2="80"/>
+<text x="16" y="104" class="m">Example</text>
+<text x="16" y="126">the tip about</text>
+<text x="16" y="145">the opening</text>
+<text x="200" y="126">see a light version</text>
+<text x="200" y="145">before publishing</text>
+<line class="r" x1="16" y1="164" x2="344" y2="164"/>
+<text x="16" y="184" class="m">If the model gets better</text>
+<text x="16" y="206">it may not need</text>
+<text x="16" y="225">the tip</text>
+<text x="200" y="206">still not settled:</text>
+<text x="200" y="225">who sees the video</text>
+<text x="200" y="244">before it goes out?</text>
+<line class="r" x1="16" y1="274" x2="344" y2="274"/>
+<text x="16" y="293" class="m">A split made by the AI agents</text>
+<text x="16" y="309" class="m">that wrote the text.</text>
+</svg>

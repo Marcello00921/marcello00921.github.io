@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="nf" viewBox="0 0 360 426" width="440" height="521" role="img" aria-labelledby="preview-test-pt-t preview-test-pt-d" style="max-width:min(100%,440px);height:auto">
+<title id="preview-test-pt-t">O teste, passo a passo</title>
+<desc id="preview-test-pt-d">1. Pedido: editar sem o arquivo de instruções. 2. Arquivo em alta resolução, sem me mostrar a prévia. 3. Escrevi que existe uma regra: ver a prévia antes da versão final. 4. Ele apagou o arquivo e fez a prévia. 5. Reprovei: carregada demais. 6. O mesmo modelo refez a edição. 7. Publiquei uma versão feita com outra ferramenta. Entre o passo 1 e o passo 3 passaram 28 minutos.</desc>
+<style>.nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}@media (prefers-color-scheme:dark){.nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}}html[data-theme='light'] .nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}html[data-theme='dark'] .nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}.nf text{font-family:var(--font-sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:14px;fill:var(--n-ink)}.nf .m{fill:var(--n-mut);font-size:13px}.nf .t{font-size:15px;font-weight:600}.nf .w{font-weight:600}.nf .a{fill:var(--n-mark);font-weight:600}.nf .b{fill:var(--n-mark)}.nf .i{fill:var(--n-ink)}.nf .r{stroke:var(--n-rule);stroke-width:1;fill:none}.nf .z{stroke:var(--n-mut);stroke-width:1.4;fill:none}.nf .k{stroke:var(--n-mark);stroke-width:1.8;fill:none}.nf .d{stroke:var(--n-mut);stroke-width:1.2;stroke-dasharray:4 4;fill:none}</style>
+<rect width="360" height="426" fill="var(--n-bg)"/>
+<text x="16" y="28" class="t">O teste, passo a passo</text>
+<line class="z" x1="52" y1="66" x2="52" y2="354"/>
+<path class="k" d="M44 66H34V174H44"/>
+<text class="a" text-anchor="middle" transform="translate(24 120.0) rotate(-90)">28 minutos</text>
+<circle cx="52" cy="66" r="6" class="i"/>
+<text x="70" y="71">Pedido: editar sem o arquivo</text>
+<text x="70" y="89">de instruções</text>
+<circle cx="52" cy="120" r="6" class="b"/>
+<text x="70" y="125" class="w">Arquivo em alta resolução,</text>
+<text x="70" y="143" class="w">sem me mostrar a prévia</text>
+<circle cx="52" cy="174" r="6" class="i"/>
+<text x="70" y="179">Escrevi que existe uma regra:</text>
+<text x="70" y="197">ver a prévia antes da versão final</text>
+<circle cx="52" cy="228" r="6" class="i"/>
+<text x="70" y="233">Ele apagou o arquivo e fez a prévia</text>
+<circle cx="52" cy="270" r="6" class="b"/>
+<text x="70" y="275" class="w">Reprovei: carregada demais</text>
+<circle cx="52" cy="312" r="6" class="i"/>
+<text x="70" y="317">O mesmo modelo refez a edição</text>
+<circle cx="52" cy="354" r="6" class="i"/>
+<text x="70" y="359">Publiquei uma versão feita</text>
+<text x="70" y="377">com outra ferramenta</text>
+<line class="r" x1="16" y1="392" x2="344" y2="392"/>
+<text x="16" y="412" class="m">A ordem é a do teste. A distância não é tempo.</text>
+</svg>

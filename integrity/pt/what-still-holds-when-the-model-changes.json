@@ -2,18 +2,18 @@
   "title": "Quando a IA muda, o que ainda vale do que aprendi?",
   "slug": "what-still-holds-when-the-model-changes",
   "lang": "pt",
-  "version": "1.0",
+  "version": "1.1",
   "published": "2026-12-30",
   "updated": "2026-12-30",
   "canonicalMarkdownUrl": "/pt/essays/what-still-holds-when-the-model-changes.md",
   "canonicalPageUrl": "/pt/essays/what-still-holds-when-the-model-changes/",
   "algorithm": "SHA-256",
-  "sha256": "7b9efc952f8099af8c16162e92c08db5c781a259b79746531f14dc5e7a53c404",
-  "shortHash": "7b9efc95…53c404",
-  "byteLength": 4525,
+  "sha256": "9d7ce710fe97c8995fd16fb3963d725910e373dc8be960e0c51f0beda629b171",
+  "shortHash": "9d7ce710…29b171",
+  "byteLength": 5285,
   "revisions": [
     {
-      "version": "1.0",
+      "version": "1.1",
       "date": "2026-12-30",
       "note": "Publicação inicial."
     }

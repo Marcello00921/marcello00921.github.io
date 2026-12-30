@@ -6,7 +6,7 @@ I asked a model released the day before to work without my instruction file. It 
 - Language: en
 - Published: 2026-12-30
 - Updated: 2026-12-30
-- Version: 1.0
+- Version: 1.1
 - Canonical URL: https://marcellozamproni.com/essays/what-still-holds-when-the-model-changes/
 
 ---
@@ -24,6 +24,8 @@ Then it produced a high-resolution file without showing me a preview. By the tim
 
 I rejected it. The request to redo it said that the idea had potential, but the execution was overdone. The same model redid the edit. The next request said "I liked your storytelling more" and preferred the look of a version made with another tool. The video I published came from that tool.
 
+![1. Request: edit without the instruction file. 2. High-resolution file, without showing me a preview. 3. I wrote that there is a rule: I see a preview before the final version. 4. It deleted the file and made the preview. 5. I rejected it: overdone. 6. The same model redid the edit. 7. I published a version made with another tool. Between step 1 and step 3, 28 minutes passed.](/figures/preview-test.en.svg)
+
 ## Two things in the same file
 
 The preview rule was in the file I had told the model to set aside. The model still received a summary of that file, which said the final version is only made after my approval. And the file contradicted itself: another passage allowed producing both versions together. Given that, there is no way to say why the step was skipped.
@@ -33,6 +35,8 @@ Rereading the file for this piece, the AI agents that wrote it separated two kin
 The first kind can age, and the companies that make the models address it. In its [GPT-5.5 guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.5), OpenAI writes that older instructions often over-specify the process "because earlier models needed more help staying on track". Anthropic, in its [Claude Opus 5.5 guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), recommends testing again whether you still need the support you built to help earlier models read charts, diagrams and screenshots. The [5.6 guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6), for the model in this test, says to keep your 5.5 prompts and change them only where you see a behavior it describes.
 
 The second kind does not depend on whether the model edits well or badly. A better model may not need the tip about the opening, but that does not settle who sees the video before it goes out. When I told the model to set the file aside, I didn't say the preview rule still applied.
+
+![Teaches how to do it: example, the tip about the opening; if the model gets better, it may not need the tip. Says who decides: example, see a light version before publishing; if the model gets better, still not settled: who sees the video before it goes out?. A split made by the AI agents that wrote the text.](/figures/two-instructions.en.svg)
 
 ## What the test does not show
 

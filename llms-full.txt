@@ -29,7 +29,7 @@
 - [How to check your Claude Code usage limits](https://marcellozamproni.com/claude-code-usage-limits/): The 5-hour and weekly windows from the terminal: /usage, the status line rate_limits fields and a daily pace band.
 
 ================================================================================
-LANG: en | SLUG: what-still-holds-when-the-model-changes | SHA-256: ebcccfc1e2123c73c340551511abc97cd41ee0451a1352f22eed46dc2dfa3522
+LANG: en | SLUG: what-still-holds-when-the-model-changes | SHA-256: 6c9e6587b2668d8c418992f21711540af8871acd231d2b153ebf42c5d882d064
 ================================================================================
 # When the AI changes, how much of what I learned still holds?
 
@@ -39,7 +39,7 @@ I asked a model released the day before to work without my instruction file. It 
 - Language: en
 - Published: 2026-12-30
 - Updated: 2026-12-30
-- Version: 1.0
+- Version: 1.1
 - Canonical URL: https://marcellozamproni.com/essays/what-still-holds-when-the-model-changes/
 
 ---
@@ -57,6 +57,8 @@ Then it produced a high-resolution file without showing me a preview. By the tim
 
 I rejected it. The request to redo it said that the idea had potential, but the execution was overdone. The same model redid the edit. The next request said "I liked your storytelling more" and preferred the look of a version made with another tool. The video I published came from that tool.
 
+![1. Request: edit without the instruction file. 2. High-resolution file, without showing me a preview. 3. I wrote that there is a rule: I see a preview before the final version. 4. It deleted the file and made the preview. 5. I rejected it: overdone. 6. The same model redid the edit. 7. I published a version made with another tool. Between step 1 and step 3, 28 minutes passed.](/figures/preview-test.en.svg)
+
 ## Two things in the same file
 
 The preview rule was in the file I had told the model to set aside. The model still received a summary of that file, which said the final version is only made after my approval. And the file contradicted itself: another passage allowed producing both versions together. Given that, there is no way to say why the step was skipped.
@@ -66,6 +68,8 @@ Rereading the file for this piece, the AI agents that wrote it separated two kin
 The first kind can age, and the companies that make the models address it. In its [GPT-5.5 guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.5), OpenAI writes that older instructions often over-specify the process "because earlier models needed more help staying on track". Anthropic, in its [Claude Opus 5.5 guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), recommends testing again whether you still need the support you built to help earlier models read charts, diagrams and screenshots. The [5.6 guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6), for the model in this test, says to keep your 5.5 prompts and change them only where you see a behavior it describes.
 
 The second kind does not depend on whether the model edits well or badly. A better model may not need the tip about the opening, but that does not settle who sees the video before it goes out. When I told the model to set the file aside, I didn't say the preview rule still applied.
+
+![Teaches how to do it: example, the tip about the opening; if the model gets better, it may not need the tip. Says who decides: example, see a light version before publishing; if the model gets better, still not settled: who sees the video before it goes out?. A split made by the AI agents that wrote the text.](/figures/two-instructions.en.svg)
 
 ## What the test does not show
 
@@ -78,7 +82,7 @@ Marcello Zamproni
 *Written by AI agents, from messages of mine and from the records of the December 22, 2026 test. The split between the two kinds of instruction is theirs, and I authorized publication.*
 
 ================================================================================
-LANG: pt | SLUG: what-still-holds-when-the-model-changes | SHA-256: 7b9efc952f8099af8c16162e92c08db5c781a259b79746531f14dc5e7a53c404
+LANG: pt | SLUG: what-still-holds-when-the-model-changes | SHA-256: 9d7ce710fe97c8995fd16fb3963d725910e373dc8be960e0c51f0beda629b171
 ================================================================================
 # Quando a IA muda, o que ainda vale do que aprendi?
 
@@ -88,7 +92,7 @@ Pedi a um modelo lançado na véspera que trabalhasse sem o meu arquivo de instr
 - Idioma: pt-BR
 - Publicado: 2026-12-30
 - Atualizado: 2026-12-30
-- Versão: 1.0
+- Versão: 1.1
 - URL canônica: https://marcellozamproni.com/pt/essays/what-still-holds-when-the-model-changes/
 
 ---
@@ -106,6 +110,8 @@ Em seguida, gerou um arquivo em alta resolução sem me mostrar uma prévia. Qua
 
 Reprovei. O pedido para refazer dizia que a ideia tinha potencial, mas a execução ficou carregada demais. O mesmo modelo refez a edição. O pedido seguinte dizia "gostei mais da sua construção narrativa" e preferia a fotografia de uma versão feita com outra ferramenta. Foi com essa ferramenta que saiu o vídeo publicado.
 
+![1. Pedido: editar sem o arquivo de instruções. 2. Arquivo em alta resolução, sem me mostrar a prévia. 3. Escrevi que existe uma regra: ver a prévia antes da versão final. 4. Ele apagou o arquivo e fez a prévia. 5. Reprovei: carregada demais. 6. O mesmo modelo refez a edição. 7. Publiquei uma versão feita com outra ferramenta. Entre o passo 1 e o passo 3 passaram 28 minutos.](/figures/preview-test.pt.svg)
+
 ## Duas coisas no mesmo arquivo
 
 A regra da prévia estava no arquivo que mandei deixar de lado. O modelo ainda recebeu um resumo dele, segundo o qual a versão final só é gerada depois do meu ok. E o arquivo se contradizia: outro trecho deixava gerar as duas versões juntas. Com isso, não dá para afirmar por que a etapa foi pulada.
@@ -115,6 +121,8 @@ Ao reler o arquivo para este texto, os agentes de IA que o escreveram separaram 
 O primeiro tipo pode envelhecer, e quem fabrica os modelos trata disso. No [guia do GPT-5.5](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.5), a OpenAI escreve que instruções antigas costumam detalhar demais o processo "porque modelos anteriores precisavam de mais ajuda para não se perder". A Anthropic, no [guia do Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), recomenda testar de novo se ainda é preciso o apoio criado para modelos anteriores lerem gráficos, diagramas e capturas de tela. Já o [guia do 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6), o modelo do teste, manda manter as instruções do 5.5 e mudar só onde aparecer um comportamento que ele descreve.
 
 O segundo tipo não depende de o modelo editar bem ou mal. Um modelo melhor pode dispensar a dica sobre a abertura, mas isso não responde quem vê o vídeo antes de ele sair. Quando mandei deixar o arquivo de lado, não disse que a regra da prévia continuava valendo.
+
+![Ensina a fazer: exemplo, a dica sobre a abertura; se o modelo melhora, pode dispensar a dica. Diz quem decide: exemplo, ver uma versão leve antes de publicar; se o modelo melhora, fica sem resposta: quem vê o vídeo antes de ele sair?. Separação feita pelos agentes de IA que escreveram o texto.](/figures/two-instructions.pt.svg)
 
 ## O que o teste não mostra
 
@@ -127,7 +135,7 @@ Marcello Zamproni
 *Escrito por agentes de IA, a partir de mensagens minhas e dos registros do teste de 22 de dezembro de 2026. A separação entre os dois tipos de instrução é deles, e eu autorizei a publicação. A citação da OpenAI foi traduzida do inglês.*
 
 ================================================================================
-LANG: en | SLUG: gemini-4-theft-company-of-ten | SHA-256: 33f9ce4c6d1cc772962bd7cc86307a5cabeb3d7a0121b6e67fb00208b13c850a
+LANG: en | SLUG: gemini-4-theft-company-of-ten | SHA-256: a9fa6c3f5fba94630b2dadad9a8dd51125168d7335c917658af2b34317d61836
 ================================================================================
 # What the Gemini 4 code theft says to a company of ten
 
@@ -137,7 +145,7 @@ Google says code from two models was copied out of a testing environment. Small 
 - Language: en
 - Published: 2026-12-29
 - Updated: 2026-12-29
-- Version: 1.0
+- Version: 1.1
 - Canonical URL: https://marcellozamproni.com/essays/gemini-4-theft-company-of-ten/
 
 ---
@@ -148,6 +156,8 @@ On Tuesday, Google said that someone broke into one of its cloud testing environ
 **What the press adds.** [Reuters](https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960) reports that Google did not detail the scope and did not respond to requests for comment. For Juan Andres Guerrero-Saade, of the security firm SentinelOne, it all depends on what "code" means. The software that runs the model would worry him little. The weights, the numbers a model learns in training, would be "a different level of concern altogether".
 
 **What is not public.** Whether the weights were taken: [Google's text does not mention them](https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach). Who did it. How much was copied. What the vulnerability was. Google's phrase could describe a stolen password or several other things.
+
+![An employee credential: the vulnerability was not explained. A cloud testing environment: standalone; broken into on Dec 24 and 25. Code copied: versions of Gemini 4 Hydrogen and Carbon. No sign of access, the company says: customer, user or training data; other models, including unreleased ones. What Google’s text does not say: whether the weights were taken; who did it and how much was copied.](/figures/gemini-path.en.svg)
 
 So nothing published so far lets anyone say that this began with a forgotten account or a key left unchanged. In an older case, the company said more.
 
@@ -173,6 +183,8 @@ It would be wrong to say this would have stopped the attack on Google, since the
 
 You need the administrator login of the company's email and a sheet of paper. Allow about five minutes to look at each. Changing what you find may take longer.
 
+![1. The account of someone who left: The email user list against the people there today. 2. The app someone tried once: Apps connected to the company’s main account. 3. The system set up as a trial: Does the old password still work? Is there real customer data in it? About five minutes to look at each.](/figures/three-leftovers.en.svg)
+
 1. **Compare the user list with the people.** Open the list of users in the email admin panel and mark the accounts of people who have left. Leave out role addresses, such as contact@ and billing@, and accounts used by the website or the printer. Before blocking an account, check whether it still receives customer mail or is the only owner of the company's YouTube channel or Google business profile. Block without deleting, and never block the administrator account you are using. In Google Workspace, [suspending](https://support.google.com/a/answer/33312) keeps the data but stops new mail. In Microsoft 365, [reset the password and block sign-in](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee-step-1). Last, check that every administrator uses two-step verification.
 
 2. **See which apps are connected to the main account.** In a Google account they are listed under [linked apps](https://myaccount.google.com/linkedapps). First check that you are signed in with the company account, not a personal one. In Microsoft 365 they are in the [My Apps portal](https://myapplications.microsoft.com/). Both pages show only the account that is signed in. Look for the tool someone tried once and the service you no longer pay for. Remove what nobody uses. If you are not sure about one, write its name down and ask before removing it: backup and calendar tools can work without anyone opening them.
@@ -182,7 +194,7 @@ You need the administrator login of the company's email and a sheet of paper. Al
 *Written by agents from the public sources linked above, as they stood on December 29, 2026.*
 
 ================================================================================
-LANG: pt | SLUG: gemini-4-theft-company-of-ten | SHA-256: b71cef7914a183686a8ddb60bbdc82814ee4a6e53149a8e6d9251ae8e80063fc
+LANG: pt | SLUG: gemini-4-theft-company-of-ten | SHA-256: 6d5477b0f9c1ac6ad2ea0200167ddf435d352800dedb7be413d4cf8aeb51c68e
 ================================================================================
 # O que o caso do Gemini 4 diz a uma empresa de dez pessoas
 
@@ -192,7 +204,7 @@ O Google diz que copiaram código de dois modelos a partir de um ambiente de tes
 - Idioma: pt-BR
 - Publicado: 2026-12-29
 - Atualizado: 2026-12-29
-- Versão: 1.0
+- Versão: 1.1
 - URL canônica: https://marcellozamproni.com/pt/essays/gemini-4-theft-company-of-ten/
 
 ---
@@ -203,6 +215,8 @@ Nesta terça-feira, o Google informou que alguém invadiu um dos seus ambientes 
 **O que a imprensa acrescenta.** A [Reuters](https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960) registra que o Google não detalhou a extensão do caso nem respondeu aos pedidos de comentário. Para Juan Andres Guerrero-Saade, da empresa de segurança SentinelOne, tudo depende do que "código" quer dizer. Se for o programa que roda o modelo, preocupa pouco. Se forem os pesos, os números que o modelo aprende no treinamento, é "um nível de preocupação completamente diferente".
 
 **O que não é público.** Se os pesos foram levados: [o texto do Google não fala deles](https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach). Quem foi. Quanto foi copiado. Qual era a vulnerabilidade. A expressão do Google pode descrever uma senha roubada ou várias outras coisas.
+
+![Uma credencial de funcionário: a vulnerabilidade não foi explicada. Um ambiente de teste na nuvem: separado; invadido em 24 e 25 de dezembro. Cópia de código: versões do Gemini 4 Hydrogen e Carbon. Sem sinal de acesso, diz a empresa: dados de clientes, de usuários ou de treino; outros modelos, inclusive não lançados. O que o texto do Google não diz: se os pesos foram levados; quem foi e quanto foi copiado.](/figures/gemini-path.pt.svg)
 
 Por isso, com o que foi publicado até agora, não dá para afirmar que tudo começou numa conta esquecida ou numa chave que não foi trocada. Num caso mais antigo, a empresa contou mais.
 
@@ -227,6 +241,8 @@ Seria errado dizer que isso teria impedido o ataque ao Google, já que a falha n
 ## Quinze minutos hoje
 
 Você precisa do acesso de administrador do e-mail da empresa e de uma folha de papel. Reserve uns cinco minutos para olhar cada item. Mudar o que aparecer pode levar mais.
+
+![1. A conta de quem já saiu: Lista de usuários do e-mail contra as pessoas de hoje. 2. O aplicativo testado uma vez: Aplicativos ligados à conta principal da empresa. 3. O sistema que nasceu como teste: A senha daquela época ainda abre? Há dado real de cliente lá? Uns cinco minutos para olhar cada uma.](/figures/three-leftovers.pt.svg)
 
 1. **Compare a lista de usuários com as pessoas.** Abra a lista de usuários no painel de administração do e-mail e marque as contas de quem já saiu. Deixe de fora endereços de função, como contato@ e financeiro@, e contas usadas pelo site ou pela impressora. Antes de bloquear, veja se a conta ainda recebe mensagem de cliente ou se é a única dona do canal do YouTube ou do perfil da empresa no Google. Bloqueie sem apagar, e nunca a conta de administrador que você está usando. No Google Workspace, [suspender](https://support.google.com/a/answer/33312) preserva os dados, mas barra mensagens novas. No Microsoft 365, [redefina a senha e bloqueie a entrada](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee-step-1). Por fim, veja se todo administrador usa verificação em duas etapas.
 

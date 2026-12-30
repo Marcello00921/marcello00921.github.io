@@ -6,7 +6,7 @@ Google says code from two models was copied out of a testing environment. Small 
 - Language: en
 - Published: 2026-12-29
 - Updated: 2026-12-29
-- Version: 1.0
+- Version: 1.1
 - Canonical URL: https://marcellozamproni.com/essays/gemini-4-theft-company-of-ten/
 
 ---
@@ -17,6 +17,8 @@ On Tuesday, Google said that someone broke into one of its cloud testing environ
 **What the press adds.** [Reuters](https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960) reports that Google did not detail the scope and did not respond to requests for comment. For Juan Andres Guerrero-Saade, of the security firm SentinelOne, it all depends on what "code" means. The software that runs the model would worry him little. The weights, the numbers a model learns in training, would be "a different level of concern altogether".
 
 **What is not public.** Whether the weights were taken: [Google's text does not mention them](https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach). Who did it. How much was copied. What the vulnerability was. Google's phrase could describe a stolen password or several other things.
+
+![An employee credential: the vulnerability was not explained. A cloud testing environment: standalone; broken into on Dec 24 and 25. Code copied: versions of Gemini 4 Hydrogen and Carbon. No sign of access, the company says: customer, user or training data; other models, including unreleased ones. What Google’s text does not say: whether the weights were taken; who did it and how much was copied.](/figures/gemini-path.en.svg)
 
 So nothing published so far lets anyone say that this began with a forgotten account or a key left unchanged. In an older case, the company said more.
 
@@ -41,6 +43,8 @@ It would be wrong to say this would have stopped the attack on Google, since the
 ## Fifteen minutes today
 
 You need the administrator login of the company's email and a sheet of paper. Allow about five minutes to look at each. Changing what you find may take longer.
+
+![1. The account of someone who left: The email user list against the people there today. 2. The app someone tried once: Apps connected to the company’s main account. 3. The system set up as a trial: Does the old password still work? Is there real customer data in it? About five minutes to look at each.](/figures/three-leftovers.en.svg)
 
 1. **Compare the user list with the people.** Open the list of users in the email admin panel and mark the accounts of people who have left. Leave out role addresses, such as contact@ and billing@, and accounts used by the website or the printer. Before blocking an account, check whether it still receives customer mail or is the only owner of the company's YouTube channel or Google business profile. Block without deleting, and never block the administrator account you are using. In Google Workspace, [suspending](https://support.google.com/a/answer/33312) keeps the data but stops new mail. In Microsoft 365, [reset the password and block sign-in](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee-step-1). Last, check that every administrator uses two-step verification.
 

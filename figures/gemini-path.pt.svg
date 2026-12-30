@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="nf" viewBox="0 0 360 454" width="440" height="555" role="img" aria-labelledby="gemini-path-pt-t gemini-path-pt-d" style="max-width:min(100%,440px);height:auto">
+<title id="gemini-path-pt-t">Por onde a cópia passou, segundo o Google</title>
+<desc id="gemini-path-pt-d">Uma credencial de funcionário: a vulnerabilidade não foi explicada. Um ambiente de teste na nuvem: separado; invadido em 24 e 25 de dezembro. Cópia de código: versões do Gemini 4 Hydrogen e Carbon. Sem sinal de acesso, diz a empresa: dados de clientes, de usuários ou de treino; outros modelos, inclusive não lançados. O que o texto do Google não diz: se os pesos foram levados; quem foi e quanto foi copiado.</desc>
+<style>.nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}@media (prefers-color-scheme:dark){.nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}}html[data-theme='light'] .nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}html[data-theme='dark'] .nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}.nf text{font-family:var(--font-sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:14px;fill:var(--n-ink)}.nf .m{fill:var(--n-mut);font-size:13px}.nf .t{font-size:15px;font-weight:600}.nf .w{font-weight:600}.nf .a{fill:var(--n-mark);font-weight:600}.nf .b{fill:var(--n-mark)}.nf .i{fill:var(--n-ink)}.nf .r{stroke:var(--n-rule);stroke-width:1;fill:none}.nf .z{stroke:var(--n-mut);stroke-width:1.4;fill:none}.nf .k{stroke:var(--n-mark);stroke-width:1.8;fill:none}.nf .d{stroke:var(--n-mut);stroke-width:1.2;stroke-dasharray:4 4;fill:none}</style>
+<rect width="360" height="454" fill="var(--n-bg)"/>
+<text x="16" y="28" class="t">Por onde a cópia passou, segundo o Google</text>
+<rect class="z" x="14" y="46" width="332" height="52" rx="6"/>
+<text x="28" y="68" class="w">Uma credencial de funcionário</text>
+<text x="28" y="87" class="m">a vulnerabilidade não foi explicada</text>
+<line class="z" x1="180" y1="98" x2="180" y2="119"/><path class="z" d="M175 114l5 6 5-6"/>
+<rect class="z" x="14" y="124" width="332" height="52" rx="6"/>
+<text x="28" y="146" class="w">Um ambiente de teste na nuvem</text>
+<text x="28" y="165" class="m">separado; invadido em 24 e 25 de dezembro</text>
+<line class="z" x1="180" y1="176" x2="180" y2="197"/><path class="z" d="M175 192l5 6 5-6"/>
+<rect class="k" x="14" y="202" width="332" height="52" rx="6"/>
+<text x="28" y="224" class="a">Cópia de código</text>
+<text x="28" y="243" class="m">versões do Gemini 4 Hydrogen e Carbon</text>
+<rect class="d" x="14" y="282" width="332" height="72" rx="6"/>
+<text x="28" y="304" class="w">Sem sinal de acesso, diz a empresa</text>
+<text x="28" y="324" class="m">dados de clientes, de usuários ou de treino</text>
+<text x="28" y="342" class="m">outros modelos, inclusive não lançados</text>
+<rect class="d" x="14" y="366" width="332" height="72" rx="6"/>
+<text x="28" y="388" class="w">O que o texto do Google não diz</text>
+<text x="28" y="408" class="m">se os pesos foram levados</text>
+<text x="28" y="426" class="m">quem foi e quanto foi copiado</text>
+</svg>

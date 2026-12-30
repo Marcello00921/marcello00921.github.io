@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="nf" viewBox="0 0 360 350" width="440" height="428" role="img" aria-labelledby="three-leftovers-pt-t three-leftovers-pt-d" style="max-width:min(100%,440px);height:auto">
+<title id="three-leftovers-pt-t">Três sobras para procurar na sua empresa</title>
+<desc id="three-leftovers-pt-d">1. A conta de quem já saiu: Lista de usuários do e-mail contra as pessoas de hoje. 2. O aplicativo testado uma vez: Aplicativos ligados à conta principal da empresa. 3. O sistema que nasceu como teste: A senha daquela época ainda abre? Há dado real de cliente lá? Uns cinco minutos para olhar cada uma.</desc>
+<style>.nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}@media (prefers-color-scheme:dark){.nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}}html[data-theme='light'] .nf{--n-bg:#f7f4ef;--n-ink:#14110e;--n-mut:#4d4843;--n-rule:#d5d0c8;--n-mark:#a8441f}html[data-theme='dark'] .nf{--n-bg:#100e0c;--n-ink:#ece8e2;--n-mut:#aba69f;--n-rule:#35322e;--n-mark:#d9703f}.nf text{font-family:var(--font-sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:14px;fill:var(--n-ink)}.nf .m{fill:var(--n-mut);font-size:13px}.nf .t{font-size:15px;font-weight:600}.nf .w{font-weight:600}.nf .a{fill:var(--n-mark);font-weight:600}.nf .b{fill:var(--n-mark)}.nf .i{fill:var(--n-ink)}.nf .r{stroke:var(--n-rule);stroke-width:1;fill:none}.nf .z{stroke:var(--n-mut);stroke-width:1.4;fill:none}.nf .k{stroke:var(--n-mark);stroke-width:1.8;fill:none}.nf .d{stroke:var(--n-mut);stroke-width:1.2;stroke-dasharray:4 4;fill:none}</style>
+<rect width="360" height="350" fill="var(--n-bg)"/>
+<text x="16" y="28" class="t">Três sobras para procurar na sua empresa</text>
+<circle class="k" cx="32" cy="64" r="13"/>
+<text x="32" y="69" text-anchor="middle" class="a">1</text>
+<text x="58" y="69" class="w">A conta de quem já saiu</text>
+<path class="z" d="M32 82V101H46m-5-5l6 5-6 5"/>
+<text x="58" y="97">Lista de usuários do e-mail</text>
+<text x="58" y="116">contra as pessoas de hoje</text>
+<line class="r" x1="16" y1="127" x2="344" y2="127"/>
+<circle class="k" cx="32" cy="156" r="13"/>
+<text x="32" y="161" text-anchor="middle" class="a">2</text>
+<text x="58" y="161" class="w">O aplicativo testado uma vez</text>
+<path class="z" d="M32 174V193H46m-5-5l6 5-6 5"/>
+<text x="58" y="189">Aplicativos ligados à conta</text>
+<text x="58" y="208">principal da empresa</text>
+<line class="r" x1="16" y1="219" x2="344" y2="219"/>
+<circle class="k" cx="32" cy="248" r="13"/>
+<text x="32" y="253" text-anchor="middle" class="a">3</text>
+<text x="58" y="253" class="w">O sistema que nasceu como teste</text>
+<path class="z" d="M32 266V285H46m-5-5l6 5-6 5"/>
+<text x="58" y="281">A senha daquela época ainda abre?</text>
+<text x="58" y="300">Há dado real de cliente lá?</text>
+<line class="r" x1="16" y1="316" x2="344" y2="316"/>
+<text x="16" y="336" class="m">Uns cinco minutos para olhar cada uma.</text>
+</svg>
