@@ -46,6 +46,7 @@ small{color:var(--muted)}
 <h2 id="hook">2. Deny it with a PreToolUse hook</h2>
 <p><a href="https://github.com/Marcello00921/cc-windows-guards/blob/main/kill_by_name.py">kill_by_name.py</a> is one standard-library file. It reads the command before it runs and, if the command picks processes by name, denies it and tells Claude to kill the PID it started. From your project's root (on Windows, in Git Bash):</p>
 <pre><code>curl -fsSL --create-dirs -o .claude/hooks/kill_by_name.py https://raw.githubusercontent.com/Marcello00921/cc-windows-guards/main/kill_by_name.py</code></pre>
+<p>If you copied it before <a href="https://github.com/Marcello00921/cc-windows-guards/releases/tag/v0.4.1">version 0.4.1</a> (31 December 2026), run that again: the older file missed PowerShell commands pasted from a document, with a long dash (–) in place of the hyphen.</p>
 <p>Then add this to <code>.claude/settings.json</code> and restart Claude Code. <code>python</code> must be on your PATH (use <code>python3</code> if that is its name).</p>
 <pre><code>{
   "hooks": {
