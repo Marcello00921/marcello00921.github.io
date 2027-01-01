@@ -26,7 +26,7 @@
 
   function source() {
     if (!first) return 'inside';
-    if (/^(search|x|github|hn)$/.test(o)) return o;
+    if (/^(search|x|github|hn|linkedin|insta|m[a-z]{3,12})$/.test(o)) return o; // m... = a link I sent to one newsroom or school
     if (!document.referrer) return 'direct';
     var h = '';
     try { h = new URL(document.referrer).hostname.toLowerCase(); } catch (e) { return 'other'; }
