@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A mata da sua idade: o que caiu e o que voltou desde que você nasceu</title>
+<meta name="description" content="Escolha o município e o ano em que você nasceu. Veja quanta mata foi derrubada, quanta voltou a crescer e quanta tem exatamente a sua idade. Dados do MapBiomas, 1985 a 2025.">
+<meta name="author" content="Marcello Zamproni">
+<meta name="theme-color" content="#dcebe3">
+<link rel="canonical" href="https://marcellozamproni.com/pt/mata-da-sua-idade/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="A mata da sua idade">
+<meta property="og:description" content="O que caiu e o que voltou a crescer no seu município desde que você nasceu.">
+<meta property="og:url" content="https://marcellozamproni.com/pt/mata-da-sua-idade/">
+<meta property="og:image" content="https://marcellozamproni.com/pt/mata-da-sua-idade/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230e6b47'/%3E%3Ccircle cx='12' cy='11' r='5' fill='%231fb39a'/%3E%3C/svg%3E">
+<link rel="preload" href="f/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="d/br.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <div class="palco">
+    <header class="abre">
+      <h1>A mata da sua idade</h1>
+      <p class="guia">Diga onde e quando você nasceu. Veja quanta mata caiu e quanta voltou a crescer desde então.</p>
+
+      <form id="form" autocomplete="off" novalidate>
+        <div class="campo-form cidade">
+          <label for="mun">Município</label>
+          <input id="mun" type="text" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" placeholder="Comece a digitar" autocapitalize="words" spellcheck="false">
+          <ul id="sug" role="listbox" aria-label="Municípios" hidden></ul>
+        </div>
+        <div class="campo-form ano">
+          <label for="ano">Ano em que nasceu</label>
+          <input id="ano" type="text" inputmode="numeric" maxlength="4" placeholder="1990">
+        </div>
+        <button type="submit">Mostrar</button>
+        <p id="erro" role="alert"></p>
+      </form>
+      <div class="exemplos"><p>Ou veja um exemplo:</p>
+        <button type="button" data-ex="5107925-1990">Sorriso, MT</button>
+        <button type="button" data-ex="3125101-1990">Extrema, MG</button>
+        <button type="button" data-ex="1500602-1990">Altamira, PA</button>
+      </div>
+    </header>
+
+    <section class="vista" aria-label="O município ano a ano">
+      <div class="placa">
+        <p id="lugar">Brasil</p>
+        <p id="relogio"><span id="anoAgora">1985</span> <span id="idadeAgora"></span></p>
+      </div>
+      <p id="par"><span class="nums"><b id="parIni">79%</b><span id="parSeta"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M3 16h40M30 4l13 12-13 12"/></svg><span class="so-voz"> para </span></span><b id="parFim">65%</b></span> <span id="xPar">do território com mata, em 1985 e em 2025</span></p>
+      <p id="oque">Mata = toda vegetação nativa, inclusive campo e cerrado.</p>
+      <p class="aviso">Isto não é um mapa. São mil partes do território: a quantidade é real, o lugar de cada uma não.</p>
+      <canvas id="campo" role="img" aria-label="Desenho do território em mil partes"></canvas>
+      <div class="tempo">
+        <button type="button" id="play" aria-label="Repetir a animação"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcone" d="M7 4v16l13-8z"/></svg></button>
+        <input type="range" id="regua" min="1985" max="2025" value="1985" aria-label="Ano">
+      </div>
+      <ul class="legenda">
+        <li><i class="s velha"></i><span id="lgVelha">Mata que já existia</span></li>
+        <li><i class="s nova"></i><span id="lgNova">Mata que voltou</span></li>
+        <li><i class="s toco"></i>Era mata e hoje não é (aproximado)</li>
+        <li><i class="s casa"></i>Cidade</li>
+        <li><i class="s agua"></i>Água</li>
+      </ul>
+      <p class="escala" id="escala"></p>
+    </section>
+
+    <section class="conta" id="conta" aria-live="polite">
+      <h2 id="tConta">No Brasil, de 1985 a 2025</h2>
+      <p id="cedo" hidden>Você nasceu antes de 1985, o primeiro ano mapeado. A conta começa ali.</p>
+      <div class="fato caiu">
+        <p class="n" id="nCaiu"></p>
+        <p id="xCaiu"></p>
+        <p id="soma">Soma de cada ano. Um lugar derrubado duas vezes conta duas vezes.</p>
+        <p id="revL" class="rev">Inclui ano ainda em revisão (2025).</p>
+      </div>
+      <div class="fato voltou">
+        <p class="n" id="nVoltou"></p>
+        <p id="xVoltou"></p>
+        <p id="revV" class="rev"></p>
+        <p id="razao"></p>
+      </div>
+      <div class="acoes">
+        <button type="button" id="enviar">Compartilhar</button>
+        <button type="button" id="baixar" class="leve">Baixar a imagem</button>
+        <span id="aviso" role="status"></span>
+      </div>
+    </section>
+
+    <section class="depe" aria-label="Quanto do território é mata">
+      <p>Quanto do território é mata</p>
+      <ul>
+        <li id="peIni"><span></span><i><u></u></i><b></b></li>
+        <li id="peFim"><span></span><i><u></u></i><b></b></li>
+      </ul>
+      <p id="porque">A diferença entre as barras não é a derrubada menos a mata nova. A derrubada soma também a mata que voltou e caiu de novo, e deixa de fora manchas menores que 1 hectare.</p>
+    </section>
+
+    <section class="idade" aria-live="polite" aria-label="A mata da sua idade"><p class="n" id="nIdade"></p><p id="xIdade"></p></section>
+  </div>
+
+  <section class="anos">
+    <h2 id="tAnos">Ano a ano</h2>
+    <p id="leitura" class="leitura"></p>
+    <div id="grafico"></div>
+    <p id="provisorio"></p>
+    <p id="somaBarras"></p>
+    <details><summary>Ver os números em tabela</summary><div id="tabela" tabindex="0" role="region" aria-label="Números por ano"></div></details>
+  </section>
+
+  <div class="lado">
+  <section class="texto">
+    <h2>No Brasil inteiro</h2>
+    <p>Em 1985, 79% do país era coberto por vegetação nativa. Em 2025, 65%.</p>
+    <p>A história não é igual em todo lugar. Pelos mapas, <strong>1.240 dos 5.570 municípios tinham mais mata em 2025 do que em 1985</strong>.</p>
+    <p>Hectares de mata nova em 2025 para cada 100 derrubados de 1987 a 2025:</p>
+    <ul class="biomas">
+      <li><span>Mata Atlântica</span><i style="width:48.9%"></i><b>54</b></li>
+      <li><span>Caatinga</span><i style="width:38.4%"></i><b>43</b></li>
+      <li><span>Pampa</span><i style="width:21.4%"></i><b>24</b></li>
+      <li><span>Cerrado</span><i style="width:11.8%"></i><b>13</b></li>
+      <li><span>Amazônia</span><i style="width:10.5%"></i><b>12</b></li>
+      <li><span>Pantanal</span><i style="width:6.1%"></i><b>7</b></li>
+    </ul>
+    <p>No país, 20. Nem sempre no mesmo lugar: parte da mata nova está em terra aberta antes de 1985.</p>
+  </section>
+
+  <section class="texto" id="metodo">
+    <h2>Como a conta é feita</h2>
+    <p><strong>Mata</strong> aqui é toda vegetação nativa, da floresta ao campo e ao mangue, sem eucalipto, pinus nem pomar.</p>
+    <p><strong>Derrubada</strong> é a soma de cada ano: um lugar que caiu, voltou e caiu de novo conta duas vezes.</p>
+    <p><strong>O mapa erra:</strong> na conferência do próprio MapBiomas, 82,6% da perda de floresta se confirmou no país<span id="erroBioma"></span>. Essa taxa vale só para floresta. Mata, aqui, inclui também campo, cerrado e brejo, e o documento não traz a taxa deles.</p>
+    <details><summary>Ver o método completo</summary>
+    <p><strong>O que chamamos de mata.</strong> Toda vegetação nativa: floresta, cerrado, caatinga, campo, mangue, restinga e brejo. Eucalipto, pinus e pomar não entram.</p>
+    <p><strong>De onde vem.</strong> São três planilhas públicas do MapBiomas, Coleção 11, que classifica imagens de satélite de 1985 a 2025 em quadrados de 30 metros. Nenhum número escrito foi modelado; só os anéis do desenho são uma aproximação. A página soma, divide e mostra.</p>
+    <p><strong>Derrubada.</strong> Um lugar conta quando foi mata por dois anos seguidos e depois teve uso humano, como pasto, lavoura ou cidade, por dois anos seguidos. Somamos todos os anos desde o seu nascimento.</p>
+    <p><strong>Voltou.</strong> Um lugar que tinha uso humano e passou a ser mata por pelo menos três anos. A idade é contada do primeiro ano em que o satélite a reconhece, então a planta pode ser um pouco mais velha. No gráfico, cada barra mostra o que começou a voltar naquele ano, mesmo que tenha caído depois; o número grande conta só o que estava de pé em 2025. Voltar não quer dizer que alguém plantou, nem que a mata se recuperou por inteiro. Ela pode estar em terra aberta antes de você nascer.</p>
+    <p><strong>Por que as contas não fecham entre si.</strong> No país, foram 165,2 milhões de hectares derrubados. Tirando os 28,4 milhões que tinham voltado e caíram de novo, sobram 136,8 milhões. Menos 33,4 milhões de mata nova, a mata teria encolhido 103,4 milhões. Ela encolheu 124,4 milhões. No saldo, cerca de 21 milhões de hectares da perda ficam fora da derrubada registrada. Ela não conta manchas menores que 1 hectare, mudanças que não passam na regra de confirmação nem mata que virou água.</p>
+    <p><strong>A mata que voltou e não está mais lá.</strong> No país, 72,1 milhões de hectares começaram a voltar de 1986 a 2025, e 33,4 milhões estavam de pé no fim. Da diferença, de 38,7 milhões, 28,4 milhões aparecem como derrubados de novo. Os outros 10,3 milhões saíram do mapa sem entrar nessa conta, e as planilhas não dizem por quê.</p>
+    <p><strong>Mata mais velha que você.</strong> É toda a mata de pé menos a que voltou desde o seu nascimento. Inclui manchas pequenas demais para ter idade.</p>
+    <p><strong>O desenho.</strong> Mata, cidade e água têm a quantidade das planilhas, arredondada a 0,1% do território. Os anéis marcam partes que foram mata no período e deixaram de ser. São uma aproximação e não somam a área derrubada.</p>
+    <p><strong>Anos ainda sem confirmação.</strong> A volta se confirma com três anos seguidos de mata: 2023 é o último que os tem. Para 2024 e 2025, o MapBiomas olha para trás e aceita a volta se o lugar teve uso humano por pelo menos quatro anos seguidos antes dela. A derrubada se confirma com o ano seguinte: 2024 já o tem, 2025 não. O documento avisa que os anos do fim podem ser revistos quando houver mapa novo. No gráfico, eles estão listrados.</p>
+    <p><strong>1986.</strong> O documento só marca a volta a partir de 1987, mas a planilha de idade já traz mata de um ano em 1986. Usamos o número como está lá. Para ele, só há 1985 para comparar.</p>
+    <p><strong>Nascidos antes de 1985.</strong> 1985 é o primeiro ano mapeado. A conta começa em 1987 para a derrubada e em 1986 para a mata que voltou.</p>
+    <p><strong>Quanto o mapa erra.</strong> O MapBiomas conferiu a perda de floresta ponto a ponto nas imagens e avisa que o resultado não representa a perda de toda a vegetação nativa. No Pampa, a floresta plantada confunde o satélite. A conferência da mata que voltou ainda está em andamento. Leia os números como ordem de grandeza.</p>
+    <table id="acertos"><caption>Perda de floresta que se confirmou (não vale para campo, cerrado e brejo)</caption><thead><tr><th scope="col">Bioma</th><th scope="col">Confirmada</th><th scope="col">Margem</th></tr></thead><tbody>
+      <tr data-bio="Pantanal"><th scope="row">Pantanal</th><td>95,2%</td><td>90,2% a 99,9%</td></tr>
+      <tr data-bio="Amazônia"><th scope="row">Amazônia</th><td>85,0%</td><td>76,7% a 93,4%</td></tr>
+      <tr data-bio="Mata Atlântica"><th scope="row">Mata Atlântica</th><td>76,7%</td><td>68,1% a 85,2%</td></tr>
+      <tr data-bio="Cerrado"><th scope="row">Cerrado</th><td>76,3%</td><td>67,2% a 85,3%</td></tr>
+      <tr data-bio="Caatinga"><th scope="row">Caatinga</th><td>72,8%</td><td>63,4% a 82,1%</td></tr>
+      <tr data-bio="Pampa"><th scope="row">Pampa</th><td>49,5%</td><td>39,6% a 59,4%</td></tr>
+      <tr data-bio="Brasil"><th scope="row">Brasil</th><td>82,6%</td><td>76,3% a 88,9%</td></tr>
+    </tbody></table>
+    </details>
+    <p class="fontes"><strong>Fontes.</strong> Projeto MapBiomas – Coleção 11 da Série Anual de Mapas de Cobertura e Uso da Terra do Brasil, acessado em 01/01/2027 através do link: <a href="https://brasil.mapbiomas.org/downloads/estatisticas">brasil.mapbiomas.org/downloads/estatisticas</a> (cobertura, desmatamento anual e idade da vegetação secundária, por município), licença CC BY 4.0. Regras e precisão: <a href="https://brasil.mapbiomas.org/wp-content/uploads/sites/3/2026/10/Deforestation-_-Secondary-Vegetation-Appendix-ATBD-Collection11-v1.pdf">documento de método do MapBiomas</a>. Campo de futebol: 105 × 68 metros.</p>
+    <p class="fontes"><a href="codigo.zip">Baixar o código</a> que transforma as planilhas nesta página, com a conferência.</p>
+  </section>
+  </div>
+</main>
+<footer><p>Página pessoal de <a href="https://marcellozamproni.com/pt/">Marcello Zamproni</a>. Sem vínculo com o MapBiomas. O ano que você digita não sai do seu aparelho.</p></footer>
+<noscript><p class="semjs">Esta página precisa de JavaScript para calcular o seu município. Os dados completos estão em brasil.mapbiomas.org.</p></noscript>
+<script src="campo.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
